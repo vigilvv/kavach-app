@@ -32,17 +32,16 @@ function pickMime(): string | undefined {
   return MIME_CANDIDATES.find((m) => MediaRecorder.isTypeSupported(m));
 }
 
-export function micErrorMessage(err: unknown): string {
-  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
-    return "Microphone needs a secure connection (HTTPS or localhost).";
-  }
+export type MicError = "insecure" | "denied" | "notFound" | "busy" | "generic";
+
+/** Maps getUserMedia failures to an error code; the UI translates it (i18n keys `mic.*`). */
+export function micErrorCode(err: unknown): MicError {
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) return "insecure";
   const name = err instanceof DOMException ? err.name : "";
-  if (name === "NotAllowedError" || name === "SecurityError") {
-    return "Microphone permission was blocked. Allow it in your browser's site settings and try again.";
-  }
-  if (name === "NotFoundError" || name === "OverconstrainedError") return "No microphone found on this device.";
-  if (name === "NotReadableError") return "The microphone is being used by another app.";
-  return "Couldn't start the microphone.";
+  if (name === "NotAllowedError" || name === "SecurityError") return "denied";
+  if (name === "NotFoundError" || name === "OverconstrainedError") return "notFound";
+  if (name === "NotReadableError") return "busy";
+  return "generic";
 }
 
 /**
@@ -52,7 +51,7 @@ export function micErrorMessage(err: unknown): string {
  */
 export function useRecorder({ onLevel, onComplete, silenceMs = 2000, maxMs = 120_000, noSpeechMs = 8000 }: RecorderOptions) {
   const [state, setState] = useState<RecorderState>("idle");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<MicError | null>(null);
 
   const cbs = useRef({ onLevel, onComplete });
   cbs.current = { onLevel, onComplete };
@@ -100,7 +99,7 @@ export function useRecorder({ onLevel, onComplete, silenceMs = 2000, maxMs = 120
     if (session.current) return;
     setError(null);
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
-      setError(micErrorMessage(null));
+      setError("insecure");
       return;
     }
     setState("requesting");
@@ -110,7 +109,7 @@ export function useRecorder({ onLevel, onComplete, silenceMs = 2000, maxMs = 120
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
       });
     } catch (err) {
-      setError(micErrorMessage(err));
+      setError(micErrorCode(err));
       setState("idle");
       return;
     }

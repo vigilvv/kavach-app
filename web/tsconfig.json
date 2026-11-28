@@ -14,5 +14,5 @@
     "types": ["vite/client"],
     "paths": { "@shared/*": ["../server/src/config/*"] }
   },
-  "include": ["src", "vite.config.ts", "../server/src/config/languages.ts"]
+  "include": ["src", "vite.config.ts", "vitest.config.ts", "../server/src/config/languages.ts"]
 }

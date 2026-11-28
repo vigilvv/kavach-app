@@ -3,15 +3,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AskCaption } from "../components/AskCaption";
 import { HowItWorks } from "../components/HowItWorks";
 import { KavachButton, type KavachButtonState } from "../components/KavachButton";
+import { useI18n } from "../i18n";
 import { type Recording, useRecorder } from "../lib/useRecorder";
 
-const STATUS_TEXT: Record<KavachButtonState, string> = {
-  idle: "Describe the call or message in your language",
-  listening: "Listening… tap again when you're done",
-  processing: "Checking…",
-};
+const STATUS_KEY = { idle: "status.idle", listening: "status.listening", processing: "status.processing" } as const;
 
 export function Home() {
+  const { t } = useI18n();
   const reduce = useReducedMotion();
   const level = useMotionValue(0);
   const [processing, setProcessing] = useState(false);
@@ -65,17 +63,17 @@ export function Home() {
           animate={{ opacity: 1, y: 0 }}
           className="glass rounded-full px-4 py-1.5 text-xs text-slate-300 sm:text-sm"
         >
-          Free · Any Indian language · No login needed
+          {t("hero.chip")}
         </motion.p>
         <motion.h1
           id="hero-title"
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.05 }}
-          className="mt-6 text-balance text-4xl font-semibold tracking-tight sm:text-6xl"
+          className="mt-6 text-balance break-words text-[clamp(1.75rem,7.5vw,3.75rem)] font-semibold leading-tight tracking-tight"
         >
-          Suspicious call or message?{" "}
-          <span className="bg-gradient-to-r from-kavach-red to-kavach-amber bg-clip-text text-transparent">Ask Kavach.</span>
+          {t("hero.title1")}{" "}
+          <span className="bg-gradient-to-r from-kavach-red to-kavach-amber bg-clip-text text-transparent">{t("hero.title2")}</span>
         </motion.h1>
 
         <motion.div
@@ -91,7 +89,7 @@ export function Home() {
           <AskCaption />
         </div>
         <p className="mt-2 min-h-6 text-slate-300" aria-live="polite">
-          {rec.state === "requesting" ? "Waiting for microphone permission…" : STATUS_TEXT[state]}
+          {rec.state === "requesting" ? t("status.requesting") : t(STATUS_KEY[state])}
         </p>
 
         <AnimatePresence>
@@ -103,7 +101,7 @@ export function Home() {
               exit={{ opacity: 0 }}
               className="mt-6 rounded-xl border border-kavach-red/30 bg-kavach-red/10 px-4 py-3 text-sm text-red-200"
             >
-              {rec.error}
+              {t(`mic.${rec.error}`)}
             </motion.p>
           )}
           {recording && !processing && (
@@ -112,19 +110,19 @@ export function Home() {
               initial={reduce ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="glass mt-8 w-full max-w-md rounded-2xl p-5 text-left"
+              className="glass mt-8 w-full max-w-md rounded-2xl p-5 text-start"
             >
               {recording.hadSpeech ? (
                 <>
                   <p className="text-sm text-slate-300">
-                    Captured {(recording.durationMs / 1000).toFixed(1)} s of audio
-                    <span className="text-slate-500"> · stopped by {recording.stopReason.replace("-", " ")}</span>
+                    {t("rec.captured", { seconds: (recording.durationMs / 1000).toFixed(1) })}
+                    <span className="text-slate-500"> · {t(`rec.stop.${recording.stopReason}`)}</span>
                   </p>
                   {audioUrl && <audio controls src={audioUrl} className="mt-3 w-full" />}
-                  <p className="mt-3 text-xs text-slate-500">Voice analysis is being connected next.</p>
+                  <p className="mt-3 text-xs text-slate-500">{t("rec.pending")}</p>
                 </>
               ) : (
-                <p className="text-sm text-amber-200">Couldn't hear clearly. Move somewhere quieter and try again.</p>
+                <p className="text-sm text-amber-200">{t("rec.noSpeech")}</p>
               )}
             </motion.div>
           )}

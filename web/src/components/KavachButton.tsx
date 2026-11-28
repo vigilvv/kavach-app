@@ -1,4 +1,5 @@
 import { motion, type MotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { useI18n } from "../i18n";
 import { KavachIcon } from "./KavachIcon";
 
 export type KavachButtonState = "idle" | "listening" | "processing";
@@ -9,11 +10,7 @@ const COLORS: Record<KavachButtonState, { rgb: string; text: string }> = {
   processing: { rgb: "139 123 255", text: "text-kavach-violet" },
 };
 
-const LABELS: Record<KavachButtonState, string> = {
-  idle: "Start speaking: describe the suspicious call or message",
-  listening: "Stop recording",
-  processing: "Checking",
-};
+const LABELS = { idle: "button.idle", listening: "button.listening", processing: "button.processing" } as const;
 
 interface Props {
   state: KavachButtonState;
@@ -28,6 +25,7 @@ interface Props {
  * follows mic level. Processing: rotating gradient ring.
  */
 export function KavachButton({ state, level, onPress, disabled }: Props) {
+  const { t } = useI18n();
   const reduce = useReducedMotion();
   const smooth = useSpring(level, { stiffness: 300, damping: 25, mass: 0.4 });
   const ringScale = useTransform(smooth, [0, 1], [1, reduce ? 1.06 : 1.35]);
@@ -78,7 +76,7 @@ export function KavachButton({ state, level, onPress, disabled }: Props) {
         type="button"
         onClick={onPress}
         disabled={disabled || state === "processing"}
-        aria-label={LABELS[state]}
+        aria-label={t(LABELS[state])}
         aria-pressed={state === "listening"}
         whileHover={reduce || state === "processing" ? undefined : { scale: 1.03 }}
         whileTap={reduce || state === "processing" ? undefined : { scale: 0.96 }}

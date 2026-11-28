@@ -15,6 +15,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router";
 import { Layout } from "./components/Layout";
+import { detectInitialLanguage, I18nProvider, loadMessages } from "./i18n";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
 
@@ -28,8 +29,14 @@ const router = createBrowserRouter([
   },
 ]);
 
+// Load the visitor's language before first paint so the page doesn't flash English.
+const initialLang = detectInitialLanguage();
+const initialMessages = await loadMessages(initialLang);
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <I18nProvider initialLang={initialLang} initialMessages={initialMessages}>
+      <RouterProvider router={router} />
+    </I18nProvider>
   </StrictMode>,
 );
