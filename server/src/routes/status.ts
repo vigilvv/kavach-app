@@ -14,10 +14,9 @@ function llmKey(env: Env, provider: "anthropic" | "openrouter") {
 /** Public, key-free summary of what is configured. Never returns key values. */
 export function buildStatus(env: Env) {
   const voice = {
-    primary: env.VOICE_PRIMARY,
-    secondary: env.VOICE_SECONDARY,
     elevenlabs: state(env, env.ELEVENLABS_API_KEY),
-    sarvam: state(env, env.SARVAM_API_KEY),
+    sttModel: env.ELEVENLABS_STT_MODEL,
+    ttsModel: env.ELEVENLABS_TTS_MODEL,
   };
   const llm = {
     decision: {
@@ -34,7 +33,7 @@ export function buildStatus(env: Env) {
   };
   const news = { gnews: state(env, env.GNEWS_API_KEY), fallback: "google-news-rss" as const };
 
-  const voiceReady = voice.elevenlabs !== "key not set" || voice.sarvam !== "key not set";
+  const voiceReady = voice.elevenlabs !== "key not set";
   const llmReady = llm.decision.state !== "key not set";
 
   return {
@@ -63,7 +62,6 @@ export function statusRouter(env: Env) {
       db: dbOk ? "up" : "down",
       providers: {
         elevenlabs: s.voice.elevenlabs,
-        sarvam: s.voice.sarvam,
         decision: s.llm.decision.state,
         escalation: s.llm.escalation.state,
         gnews: s.news.gnews,

@@ -6,12 +6,20 @@ import express, { type ErrorRequestHandler } from "express";
 import helmet from "helmet";
 import type { Env } from "./config/env.js";
 import { languagesRouter } from "./routes/languages.js";
+import { logProviderEvent } from "./lib/providerEvents.js";
 import { statusRouter } from "./routes/status.js";
+import { voiceRouter } from "./routes/voice.js";
+import { createVoiceRouter, type VoiceRouter } from "./voice/index.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const WEB_DIST = process.env.WEB_DIST ?? path.resolve(here, "../../web/dist");
 
-export function createApp(env: Env) {
+export interface AppDeps {
+  voice?: VoiceRouter;
+}
+
+export function createApp(env: Env, deps: AppDeps = {}) {
+  const voice = deps.voice ?? createVoiceRouter(env, logProviderEvent);
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
@@ -38,6 +46,7 @@ export function createApp(env: Env) {
 
   app.use("/api", statusRouter(env));
   app.use("/api", languagesRouter());
+  app.use("/api", voiceRouter(voice));
   app.use("/api", (_req, res) => {
     res.status(404).json({ error: "not found" });
   });

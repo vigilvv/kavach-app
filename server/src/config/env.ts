@@ -35,7 +35,6 @@ const num = (def: number) =>
 const withDefault = (def: string) => optionalString.transform((v) => v ?? def);
 
 const llmProvider = withDefault("anthropic").pipe(z.enum(["anthropic", "openrouter"]));
-const voiceProvider = withDefault("elevenlabs").pipe(z.enum(["elevenlabs", "sarvam"]));
 
 const EnvSchema = z.object({
   NODE_ENV: withDefault("development"),
@@ -55,13 +54,15 @@ const EnvSchema = z.object({
   ESCALATION_CONFIDENCE: num(0.85).pipe(z.number().min(0).max(1)),
   ESCALATION_WEB_SEARCH: bool(true),
 
+  // Voice: ElevenLabs only for the hackathon (Sarvam can be added later as a fallback).
   ELEVENLABS_API_KEY: optionalString,
-  ELEVENLABS_STT_MODEL: optionalString,
-  ELEVENLABS_TTS_MODEL: optionalString,
-  ELEVENLABS_VOICE_ID_DEFAULT: optionalString,
-  SARVAM_API_KEY: optionalString,
-  VOICE_PRIMARY: voiceProvider,
-  VOICE_SECONDARY: optionalString.transform((v) => v ?? "sarvam").pipe(z.enum(["elevenlabs", "sarvam", "none"])),
+  ELEVENLABS_STT_MODEL: withDefault("scribe_v3"),
+  // eleven_v3 covers all 13 languages on the standard TTS endpoint (v4 is Text-to-Dialogue only).
+  ELEVENLABS_TTS_MODEL: withDefault("eleven_v3"),
+  // Example voice from the ElevenLabs docs; pick Indian-language voices in your account and set these.
+  ELEVENLABS_VOICE_ID_DEFAULT: withDefault("JBFqnCBsd6RMkjVDRZzb"),
+  /** Per-language overrides: "hi:voiceId,ta:voiceId". */
+  ELEVENLABS_VOICE_IDS: optionalString,
 
   GNEWS_API_KEY: optionalString,
 

@@ -7,8 +7,8 @@ describe("loadEnv", () => {
     expect(e.PORT).toBe(8080);
     expect(e.DECISION_MODEL).toBe("claude-haiku-5-5");
     expect(e.ESCALATION_MODEL).toBe("claude-opus-5-5");
-    expect(e.VOICE_PRIMARY).toBe("elevenlabs");
-    expect(e.VOICE_SECONDARY).toBe("sarvam");
+    expect(e.ELEVENLABS_STT_MODEL).toBe("scribe_v3");
+    expect(e.ELEVENLABS_TTS_MODEL).toBe("eleven_v3");
     expect(e.ESCALATION_CONFIDENCE).toBe(0.85);
     expect(e.MOCK_PROVIDERS).toBe(false);
     expect(e.SEED_DEMO_TRENDS).toBe(true);
@@ -22,6 +22,6 @@ describe("loadEnv", () => {
   });
 
   it("rejects invalid provider names without echoing values", () => {
-    expect(() => loadEnv({ VOICE_PRIMARY: "nope" })).toThrow(/VOICE_PRIMARY/);
+    expect(() => loadEnv({ DECISION_PROVIDER: "nope" })).toThrow(/DECISION_PROVIDER/);
   });
 });

@@ -7,7 +7,6 @@ describe("buildStatus", () => {
     const s = buildStatus(loadEnv({}));
     expect(s.demoMode).toBe(true);
     expect(s.voice.elevenlabs).toBe("key not set");
-    expect(s.voice.sarvam).toBe("key not set");
     expect(s.llm.decision.state).toBe("key not set");
     expect(s.news.gnews).toBe("key not set");
   });
@@ -25,10 +24,10 @@ describe("buildStatus", () => {
   });
 
   it("is ready when keys are set and never leaks key values", () => {
-    const s = buildStatus(loadEnv({ ANTHROPIC_API_KEY: "sk-secret-123", SARVAM_API_KEY: "sv-secret" }));
+    const s = buildStatus(loadEnv({ ANTHROPIC_API_KEY: "sk-secret-123", ELEVENLABS_API_KEY: "el-secret" }));
     expect(s.demoMode).toBe(false);
     expect(s.llm.decision.state).toBe("ready");
-    expect(s.voice.sarvam).toBe("ready");
+    expect(s.voice.elevenlabs).toBe("ready");
     expect(JSON.stringify(s)).not.toContain("secret");
   });
 

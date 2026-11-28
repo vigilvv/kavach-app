@@ -4,7 +4,7 @@ export interface Status {
   name: string;
   mock: boolean;
   demoMode: boolean;
-  voice: { primary: string; secondary: string; elevenlabs: ProviderState; sarvam: ProviderState; ready: boolean };
+  voice: { elevenlabs: ProviderState; sttModel: string; ttsModel: string; ready: boolean };
   llm: {
     decision: { provider: string; model: string; state: ProviderState };
     escalation: { provider: string; model: string; state: ProviderState; webSearch: boolean };
