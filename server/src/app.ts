@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import express, { type ErrorRequestHandler } from "express";
 import helmet from "helmet";
 import type { Env } from "./config/env.js";
+import { languagesRouter } from "./routes/languages.js";
 import { statusRouter } from "./routes/status.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -36,6 +37,7 @@ export function createApp(env: Env) {
   app.use(cookieParser());
 
   app.use("/api", statusRouter(env));
+  app.use("/api", languagesRouter());
   app.use("/api", (_req, res) => {
     res.status(404).json({ error: "not found" });
   });

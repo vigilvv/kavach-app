@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="k" x1="10" y1="4" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff6b81"/>
+      <stop offset="1" stop-color="#ff2d55"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield -->
+  <path d="M32 5 L53 12.5 V29.5 C53 43.5 44 53.5 32 59 C20 53.5 11 43.5 11 29.5 V12.5 Z"
+        stroke="url(#k)" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Sound wave -->
+  <g stroke="url(#k)" stroke-width="3.5" stroke-linecap="round">
+    <line x1="21" y1="28" x2="21" y2="34"/>
+    <line x1="26.5" y1="23" x2="26.5" y2="39"/>
+    <line x1="32" y1="18" x2="32" y2="44"/>
+    <line x1="37.5" y1="23" x2="37.5" y2="39"/>
+    <line x1="43" y1="28" x2="43" y2="34"/>
+  </g>
+</svg>

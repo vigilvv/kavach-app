@@ -1,9 +1,16 @@
+import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      // Config shared with the server (languages list), single source of truth.
+      "@shared": fileURLToPath(new URL("../server/src/config", import.meta.url)),
+    },
+  },
   server: {
     port: 5173,
     proxy: { "/api": "http://localhost:8080" },

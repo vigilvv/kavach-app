@@ -23,5 +23,8 @@
     "esbuild@0.25.12": true,
     "esbuild@0.28.2": true,
     "fsevents": false
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
   }
 }
