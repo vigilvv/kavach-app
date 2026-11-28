@@ -1,6 +1,7 @@
 CLAUDE.md
 plan.md
 PLAN.md
+DECISIONS.md
 node_modules/
 dist/
 .env
