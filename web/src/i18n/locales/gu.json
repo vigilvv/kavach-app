@@ -98,5 +98,19 @@
   "trace.reason.writer_concern": "જવાબ લખનારને નિર્ણય પર શંકા હતી",
   "trace.time": "સમય: {seconds} સે",
   "trace.cost": "ખર્ચ: ₹{cost}",
-  "trace.redacted": "છુપાવેલી અંગત વિગતો: {count}"
+  "trace.redacted": "છુપાવેલી અંગત વિગતો: {count}",
+  "trend.title": "આજે લોકો કઈ છેતરપિંડી વિશે પૂછી રહ્યા છે",
+  "trend.seeMore": "બધી છેતરપિંડી જુઓ →",
+  "trend.count.day": "આજે {count} તપાસ",
+  "trend.count.week": "આ અઠવાડિયે {count} તપાસ",
+  "trend.count.month": "આ મહિને {count} તપાસ",
+  "trend.count.year": "આ વર્ષે {count} તપાસ",
+  "trend.range.day": "આજે",
+  "trend.range.week": "આ અઠવાડિયું",
+  "trend.range.month": "આ મહિનો",
+  "trend.range.year": "આ વર્ષ",
+  "trend.all": "બધી",
+  "scams.title": "ભારતમાં હાલ ચાલતી છેતરપિંડી",
+  "scams.subtitle": "જોખમના સંકેતો અને શું કરવું તે જોવા કોઈ છેતરપિંડી પર ટૅપ કરો.",
+  "trend.demoNote": "આંકડામાં ડેમો ડેટા સામેલ છે."
 }

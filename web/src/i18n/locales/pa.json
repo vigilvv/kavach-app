@@ -98,5 +98,19 @@
   "trace.reason.writer_concern": "ਜਵਾਬ ਲਿਖਣ ਵਾਲੇ ਨੂੰ ਫ਼ੈਸਲੇ 'ਤੇ ਸ਼ੱਕ ਸੀ",
   "trace.time": "ਸਮਾਂ: {seconds} ਸਕਿੰਟ",
   "trace.cost": "ਖ਼ਰਚਾ: ₹{cost}",
-  "trace.redacted": "ਲੁਕਾਏ ਨਿੱਜੀ ਵੇਰਵੇ: {count}"
+  "trace.redacted": "ਲੁਕਾਏ ਨਿੱਜੀ ਵੇਰਵੇ: {count}",
+  "trend.title": "ਅੱਜ ਲੋਕ ਕਿਹੜੀਆਂ ਠੱਗੀਆਂ ਬਾਰੇ ਪੁੱਛ ਰਹੇ ਹਨ",
+  "trend.seeMore": "ਸਾਰੀਆਂ ਠੱਗੀਆਂ ਦੇਖੋ →",
+  "trend.count.day": "ਅੱਜ {count} ਜਾਂਚਾਂ",
+  "trend.count.week": "ਇਸ ਹਫ਼ਤੇ {count} ਜਾਂਚਾਂ",
+  "trend.count.month": "ਇਸ ਮਹੀਨੇ {count} ਜਾਂਚਾਂ",
+  "trend.count.year": "ਇਸ ਸਾਲ {count} ਜਾਂਚਾਂ",
+  "trend.range.day": "ਅੱਜ",
+  "trend.range.week": "ਇਹ ਹਫ਼ਤਾ",
+  "trend.range.month": "ਇਹ ਮਹੀਨਾ",
+  "trend.range.year": "ਇਹ ਸਾਲ",
+  "trend.all": "ਸਾਰੀਆਂ",
+  "scams.title": "ਭਾਰਤ ਵਿੱਚ ਇਸ ਵੇਲੇ ਚੱਲ ਰਹੀਆਂ ਠੱਗੀਆਂ",
+  "scams.subtitle": "ਖ਼ਤਰੇ ਦੇ ਸੰਕੇਤ ਅਤੇ ਕੀ ਕਰਨਾ ਹੈ ਦੇਖਣ ਲਈ ਕਿਸੇ ਠੱਗੀ 'ਤੇ ਟੈਪ ਕਰੋ।",
+  "trend.demoNote": "ਗਿਣਤੀ ਵਿੱਚ ਡੈਮੋ ਡਾਟਾ ਸ਼ਾਮਲ ਹੈ।"
 }

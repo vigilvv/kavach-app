@@ -98,5 +98,19 @@
   "trace.reason.writer_concern": "جواب لکھنے والے کو فیصلے پر شک تھا",
   "trace.time": "وقت: {seconds} سیکنڈ",
   "trace.cost": "خرچ: ₹{cost}",
-  "trace.redacted": "چھپائی گئی ذاتی تفصیلات: {count}"
+  "trace.redacted": "چھپائی گئی ذاتی تفصیلات: {count}",
+  "trend.title": "آج لوگ کن فراڈ کے بارے میں پوچھ رہے ہیں",
+  "trend.seeMore": "سبھی فراڈ دیکھیں ←",
+  "trend.count.day": "آج {count} جانچیں",
+  "trend.count.week": "اس ہفتے {count} جانچیں",
+  "trend.count.month": "اس مہینے {count} جانچیں",
+  "trend.count.year": "اس سال {count} جانچیں",
+  "trend.range.day": "آج",
+  "trend.range.week": "یہ ہفتہ",
+  "trend.range.month": "یہ مہینہ",
+  "trend.range.year": "یہ سال",
+  "trend.all": "سبھی",
+  "scams.title": "بھارت میں اس وقت چل رہے فراڈ",
+  "scams.subtitle": "خطرے کی علامات اور کیا کریں جاننے کے لیے کسی فراڈ پر ٹیپ کریں۔",
+  "trend.demoNote": "گنتی میں ڈیمو ڈیٹا شامل ہے۔"
 }

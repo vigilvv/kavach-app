@@ -11,6 +11,7 @@ import type { PipelineDeps } from "./analysis/pipeline.js";
 import { logCheck } from "./lib/checks.js";
 import { logProviderEvent } from "./lib/providerEvents.js";
 import { checkRouter } from "./routes/check.js";
+import { trendsRouter } from "./routes/trends.js";
 import { statusRouter } from "./routes/status.js";
 import { voiceRouter } from "./routes/voice.js";
 import { createVoiceRouter, type VoiceRouter } from "./voice/index.js";
@@ -55,6 +56,7 @@ export function createApp(env: Env, deps: AppDeps = {}) {
   app.use("/api", statusRouter(env));
   app.use("/api", languagesRouter());
   app.use("/api", voiceRouter(voice));
+  app.use("/api", trendsRouter());
   app.use("/api", checkRouter(voice, pipeline, deps.onCheck ?? logCheck));
   app.use("/api", (_req, res) => {
     res.status(404).json({ error: "not found" });

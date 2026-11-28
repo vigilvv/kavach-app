@@ -3,10 +3,16 @@ import { env } from "./config/env.js";
 import { pool } from "./db/client.js";
 import { runMigrations, waitForDb } from "./db/migrate.js";
 import { buildStatus } from "./routes/status.js";
+import { seedDemoTrends } from "./trends/seed.js";
 
 async function main() {
   await waitForDb();
   await runMigrations();
+  if (env.SEED_DEMO_TRENDS) {
+    const t0 = Date.now();
+    const n = await seedDemoTrends().catch((err: unknown) => (console.warn("[seed] demo trends failed:", err instanceof Error ? err.message : err), 0));
+    if (n) console.log(`[seed] inserted ${n} demo checks for trends in ${Date.now() - t0} ms`);
+  }
 
   const app = createApp(env);
   const server = app.listen(env.PORT, () => {

@@ -98,5 +98,19 @@
   "trace.reason.writer_concern": "जवाब लिखने वाले को फ़ैसले पर संदेह था",
   "trace.time": "समय: {seconds} सेकंड",
   "trace.cost": "लागत: ₹{cost}",
-  "trace.redacted": "छिपाई गई निजी जानकारी: {count}"
+  "trace.redacted": "छिपाई गई निजी जानकारी: {count}",
+  "trend.title": "आज लोग किन स्कैम के बारे में पूछ रहे हैं",
+  "trend.seeMore": "सभी स्कैम देखें →",
+  "trend.count.day": "आज {count} जाँचें",
+  "trend.count.week": "इस हफ़्ते {count} जाँचें",
+  "trend.count.month": "इस महीने {count} जाँचें",
+  "trend.count.year": "इस साल {count} जाँचें",
+  "trend.range.day": "आज",
+  "trend.range.week": "इस हफ़्ते",
+  "trend.range.month": "इस महीने",
+  "trend.range.year": "इस साल",
+  "trend.all": "सभी",
+  "scams.title": "भारत में अभी चल रहे स्कैम",
+  "scams.subtitle": "ख़तरे के संकेत और बचाव जानने के लिए किसी स्कैम पर टैप करें।",
+  "trend.demoNote": "गिनती में डेमो डेटा शामिल है।"
 }

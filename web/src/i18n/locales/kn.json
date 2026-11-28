@@ -98,5 +98,19 @@
   "trace.reason.writer_concern": "ಉತ್ತರ ಬರೆದವರಿಗೆ ತೀರ್ಪಿನ ಬಗ್ಗೆ ಅನುಮಾನವಿತ್ತು",
   "trace.time": "ಸಮಯ: {seconds} ಸೆ",
   "trace.cost": "ವೆಚ್ಚ: ₹{cost}",
-  "trace.redacted": "ಮರೆಮಾಡಿದ ವೈಯಕ್ತಿಕ ವಿವರಗಳು: {count}"
+  "trace.redacted": "ಮರೆಮಾಡಿದ ವೈಯಕ್ತಿಕ ವಿವರಗಳು: {count}",
+  "trend.title": "ಇಂದು ಜನರು ಕೇಳುತ್ತಿರುವ ವಂಚನೆಗಳು",
+  "trend.seeMore": "ಎಲ್ಲ ವಂಚನೆಗಳನ್ನು ನೋಡಿ →",
+  "trend.count.day": "ಇಂದು {count} ಪರಿಶೀಲನೆಗಳು",
+  "trend.count.week": "ಈ ವಾರ {count} ಪರಿಶೀಲನೆಗಳು",
+  "trend.count.month": "ಈ ತಿಂಗಳು {count} ಪರಿಶೀಲನೆಗಳು",
+  "trend.count.year": "ಈ ವರ್ಷ {count} ಪರಿಶೀಲನೆಗಳು",
+  "trend.range.day": "ಇಂದು",
+  "trend.range.week": "ಈ ವಾರ",
+  "trend.range.month": "ಈ ತಿಂಗಳು",
+  "trend.range.year": "ಈ ವರ್ಷ",
+  "trend.all": "ಎಲ್ಲ",
+  "scams.title": "ಭಾರತದಲ್ಲಿ ಈಗ ನಡೆಯುತ್ತಿರುವ ವಂಚನೆಗಳು",
+  "scams.subtitle": "ಅಪಾಯದ ಸೂಚನೆಗಳು ಮತ್ತು ಏನು ಮಾಡಬೇಕು ಎಂದು ನೋಡಲು ಒಂದು ವಂಚನೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.",
+  "trend.demoNote": "ಸಂಖ್ಯೆಗಳಲ್ಲಿ ಡೆಮೊ ಡೇಟಾ ಸೇರಿದೆ."
 }

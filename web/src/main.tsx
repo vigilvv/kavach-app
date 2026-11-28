@@ -18,12 +18,14 @@ import { Layout } from "./components/Layout";
 import { detectInitialLanguage, I18nProvider, loadMessages } from "./i18n";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
+import { Scams } from "./pages/Scams";
 
 const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
       { path: "/", element: <Home /> },
+      { path: "/scams", element: <Scams /> },
       { path: "*", element: <NotFound /> },
     ],
   },

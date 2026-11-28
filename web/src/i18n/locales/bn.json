@@ -98,5 +98,19 @@
   "trace.reason.writer_concern": "উত্তর লেখক রায় নিয়ে সন্দেহ করেছে",
   "trace.time": "সময়: {seconds} সেকেন্ড",
   "trace.cost": "খরচ: ₹{cost}",
-  "trace.redacted": "লুকানো ব্যক্তিগত তথ্য: {count}"
+  "trace.redacted": "লুকানো ব্যক্তিগত তথ্য: {count}",
+  "trend.title": "আজ মানুষ কোন স্ক্যাম নিয়ে জানতে চাইছেন",
+  "trend.seeMore": "সব স্ক্যাম দেখুন →",
+  "trend.count.day": "আজ {count}টি যাচাই",
+  "trend.count.week": "এই সপ্তাহে {count}টি যাচাই",
+  "trend.count.month": "এই মাসে {count}টি যাচাই",
+  "trend.count.year": "এই বছরে {count}টি যাচাই",
+  "trend.range.day": "আজ",
+  "trend.range.week": "এই সপ্তাহ",
+  "trend.range.month": "এই মাস",
+  "trend.range.year": "এই বছর",
+  "trend.all": "সব",
+  "scams.title": "ভারতে এখন চলা স্ক্যাম",
+  "scams.subtitle": "বিপদের লক্ষণ ও কী করবেন জানতে কোনো স্ক্যামে ট্যাপ করুন।",
+  "trend.demoNote": "সংখ্যায় ডেমো ডেটা অন্তর্ভুক্ত।"
 }

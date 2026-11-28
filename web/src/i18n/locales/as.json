@@ -98,5 +98,19 @@
   "trace.reason.writer_concern": "উত্তৰ লিখোঁতাৰ ৰায়ত সন্দেহ আছিল",
   "trace.time": "সময়: {seconds} ছে",
   "trace.cost": "খৰচ: ₹{cost}",
-  "trace.redacted": "লুকুৱাই ৰখা ব্যক্তিগত তথ্য: {count}"
+  "trace.redacted": "লুকুৱাই ৰখা ব্যক্তিগত তথ্য: {count}",
+  "trend.title": "আজি মানুহে কোনবোৰ প্ৰতাৰণাৰ বিষয়ে সুধিছে",
+  "trend.seeMore": "সকলো প্ৰতাৰণা চাওক →",
+  "trend.count.day": "আজি {count}টা পৰীক্ষা",
+  "trend.count.week": "এই সপ্তাহত {count}টা পৰীক্ষা",
+  "trend.count.month": "এই মাহত {count}টা পৰীক্ষা",
+  "trend.count.year": "এই বছৰত {count}টা পৰীক্ষা",
+  "trend.range.day": "আজি",
+  "trend.range.week": "এই সপ্তাহ",
+  "trend.range.month": "এই মাহ",
+  "trend.range.year": "এই বছৰ",
+  "trend.all": "সকলো",
+  "scams.title": "ভাৰতত এতিয়া চলি থকা প্ৰতাৰণা",
+  "scams.subtitle": "বিপদৰ সংকেত আৰু কি কৰিব চাবলৈ এটা প্ৰতাৰণাত টেপ কৰক।",
+  "trend.demoNote": "সংখ্যাত ডেমো তথ্যও আছে।"
 }

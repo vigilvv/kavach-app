@@ -98,5 +98,19 @@
   "trace.reason.writer_concern": "മറുപടി എഴുതിയയാൾക്ക് തീരുമാനത്തിൽ സംശയം തോന്നി",
   "trace.time": "സമയം: {seconds} സെ",
   "trace.cost": "ചെലവ്: ₹{cost}",
-  "trace.redacted": "മറച്ച വ്യക്തിഗത വിവരങ്ങൾ: {count}"
+  "trace.redacted": "മറച്ച വ്യക്തിഗത വിവരങ്ങൾ: {count}",
+  "trend.title": "ഇന്ന് ആളുകൾ ചോദിക്കുന്ന തട്ടിപ്പുകൾ",
+  "trend.seeMore": "എല്ലാ തട്ടിപ്പുകളും കാണുക →",
+  "trend.count.day": "ഇന്ന് {count} പരിശോധനകൾ",
+  "trend.count.week": "ഈ ആഴ്ച {count} പരിശോധനകൾ",
+  "trend.count.month": "ഈ മാസം {count} പരിശോധനകൾ",
+  "trend.count.year": "ഈ വർഷം {count} പരിശോധനകൾ",
+  "trend.range.day": "ഇന്ന്",
+  "trend.range.week": "ഈ ആഴ്ച",
+  "trend.range.month": "ഈ മാസം",
+  "trend.range.year": "ഈ വർഷം",
+  "trend.all": "എല്ലാം",
+  "scams.title": "ഇന്ത്യയിൽ ഇപ്പോൾ നടക്കുന്ന തട്ടിപ്പുകൾ",
+  "scams.subtitle": "അപകട സൂചനകളും എന്തു ചെയ്യണമെന്നും കാണാൻ ഒരു തട്ടിപ്പിൽ ടാപ്പ് ചെയ്യൂ.",
+  "trend.demoNote": "എണ്ണത്തിൽ ഡെമോ ഡാറ്റയും ഉൾപ്പെടുന്നു."
 }

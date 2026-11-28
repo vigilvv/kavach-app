@@ -98,5 +98,19 @@
   "trace.reason.writer_concern": "ଉତ୍ତର ଲେଖକଙ୍କୁ ରାୟ ଉପରେ ସନ୍ଦେହ ଥିଲା",
   "trace.time": "ସମୟ: {seconds} ସେ",
   "trace.cost": "ଖର୍ଚ୍ଚ: ₹{cost}",
-  "trace.redacted": "ଲୁଚାଯାଇଥିବା ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ: {count}"
+  "trace.redacted": "ଲୁଚାଯାଇଥିବା ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ: {count}",
+  "trend.title": "ଆଜି ଲୋକେ କେଉଁ ଠକେଇ ବିଷୟରେ ପଚାରୁଛନ୍ତି",
+  "trend.seeMore": "ସବୁ ଠକେଇ ଦେଖନ୍ତୁ →",
+  "trend.count.day": "ଆଜି {count}ଟି ଯାଞ୍ଚ",
+  "trend.count.week": "ଏହି ସପ୍ତାହରେ {count}ଟି ଯାଞ୍ଚ",
+  "trend.count.month": "ଏହି ମାସରେ {count}ଟି ଯାଞ୍ଚ",
+  "trend.count.year": "ଏହି ବର୍ଷରେ {count}ଟି ଯାଞ୍ଚ",
+  "trend.range.day": "ଆଜି",
+  "trend.range.week": "ଏହି ସପ୍ତାହ",
+  "trend.range.month": "ଏହି ମାସ",
+  "trend.range.year": "ଏହି ବର୍ଷ",
+  "trend.all": "ସବୁ",
+  "scams.title": "ଭାରତରେ ଏବେ ଚାଲିଥିବା ଠକେଇ",
+  "scams.subtitle": "ବିପଦ ସଙ୍କେତ ଓ କ'ଣ କରିବେ ଦେଖିବାକୁ ଏକ ଠକେଇ ଉପରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।",
+  "trend.demoNote": "ସଂଖ୍ୟାରେ ଡେମୋ ଡାଟା ସାମିଲ।"
 }

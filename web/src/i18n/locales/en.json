@@ -98,5 +98,19 @@
   "trace.reason.writer_concern": "the reply writer doubted the verdict",
   "trace.time": "Time: {seconds} s",
   "trace.cost": "Cost: ₹{cost}",
-  "trace.redacted": "Personal details hidden: {count}"
+  "trace.redacted": "Personal details hidden: {count}",
+  "trend.title": "Scams people are asking about today",
+  "trend.seeMore": "See all scams →",
+  "trend.count.day": "{count} checks today",
+  "trend.count.week": "{count} checks this week",
+  "trend.count.month": "{count} checks this month",
+  "trend.count.year": "{count} checks this year",
+  "trend.range.day": "Today",
+  "trend.range.week": "This week",
+  "trend.range.month": "This month",
+  "trend.range.year": "This year",
+  "trend.all": "All",
+  "scams.title": "Scams in India right now",
+  "scams.subtitle": "Tap a scam to see the warning signs and what to do.",
+  "trend.demoNote": "Counts include demo data."
 }

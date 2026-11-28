@@ -5,6 +5,7 @@ import { HowItWorks } from "../components/HowItWorks";
 import { KavachButton, type KavachButtonState } from "../components/KavachButton";
 import { ResultSheet } from "../components/ResultSheet";
 import { ScreenshotPicker } from "../components/ScreenshotPicker";
+import { TrendingSection } from "../components/TrendingSection";
 import { useI18n } from "../i18n";
 import { BrowserRecognizer, canRecognizeInBrowser } from "../lib/browserSpeech";
 import { type CheckResult, submitCheck } from "../lib/check";
@@ -169,6 +170,7 @@ export function Home() {
         </AnimatePresence>
       </section>
 
+      <TrendingSection />
       <HowItWorks />
 
       <ResultSheet

@@ -98,5 +98,19 @@
   "trace.reason.writer_concern": "జవాబు రాసినవారు తీర్పుపై సందేహించారు",
   "trace.time": "సమయం: {seconds} సె",
   "trace.cost": "ఖర్చు: ₹{cost}",
-  "trace.redacted": "దాచిన వ్యక్తిగత వివరాలు: {count}"
+  "trace.redacted": "దాచిన వ్యక్తిగత వివరాలు: {count}",
+  "trend.title": "ఈరోజు ప్రజలు అడుగుతున్న మోసాలు",
+  "trend.seeMore": "అన్ని మోసాలు చూడండి →",
+  "trend.count.day": "ఈరోజు {count} తనిఖీలు",
+  "trend.count.week": "ఈ వారం {count} తనిఖీలు",
+  "trend.count.month": "ఈ నెల {count} తనిఖీలు",
+  "trend.count.year": "ఈ సంవత్సరం {count} తనిఖీలు",
+  "trend.range.day": "ఈరోజు",
+  "trend.range.week": "ఈ వారం",
+  "trend.range.month": "ఈ నెల",
+  "trend.range.year": "ఈ సంవత్సరం",
+  "trend.all": "అన్నీ",
+  "scams.title": "భారతదేశంలో ఇప్పుడు జరుగుతున్న మోసాలు",
+  "scams.subtitle": "ప్రమాద సంకేతాలు, ఏం చేయాలో చూడటానికి ఒక మోసాన్ని నొక్కండి.",
+  "trend.demoNote": "లెక్కల్లో డెమో డేటా కూడా ఉంది."
 }

@@ -98,5 +98,19 @@
   "trace.reason.writer_concern": "பதில் எழுதியவர் முடிவைச் சந்தேகித்தார்",
   "trace.time": "நேரம்: {seconds} வி",
   "trace.cost": "செலவு: ₹{cost}",
-  "trace.redacted": "மறைக்கப்பட்ட தனிப்பட்ட விவரங்கள்: {count}"
+  "trace.redacted": "மறைக்கப்பட்ட தனிப்பட்ட விவரங்கள்: {count}",
+  "trend.title": "இன்று மக்கள் கேட்கும் மோசடிகள்",
+  "trend.seeMore": "எல்லா மோசடிகளையும் பார்க்க →",
+  "trend.count.day": "இன்று {count} சரிபார்ப்புகள்",
+  "trend.count.week": "இந்த வாரம் {count} சரிபார்ப்புகள்",
+  "trend.count.month": "இந்த மாதம் {count} சரிபார்ப்புகள்",
+  "trend.count.year": "இந்த ஆண்டு {count} சரிபார்ப்புகள்",
+  "trend.range.day": "இன்று",
+  "trend.range.week": "இந்த வாரம்",
+  "trend.range.month": "இந்த மாதம்",
+  "trend.range.year": "இந்த ஆண்டு",
+  "trend.all": "அனைத்தும்",
+  "scams.title": "இந்தியாவில் இப்போது நடக்கும் மோசடிகள்",
+  "scams.subtitle": "எச்சரிக்கை அறிகுறிகளையும் செய்ய வேண்டியதையும் பார்க்க ஒரு மோசடியைத் தட்டுங்கள்.",
+  "trend.demoNote": "எண்ணிக்கையில் டெமோ தரவும் அடங்கும்."
 }

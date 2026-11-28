@@ -98,5 +98,19 @@
   "trace.reason.writer_concern": "उत्तर लिहिणाऱ्याला निकालाबद्दल शंका होती",
   "trace.time": "वेळ: {seconds} से",
   "trace.cost": "खर्च: ₹{cost}",
-  "trace.redacted": "लपवलेले वैयक्तिक तपशील: {count}"
+  "trace.redacted": "लपवलेले वैयक्तिक तपशील: {count}",
+  "trend.title": "आज लोक कोणत्या फसवणुकीबद्दल विचारत आहेत",
+  "trend.seeMore": "सर्व फसवणुकी पाहा →",
+  "trend.count.day": "आज {count} तपासण्या",
+  "trend.count.week": "या आठवड्यात {count} तपासण्या",
+  "trend.count.month": "या महिन्यात {count} तपासण्या",
+  "trend.count.year": "या वर्षी {count} तपासण्या",
+  "trend.range.day": "आज",
+  "trend.range.week": "हा आठवडा",
+  "trend.range.month": "हा महिना",
+  "trend.range.year": "हे वर्ष",
+  "trend.all": "सर्व",
+  "scams.title": "भारतात सध्या सुरू असलेल्या फसवणुकी",
+  "scams.subtitle": "धोक्याची चिन्हे आणि काय करायचे ते पाहण्यासाठी एखाद्या फसवणुकीवर टॅप करा.",
+  "trend.demoNote": "आकड्यांमध्ये डेमो डेटा समाविष्ट आहे."
 }
