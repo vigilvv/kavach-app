@@ -5,8 +5,10 @@ describe("loadEnv", () => {
   it("boots with an empty environment using defaults", () => {
     const e = loadEnv({});
     expect(e.PORT).toBe(8080);
-    expect(e.DECISION_MODEL).toBe("claude-haiku-5-5");
+    expect(e.WRITER_MODEL).toBe("claude-haiku-5-5");
     expect(e.ESCALATION_MODEL).toBe("claude-opus-5-5");
+    expect(e.DECISION_PRIMARY).toBe("cloudflare:@cf/cloudflare/clef-flash");
+    expect(e.DECISION_SECOND).toBe("openai:gpt-6-luna");
     expect(e.ELEVENLABS_STT_MODEL).toBe("scribe_v3");
     expect(e.ELEVENLABS_TTS_MODEL).toBe("eleven_v3");
     expect(e.ESCALATION_CONFIDENCE).toBe(0.85);
@@ -22,6 +24,6 @@ describe("loadEnv", () => {
   });
 
   it("rejects invalid provider names without echoing values", () => {
-    expect(() => loadEnv({ DECISION_PROVIDER: "nope" })).toThrow(/DECISION_PROVIDER/);
+    expect(() => loadEnv({ DECISION_PRIMARY: "nope:model" })).toThrow(/DECISION_PRIMARY/);
   });
 });

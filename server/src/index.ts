@@ -14,8 +14,7 @@ async function main() {
     console.log(`[kavach] listening on :${env.PORT}`);
     console.log(
       `[kavach] mock=${s.mock} demoMode=${s.demoMode} voice: elevenlabs=${s.voice.elevenlabs} (stt ${s.voice.sttModel}, tts ${s.voice.ttsModel}); ` +
-        `decision=${s.llm.decision.provider}:${s.llm.decision.model} (${s.llm.decision.state}); ` +
-        `escalation=${s.llm.escalation.provider}:${s.llm.escalation.model} (${s.llm.escalation.state}); gnews=${s.news.gnews}`,
+        `judges=${s.llm.judges.map((j) => `${j.provider}:${j.model} (${j.state})`).join(" + ")}; anthropic=${s.llm.writer.state}`,
     );
   });
 

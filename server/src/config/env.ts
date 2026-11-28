@@ -34,8 +34,6 @@ const num = (def: number) =>
 
 const withDefault = (def: string) => optionalString.transform((v) => v ?? def);
 
-const llmProvider = withDefault("anthropic").pipe(z.enum(["anthropic", "openrouter"]));
-
 const EnvSchema = z.object({
   NODE_ENV: withDefault("development"),
   PORT: int(8080),
@@ -44,15 +42,19 @@ const EnvSchema = z.object({
   DEMO_USERNAME: withDefault("judge"),
   DEMO_PASSWORD: withDefault("Kavach@2026"),
 
+  // Anthropic: Haiku (translate, read screenshots, write replies, news summaries) + Opus (hard cases).
   ANTHROPIC_API_KEY: optionalString,
-  OPENROUTER_API_KEY: optionalString,
-  DECISION_PROVIDER: llmProvider,
-  DECISION_MODEL: withDefault("claude-haiku-5-5"),
-  ESCALATION_PROVIDER: llmProvider,
+  WRITER_MODEL: withDefault("claude-haiku-5-5"),
   ESCALATION_MODEL: withDefault("claude-opus-5-5"),
+  ESCALATION_WEB_SEARCH: bool(true),
+  // Judges (decision models): "provider:model". Both must agree on SCAM for the fast path.
+  DECISION_PRIMARY: withDefault("cloudflare:@cf/cloudflare/clef-flash").pipe(z.string().regex(/^(cloudflare|openai|mock):.+$/)),
+  DECISION_SECOND: withDefault("openai:gpt-6-luna").pipe(z.string().regex(/^(cloudflare|openai|mock):.+$/)),
+  CLOUDFLARE_ACCOUNT_ID: optionalString,
+  CLOUDFLARE_API_TOKEN: optionalString,
+  OPENAI_API_KEY: optionalString,
   MOCK_PROVIDERS: bool(false),
   ESCALATION_CONFIDENCE: num(0.85).pipe(z.number().min(0).max(1)),
-  ESCALATION_WEB_SEARCH: bool(true),
 
   // Voice: ElevenLabs only for the hackathon (Sarvam can be added later as a fallback).
   ELEVENLABS_API_KEY: optionalString,
@@ -63,8 +65,6 @@ const EnvSchema = z.object({
   ELEVENLABS_VOICE_ID_DEFAULT: withDefault("JBFqnCBsd6RMkjVDRZzb"),
   /** Per-language overrides: "hi:voiceId,ta:voiceId". */
   ELEVENLABS_VOICE_IDS: optionalString,
-
-  GNEWS_API_KEY: optionalString,
 
   RATE_LIMIT_ANON_PER_DAY: int(10),
   RATE_LIMIT_USER_PER_DAY: int(50),

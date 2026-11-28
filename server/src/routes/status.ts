@@ -4,11 +4,20 @@ import { pingDb } from "../db/client.js";
 
 export type ProviderState = "ready" | "mock" | "key not set";
 
-const state = (env: Env, key: string | undefined): ProviderState =>
-  env.MOCK_PROVIDERS ? "mock" : key ? "ready" : "key not set";
+const state = (env: Env, ...keys: (string | undefined)[]): ProviderState =>
+  env.MOCK_PROVIDERS ? "mock" : keys.every(Boolean) ? "ready" : "key not set";
 
-function llmKey(env: Env, provider: "anthropic" | "openrouter") {
-  return provider === "anthropic" ? env.ANTHROPIC_API_KEY : env.OPENROUTER_API_KEY;
+/** "cloudflare:@cf/cloudflare/clef-flash" → { provider, model }. */
+export function parseJudgeSpec(spec: string): { provider: "cloudflare" | "openai" | "mock"; model: string } {
+  const i = spec.indexOf(":");
+  return { provider: spec.slice(0, i) as "cloudflare" | "openai" | "mock", model: spec.slice(i + 1) };
+}
+
+function judgeState(env: Env, spec: string): ProviderState {
+  const { provider } = parseJudgeSpec(spec);
+  if (provider === "mock") return "mock";
+  if (provider === "cloudflare") return state(env, env.CLOUDFLARE_ACCOUNT_ID, env.CLOUDFLARE_API_TOKEN);
+  return state(env, env.OPENAI_API_KEY);
 }
 
 /** Public, key-free summary of what is configured. Never returns key values. */
@@ -18,28 +27,23 @@ export function buildStatus(env: Env) {
     sttModel: env.ELEVENLABS_STT_MODEL,
     ttsModel: env.ELEVENLABS_TTS_MODEL,
   };
+  const anthropic = state(env, env.ANTHROPIC_API_KEY);
+  const judges = [env.DECISION_PRIMARY, env.DECISION_SECOND].map((spec) => ({ ...parseJudgeSpec(spec), state: judgeState(env, spec) }));
   const llm = {
-    decision: {
-      provider: env.DECISION_PROVIDER,
-      model: env.DECISION_MODEL,
-      state: state(env, llmKey(env, env.DECISION_PROVIDER)),
-    },
-    escalation: {
-      provider: env.ESCALATION_PROVIDER,
-      model: env.ESCALATION_MODEL,
-      state: state(env, llmKey(env, env.ESCALATION_PROVIDER)),
-      webSearch: env.ESCALATION_WEB_SEARCH,
-    },
+    judges,
+    writer: { model: env.WRITER_MODEL, state: anthropic },
+    escalation: { model: env.ESCALATION_MODEL, state: anthropic, webSearch: env.ESCALATION_WEB_SEARCH },
   };
-  const news = { gnews: state(env, env.GNEWS_API_KEY), fallback: "google-news-rss" as const };
+  const news = { source: "google-news-rss" as const };
 
   const voiceReady = voice.elevenlabs !== "key not set";
-  const llmReady = llm.decision.state !== "key not set";
+  // Full checks need both judges and Anthropic; otherwise Kavach degrades (see analysis/pipeline.ts).
+  const llmReady = anthropic !== "key not set" && judges.every((j) => j.state !== "key not set");
 
   return {
     name: "kavach",
     mock: env.MOCK_PROVIDERS,
-    // Demo mode: browser speech + rules classifier take over where keys are missing.
+    // Demo mode: browser speech and/or the basic check take over where keys are missing.
     demoMode: !voiceReady || !llmReady,
     voice: { ...voice, ready: voiceReady },
     llm: { ...llm, ready: llmReady },
@@ -62,9 +66,8 @@ export function statusRouter(env: Env) {
       db: dbOk ? "up" : "down",
       providers: {
         elevenlabs: s.voice.elevenlabs,
-        decision: s.llm.decision.state,
-        escalation: s.llm.escalation.state,
-        gnews: s.news.gnews,
+        judges: s.llm.judges.map((j) => `${j.provider}:${j.state}`),
+        anthropic: s.llm.writer.state,
       },
       uptimeSec: Math.round(process.uptime()),
     });

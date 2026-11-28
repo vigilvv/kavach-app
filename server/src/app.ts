@@ -6,7 +6,11 @@ import express, { type ErrorRequestHandler } from "express";
 import helmet from "helmet";
 import type { Env } from "./config/env.js";
 import { languagesRouter } from "./routes/languages.js";
+import { createPipelineDeps } from "./analysis/index.js";
+import type { PipelineDeps } from "./analysis/pipeline.js";
+import { logCheck } from "./lib/checks.js";
 import { logProviderEvent } from "./lib/providerEvents.js";
+import { checkRouter } from "./routes/check.js";
 import { statusRouter } from "./routes/status.js";
 import { voiceRouter } from "./routes/voice.js";
 import { createVoiceRouter, type VoiceRouter } from "./voice/index.js";
@@ -16,10 +20,14 @@ export const WEB_DIST = process.env.WEB_DIST ?? path.resolve(here, "../../web/di
 
 export interface AppDeps {
   voice?: VoiceRouter;
+  pipeline?: PipelineDeps;
+  /** Called with every finished check (defaults to the anonymous DB log). */
+  onCheck?: Parameters<typeof checkRouter>[2];
 }
 
 export function createApp(env: Env, deps: AppDeps = {}) {
   const voice = deps.voice ?? createVoiceRouter(env, logProviderEvent);
+  const pipeline = deps.pipeline ?? createPipelineDeps(env);
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
@@ -47,6 +55,7 @@ export function createApp(env: Env, deps: AppDeps = {}) {
   app.use("/api", statusRouter(env));
   app.use("/api", languagesRouter());
   app.use("/api", voiceRouter(voice));
+  app.use("/api", checkRouter(voice, pipeline, deps.onCheck ?? logCheck));
   app.use("/api", (_req, res) => {
     res.status(404).json({ error: "not found" });
   });

@@ -6,11 +6,12 @@ export interface Status {
   demoMode: boolean;
   voice: { elevenlabs: ProviderState; sttModel: string; ttsModel: string; ready: boolean };
   llm: {
-    decision: { provider: string; model: string; state: ProviderState };
-    escalation: { provider: string; model: string; state: ProviderState; webSearch: boolean };
+    judges: Array<{ provider: string; model: string; state: ProviderState }>;
+    writer: { model: string; state: ProviderState };
+    escalation: { model: string; state: ProviderState; webSearch: boolean };
     ready: boolean;
   };
-  news: { gnews: ProviderState; fallback: string };
+  news: { source: string };
 }
 
 export async function getJSON<T>(url: string, init?: RequestInit): Promise<T> {
