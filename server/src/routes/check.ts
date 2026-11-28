@@ -21,6 +21,8 @@ const Body = z.object({
   uiLang: z.enum(LANGUAGES.map((l) => l.code) as [LanguageCode, ...LanguageCode[]]).default("en"),
   /** Browser speech-recognition fallback: text instead of audio. */
   text: z.string().trim().max(2000).optional(),
+  /** Earlier story when answering Opus's follow-up question (the redacted text Kavach already showed). */
+  context: z.string().trim().max(3000).optional(),
 });
 
 const lettersIn = (s: string) => s.replace(/[\s\p{P}]/gu, "").length;
@@ -42,7 +44,7 @@ export function checkRouter(voice: VoiceRouter, deps: PipelineDeps, onResult?: (
       res.status(400).json({ error: "invalid request", issues: parsed.error.issues.map((i) => i.path.join(".")) });
       return;
     }
-    const { uiLang, text } = parsed.data;
+    const { uiLang, text, context } = parsed.data;
     if (!audio && !text) {
       res.status(400).json({ error: image ? "voice_required" : "no_input" });
       return;
@@ -79,6 +81,7 @@ export function checkRouter(voice: VoiceRouter, deps: PipelineDeps, onResult?: (
       return;
     }
 
+    if (context) transcript = { ...transcript, text: `${context}\n${transcript.text}` };
     const result = await runCheck({ transcript, screenshot, uiLang }, deps);
     onResult?.(result);
     res.json(result);

@@ -3,33 +3,6 @@ import { speakInBrowser, stopBrowserSpeech } from "./browserSpeech";
 
 export type VoiceProviderName = "elevenlabs" | "mock" | "browser";
 
-export interface TranscribeResult {
-  text: string;
-  language: LanguageCode | null;
-  languageProbability: number | null;
-  heard: boolean;
-  provider: VoiceProviderName;
-}
-
-export type TranscribeOutcome =
-  | { kind: "ok"; result: TranscribeResult }
-  /** Server has no key or the voice service failed: use the browser next time. */
-  | { kind: "fallback" }
-  | { kind: "error" };
-
-export async function transcribe(audio: Blob): Promise<TranscribeOutcome> {
-  const form = new FormData();
-  const ext = audio.type.includes("mp4") ? "m4a" : audio.type.includes("ogg") ? "ogg" : "webm";
-  form.set("audio", audio, `speech.${ext}`);
-  try {
-    const res = await fetch("/api/transcribe", { method: "POST", body: form });
-    if (res.ok) return { kind: "ok", result: (await res.json()) as TranscribeResult };
-    const body = (await res.json().catch(() => ({}))) as { fallback?: string };
-    return body.fallback === "browser" ? { kind: "fallback" } : { kind: "error" };
-  } catch {
-    return { kind: "error" };
-  }
-}
 
 let current: HTMLAudioElement | null = null;
 let currentUrl: string | null = null;

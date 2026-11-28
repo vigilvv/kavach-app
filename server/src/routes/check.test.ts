@@ -44,6 +44,13 @@ describe("POST /api/check", () => {
     expect(res.body.transcript.screenshotText).toContain("KYC");
   });
 
+  it("adds the earlier story when answering a follow-up question", async () => {
+    const { a } = app();
+    const res = await request(a).post("/api/check").field("context", "someone called me today").field("text", "they asked me to share the OTP from my bank");
+    expect(res.status).toBe(200);
+    expect(res.body.transcript.native).toBe("someone called me today\nthey asked me to share the OTP from my bank");
+  });
+
   it("silence: 'not heard' and no AI call", async () => {
     const { a, logged } = app();
     const res = await request(a).post("/api/check").attach("audio", Buffer.alloc(500, 1), { filename: "a.webm", contentType: "audio/webm" });
