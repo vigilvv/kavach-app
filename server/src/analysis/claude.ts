@@ -186,6 +186,8 @@ const OPUS_SCHEMA = {
 
 // ---------- Anthropic implementation ----------
 
+const SERVER_FALLBACK = /^claude-(opus|sonnet|fable)/;
+
 function usageOf(model: string, u: Anthropic.Usage | Anthropic.Beta.BetaUsage): LlmUsage {
   const base = {
     inputTokens: u.input_tokens ?? 0,
@@ -341,8 +343,8 @@ export class AnthropicThinker implements Thinker {
         {
           model,
           max_tokens: 16_000,
-          betas: ["server-side-fallback-2026-07-01"],
-          fallbacks: "default", // re-run on Anthropic's recommended model if Opus declines
+          // Server-side refusal fallback exists for Opus/Sonnet/Fable, not Haiku ("Haiku alone" eval mode).
+          ...(SERVER_FALLBACK.test(model) ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
           thinking: { type: "adaptive" },
           output_config: { effort: "medium", format: { type: "json_schema", schema: OPUS_SCHEMA } },
           system: [{ type: "text", text: OPUS_SYSTEM, cache_control: { type: "ephemeral" } }],

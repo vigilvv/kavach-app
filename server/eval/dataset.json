@@ -1,0 +1,982 @@
+[
+ {
+  "id": "en-01",
+  "lang": "en",
+  "label": "scam",
+  "type": "digital_arrest",
+  "tricky": false,
+  "text": "A man in police uniform on a video call said my Aadhaar was used for money laundering and I am under digital arrest. He told me not to tell my family and to transfer my savings for verification."
+ },
+ {
+  "id": "en-02",
+  "lang": "en",
+  "label": "scam",
+  "type": "courier_parcel",
+  "tricky": false,
+  "text": "FedEx called saying a parcel in my name going to Taiwan had drugs and fake passports. They transferred the call to Mumbai police who asked me to pay a deposit."
+ },
+ {
+  "id": "en-03",
+  "lang": "en",
+  "label": "scam",
+  "type": "upi_refund",
+  "tricky": false,
+  "text": "Someone on OLX wants to buy my sofa. He sent a QR code and said scan it and enter my UPI PIN to receive the payment."
+ },
+ {
+  "id": "en-04",
+  "lang": "en",
+  "label": "scam",
+  "type": "otp_kyc",
+  "tricky": false,
+  "text": "I got an SMS that my SBI account will be blocked today because KYC is pending, with a link to update it. Then someone called asking for the OTP I received."
+ },
+ {
+  "id": "en-05",
+  "lang": "en",
+  "label": "scam",
+  "type": "remote_access",
+  "tricky": false,
+  "text": "A caller from bank support said my net banking has a problem and asked me to install AnyDesk so he can fix it."
+ },
+ {
+  "id": "en-06",
+  "lang": "en",
+  "label": "scam",
+  "type": "fake_customer_care",
+  "tricky": false,
+  "text": "I searched Google for the Swiggy customer care number to get a refund. The man asked me to pay 10 rupees through a link to process the refund."
+ },
+ {
+  "id": "en-07",
+  "lang": "en",
+  "label": "scam",
+  "type": "job_task",
+  "tricky": false,
+  "text": "A WhatsApp message offered a part-time job paying 300 rupees per YouTube like. After a few tasks they asked me to deposit 5000 to unlock premium tasks."
+ },
+ {
+  "id": "en-08",
+  "lang": "en",
+  "label": "scam",
+  "type": "investment_trading",
+  "tricky": false,
+  "text": "I was added to a Telegram group with stock tips promising 30 percent monthly returns. Their app shows big profit but to withdraw I must pay 18 percent tax first."
+ },
+ {
+  "id": "en-09",
+  "lang": "en",
+  "label": "scam",
+  "type": "loan_app",
+  "tricky": false,
+  "text": "An instant loan app approved 50000 rupees but wants a 2000 rupee processing fee before disbursal. It also asked for access to my contacts and photos."
+ },
+ {
+  "id": "en-10",
+  "lang": "en",
+  "label": "scam",
+  "type": "family_emergency",
+  "tricky": false,
+  "text": "I got a call in my son's voice, crying that he had an accident and the police need 40000 rupees immediately. The number was new and he said don't call mom."
+ },
+ {
+  "id": "en-11",
+  "lang": "en",
+  "label": "scam",
+  "type": "lottery_prize",
+  "tricky": false,
+  "text": "An SMS says I won 25 lakh in the KBC lottery and must pay 12500 rupees GST to claim it."
+ },
+ {
+  "id": "en-12",
+  "lang": "en",
+  "label": "scam",
+  "type": "utility_bill",
+  "tricky": false,
+  "text": "Message: Dear consumer, your electricity will be disconnected tonight at 9.30 because last month's bill was not updated. Call this number immediately."
+ },
+ {
+  "id": "en-13",
+  "lang": "en",
+  "label": "scam",
+  "type": "telecom_disconnect",
+  "tricky": false,
+  "text": "A recorded call from TRAI says my number will be blocked in two hours because of illegal activity, press 9 to talk to an officer."
+ },
+ {
+  "id": "en-14",
+  "lang": "en",
+  "label": "scam",
+  "type": "sextortion",
+  "tricky": false,
+  "text": "A woman video called me on WhatsApp and was undressing. Now someone says they recorded me and will send the video to my contacts unless I pay."
+ },
+ {
+  "id": "en-15",
+  "lang": "en",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "SMS from my bank: a transaction of 4500 rupees was made on your card. If not done by you, call the number on the back of your card. Never share your OTP with anyone."
+ },
+ {
+  "id": "en-16",
+  "lang": "en",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "The Amazon delivery boy asked me for the OTP on my phone to complete delivery of my parcel at my door."
+ },
+ {
+  "id": "en-17",
+  "lang": "en",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "My bank branch manager asked me to visit with my PAN card to update KYC, and they did it at the counter."
+ },
+ {
+  "id": "en-18",
+  "lang": "en",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "My daughter called from her usual number to say she reached Bangalore safely."
+ },
+ {
+  "id": "en-19",
+  "lang": "en",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "I got an SMS that my electricity bill of 1240 rupees is due on the 15th, pay through the official BESCOM app."
+ },
+ {
+  "id": "en-20",
+  "lang": "en",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "Zomato refunded my cancelled order to my UPI automatically, I didn't have to do anything."
+ },
+ {
+  "id": "hinglish-01",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "scam",
+  "type": "digital_arrest",
+  "tricky": false,
+  "text": "Ek call aaya, bola CBI se hoon, aapke naam pe money laundering case hai, video call pe raho warna giraftaar kar lenge, aur RBI account mein paise transfer karo."
+ },
+ {
+  "id": "hinglish-02",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "scam",
+  "type": "courier_parcel",
+  "tricky": false,
+  "text": "Courier wale ne bola aapka parcel customs mein pakda gaya hai, usme drugs mile hain, 25000 jama karo nahi to case banega."
+ },
+ {
+  "id": "hinglish-03",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "scam",
+  "type": "upi_refund",
+  "tricky": false,
+  "text": "OLX pe buyer bola payment bhej raha hoon, bas QR scan karke UPI PIN dalo to paise aa jayenge."
+ },
+ {
+  "id": "hinglish-04",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "scam",
+  "type": "otp_kyc",
+  "tricky": false,
+  "text": "Bank se call aaya ki KYC update nahi hua to account band ho jayega, OTP batao jo abhi aaya hai."
+ },
+ {
+  "id": "hinglish-05",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "scam",
+  "type": "remote_access",
+  "tricky": false,
+  "text": "Customer care wale ne bola AnyDesk app download karo, phone check karna hai."
+ },
+ {
+  "id": "hinglish-06",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "scam",
+  "type": "utility_bill",
+  "tricky": false,
+  "text": "Electricity board se SMS aaya ki aaj raat bijli kaat denge, is number pe call karo aur bill bharo."
+ },
+ {
+  "id": "hinglish-07",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "scam",
+  "type": "job_task",
+  "tricky": false,
+  "text": "WhatsApp pe part time job ka message aaya, YouTube video like karo aur 150 rupay kamao, phir bole 3000 bhar ke VIP task lo."
+ },
+ {
+  "id": "hinglish-08",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "scam",
+  "type": "investment_trading",
+  "tricky": false,
+  "text": "Telegram group mein bola crypto mein paisa double ho jayega guaranteed, pehle 10000 lagao."
+ },
+ {
+  "id": "hinglish-09",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "scam",
+  "type": "loan_app",
+  "tricky": false,
+  "text": "Loan app ne bola 1500 processing fee do phir loan milega, aur ab meri photos contacts ko bhejne ki dhamki de rahe hain."
+ },
+ {
+  "id": "hinglish-10",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "scam",
+  "type": "family_emergency",
+  "tricky": false,
+  "text": "Bete ki awaaz mein call aaya, papa mera accident ho gaya, police wale 50 hazaar maang rahe hain, abhi bhejo, kisi ko mat batana."
+ },
+ {
+  "id": "hinglish-11",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "scam",
+  "type": "lottery_prize",
+  "tricky": false,
+  "text": "SMS aaya ki aapne KBC lucky draw mein 25 lakh jeete hain, inaam lene ke liye 15000 tax bharo."
+ },
+ {
+  "id": "hinglish-12",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "scam",
+  "type": "telecom_disconnect",
+  "tricky": false,
+  "text": "Call aaya TRAI se, bola aapka number 2 ghante mein band ho jayega, 9 dabao."
+ },
+ {
+  "id": "hinglish-13",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "scam",
+  "type": "fake_customer_care",
+  "tricky": false,
+  "text": "Maine refund ke liye Google se customer care number liya, unhone link bheja aur bola 5 rupay bharo refund ke liye. Maine already 20000 gawa diye."
+ },
+ {
+  "id": "hinglish-14",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "Bank ka SMS aaya ki kisi ko OTP mat batana, bank kabhi OTP nahi maangta."
+ },
+ {
+  "id": "hinglish-15",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "Flipkart delivery boy ne delivery ke liye OTP maanga, main ghar pe tha aur parcel mil gaya."
+ },
+ {
+  "id": "hinglish-16",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "Mummy ne apne purane number se call kiya ki ghar kab aaoge."
+ },
+ {
+  "id": "hinglish-17",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "Gas agency se call aaya ki cylinder kal deliver hoga, koi payment nahi maangi."
+ },
+ {
+  "id": "hinglish-18",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "Bank branch mein jaake KYC update kiya, unhone sirf Aadhaar ki photocopy li."
+ },
+ {
+  "id": "hinglish-19",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "Office HR ne email kiya ki salary slip portal pe aa gayi hai."
+ },
+ {
+  "id": "hinglish-20",
+  "lang": "hi",
+  "variant": "hinglish",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "Doctor ki clinic se reminder aaya ki kal 11 baje appointment hai."
+ },
+ {
+  "id": "hi-01",
+  "lang": "hi",
+  "label": "scam",
+  "type": "digital_arrest",
+  "tricky": false,
+  "text": "मुझे कॉल आया कि मैं CBI से हूँ, आपके आधार से गैरकानूनी लेनदेन हुआ है, वीडियो कॉल पर रहिए वरना गिरफ्तार कर लेंगे।"
+ },
+ {
+  "id": "hi-02",
+  "lang": "hi",
+  "label": "scam",
+  "type": "courier_parcel",
+  "tricky": false,
+  "text": "FedEx से फ़ोन आया कि आपके नाम के पार्सल में ड्रग्स मिले हैं, कॉल पुलिस को ट्रांसफर की और पैसे माँगे।"
+ },
+ {
+  "id": "hi-03",
+  "lang": "hi",
+  "label": "scam",
+  "type": "upi_refund",
+  "tricky": false,
+  "text": "एक आदमी ने कहा गलती से आपको पैसे भेज दिए, वापस करने के लिए यह रिक्वेस्ट खोलो और UPI पिन डालो।"
+ },
+ {
+  "id": "hi-04",
+  "lang": "hi",
+  "label": "scam",
+  "type": "otp_kyc",
+  "tricky": false,
+  "text": "SMS आया कि आपका खाता आज बंद हो जाएगा, KYC अपडेट करने के लिए लिंक खोलें और ओटीपी बताएँ।"
+ },
+ {
+  "id": "hi-05",
+  "lang": "hi",
+  "label": "scam",
+  "type": "remote_access",
+  "tricky": false,
+  "text": "बैंक वाले ने फ़ोन पर कहा TeamViewer ऐप डाउनलोड करो, आपका खाता ठीक कर देंगे।"
+ },
+ {
+  "id": "hi-06",
+  "lang": "hi",
+  "label": "scam",
+  "type": "job_task",
+  "tricky": false,
+  "text": "घर बैठे काम के नाम पर होटल रेटिंग का टास्क दिया, फिर बोले बड़े टास्क के लिए 5000 जमा करो।"
+ },
+ {
+  "id": "hi-07",
+  "lang": "hi",
+  "label": "scam",
+  "type": "investment_trading",
+  "tricky": false,
+  "text": "एक ग्रुप में बोला शेयर बाज़ार में हर महीने पैसा डबल, उनके ऐप से पैसा निकालने के लिए टैक्स भरना पड़ेगा।"
+ },
+ {
+  "id": "hi-08",
+  "lang": "hi",
+  "label": "scam",
+  "type": "loan_app",
+  "tricky": false,
+  "text": "लोन ऐप वाले धमकी दे रहे हैं कि पैसे नहीं दिए तो मेरी फ़ोटो सबको भेज देंगे।"
+ },
+ {
+  "id": "hi-09",
+  "lang": "hi",
+  "label": "scam",
+  "type": "family_emergency",
+  "tricky": false,
+  "text": "किसी ने कहा आपका भतीजा पुलिस हिरासत में है, तुरंत 30 हज़ार भेजिए, किसी को मत बताइए।"
+ },
+ {
+  "id": "hi-10",
+  "lang": "hi",
+  "label": "scam",
+  "type": "lottery_prize",
+  "tricky": false,
+  "text": "मैसेज आया कि आपने लॉटरी में कार जीती है, इनाम पाने के लिए पहले 10000 रुपये फ़ीस भरें।"
+ },
+ {
+  "id": "hi-11",
+  "lang": "hi",
+  "label": "scam",
+  "type": "utility_bill",
+  "tricky": false,
+  "text": "SMS आया कि आज रात बिजली कट जाएगी, बिल अपडेट नहीं है, इस नंबर पर तुरंत कॉल करें।"
+ },
+ {
+  "id": "hi-12",
+  "lang": "hi",
+  "label": "scam",
+  "type": "sextortion",
+  "tricky": false,
+  "text": "वीडियो कॉल पर किसी ने अश्लील वीडियो रिकॉर्ड कर लिया और अब पैसे नहीं देने पर वायरल करने की धमकी दे रहा है।"
+ },
+ {
+  "id": "hi-13",
+  "lang": "hi",
+  "label": "scam",
+  "type": "telecom_disconnect",
+  "tricky": false,
+  "text": "कॉल आया कि दूरसंचार विभाग से बोल रहे हैं, आपका सिम ग़ैरकानूनी काम में इस्तेमाल हुआ है, नंबर बंद हो जाएगा।"
+ },
+ {
+  "id": "hi-14",
+  "lang": "hi",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "बैंक का मैसेज आया कि आपके कार्ड से 2000 रुपये का लेनदेन हुआ, अगर आपने नहीं किया तो कार्ड के पीछे दिए नंबर पर कॉल करें। ओटीपी किसी को न बताएँ।"
+ },
+ {
+  "id": "hi-15",
+  "lang": "hi",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "पोस्टमैन ने रजिस्टर्ड डाक देने के लिए सिर्फ़ मेरा नाम और दस्तख़त लिए।"
+ },
+ {
+  "id": "hi-16",
+  "lang": "hi",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "बेटी ने अपने रोज़ वाले नंबर से फ़ोन करके बताया कि वह हॉस्टल पहुँच गई।"
+ },
+ {
+  "id": "hi-17",
+  "lang": "hi",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "बिजली विभाग के आधिकारिक ऐप में मेरा बिल 900 रुपये दिखा, मैंने ऐप से ही भर दिया।"
+ },
+ {
+  "id": "hi-18",
+  "lang": "hi",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "दुकानदार ने कहा QR स्कैन करके 250 रुपये भेज दीजिए, मैंने सामान ख़रीदा था।"
+ },
+ {
+  "id": "hi-19",
+  "lang": "hi",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "स्कूल से मैसेज आया कि कल पेरेंट्स मीटिंग है।"
+ },
+ {
+  "id": "hi-20",
+  "lang": "hi",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "बैंक की ब्रांच में जाकर मैंने पासबुक अपडेट करवाई।"
+ },
+ {
+  "id": "ta-01",
+  "lang": "ta",
+  "label": "scam",
+  "type": "digital_arrest",
+  "tricky": false,
+  "text": "போலீஸ் உடையில் ஒருவர் வீடியோ அழைப்பில் நீங்கள் டிஜிட்டல் அரெஸ்ட்டில் இருக்கிறீர்கள், யாரிடமும் சொல்லாதீர்கள், பணத்தை அனுப்புங்கள் என்றார்."
+ },
+ {
+  "id": "ta-02",
+  "lang": "ta",
+  "label": "scam",
+  "type": "courier_parcel",
+  "tricky": false,
+  "text": "கூரியர் நிறுவனத்தில் இருந்து அழைத்து உங்கள் பெயரில் உள்ள பார்சலில் போதைப்பொருள் உள்ளது, அபராதம் கட்டுங்கள் என்றார்கள்."
+ },
+ {
+  "id": "ta-03",
+  "lang": "ta",
+  "label": "scam",
+  "type": "upi_refund",
+  "tricky": false,
+  "text": "பணம் அனுப்பியிருக்கிறேன், பெற இந்த QR குறியீட்டை ஸ்கேன் செய்து UPI PIN போடுங்கள் என்றார்."
+ },
+ {
+  "id": "ta-04",
+  "lang": "ta",
+  "label": "scam",
+  "type": "otp_kyc",
+  "tricky": false,
+  "text": "வங்கியில் இருந்து பேசுவதாகச் சொல்லி KYC புதுப்பிக்க ஓடிபி சொல்லுங்கள் என்று கேட்டார்கள்."
+ },
+ {
+  "id": "ta-05",
+  "lang": "ta",
+  "label": "scam",
+  "type": "job_task",
+  "tricky": false,
+  "text": "பகுதிநேர வேலை என்று சொல்லி வீடியோ லைக் செய்ய பணம் தந்தார்கள், பிறகு பெரிய டாஸ்க்குக்கு 4000 கட்டச் சொன்னார்கள்."
+ },
+ {
+  "id": "ta-06",
+  "lang": "ta",
+  "label": "scam",
+  "type": "investment_trading",
+  "tricky": false,
+  "text": "டெலிகிராம் குழுவில் கிரிப்டோவில் உறுதியான இரட்டிப்பு லாபம் என்றார்கள், பணம் எடுக்க வரி கட்டச் சொல்கிறார்கள்."
+ },
+ {
+  "id": "ta-07",
+  "lang": "ta",
+  "label": "scam",
+  "type": "family_emergency",
+  "tricky": false,
+  "text": "என் மகன் குரலில் ஒருவர் அழைத்து விபத்து நடந்துவிட்டது, உடனே பணம் அனுப்புங்கள் என்றார், எண் புதியது."
+ },
+ {
+  "id": "ta-08",
+  "lang": "ta",
+  "label": "scam",
+  "type": "lottery_prize",
+  "tricky": false,
+  "text": "நீங்கள் லாட்டரியில் 10 லட்சம் வென்றீர்கள், பரிசு பெற முதலில் கட்டணம் கட்டுங்கள் என்று SMS வந்தது."
+ },
+ {
+  "id": "ta-09",
+  "lang": "ta",
+  "label": "scam",
+  "type": "utility_bill",
+  "tricky": false,
+  "text": "இன்றிரவு மின்சாரம் துண்டிக்கப்படும், இந்த எண்ணை அழைத்து கட்டணம் செலுத்துங்கள் என்று SMS வந்தது."
+ },
+ {
+  "id": "ta-10",
+  "lang": "ta",
+  "label": "scam",
+  "type": "remote_access",
+  "tricky": false,
+  "text": "வாடிக்கையாளர் சேவை என்று சொல்லி AnyDesk செயலியை நிறுவச் சொன்னார்கள்."
+ },
+ {
+  "id": "ta-11",
+  "lang": "ta",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "வங்கியிடமிருந்து வந்த SMS: உங்கள் ஓடிபியை யாரிடமும் பகிர வேண்டாம், வங்கி ஒருபோதும் கேட்காது."
+ },
+ {
+  "id": "ta-12",
+  "lang": "ta",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "அம்மா வழக்கமான எண்ணில் இருந்து அழைத்து சாப்பிட்டாயா என்று கேட்டார்."
+ },
+ {
+  "id": "ta-13",
+  "lang": "ta",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "டெலிவரி செய்பவர் பார்சலை ஒப்படைக்க என் போனில் வந்த ஓடிபியைக் கேட்டார், நான் வீட்டில் இருந்தேன்."
+ },
+ {
+  "id": "ta-14",
+  "lang": "ta",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "மின்வாரிய அதிகாரப்பூர்வ ஆப்பில் என் கட்டணம் 800 ரூபாய் என்று காட்டியது."
+ },
+ {
+  "id": "ta-15",
+  "lang": "ta",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "பள்ளியில் இருந்து நாளை விடுமுறை என்று செய்தி வந்தது."
+ },
+ {
+  "id": "bn-01",
+  "lang": "bn",
+  "label": "scam",
+  "type": "digital_arrest",
+  "tricky": false,
+  "text": "পুলিশ পরিচয়ে একজন ভিডিও কলে বলল আপনি ডিজিটাল অ্যারেস্টে আছেন, কাউকে বলবেন না, টাকা ট্রান্সফার করুন।"
+ },
+ {
+  "id": "bn-02",
+  "lang": "bn",
+  "label": "scam",
+  "type": "courier_parcel",
+  "tricky": false,
+  "text": "কুরিয়ার থেকে ফোন করে বলল আপনার নামের পার্সেলে মাদক পাওয়া গেছে, জরিমানা দিন।"
+ },
+ {
+  "id": "bn-03",
+  "lang": "bn",
+  "label": "scam",
+  "type": "upi_refund",
+  "tricky": false,
+  "text": "একজন বলল ভুল করে টাকা পাঠিয়েছি, ফেরত দিতে এই রিকোয়েস্টে UPI PIN দিন।"
+ },
+ {
+  "id": "bn-04",
+  "lang": "bn",
+  "label": "scam",
+  "type": "otp_kyc",
+  "tricky": false,
+  "text": "ব্যাংক থেকে বলছি বলে KYC আপডেটের জন্য ওটিপি চাইল, না দিলে অ্যাকাউন্ট বন্ধ হবে।"
+ },
+ {
+  "id": "bn-05",
+  "lang": "bn",
+  "label": "scam",
+  "type": "job_task",
+  "tricky": false,
+  "text": "ঘরে বসে কাজের নামে ভিডিও লাইক করে টাকা দিল, পরে বড় টাস্কের জন্য ৫০০০ টাকা চাইল।"
+ },
+ {
+  "id": "bn-06",
+  "lang": "bn",
+  "label": "scam",
+  "type": "investment_trading",
+  "tricky": false,
+  "text": "একটি গ্রুপে বলল শেয়ারে নিশ্চিত দ্বিগুণ লাভ, টাকা তুলতে আগে ট্যাক্স দিতে হবে।"
+ },
+ {
+  "id": "bn-07",
+  "lang": "bn",
+  "label": "scam",
+  "type": "family_emergency",
+  "tricky": false,
+  "text": "ছেলের গলায় ফোন এল, দুর্ঘটনা হয়েছে, এখনই টাকা পাঠাও, কাউকে বোলো না।"
+ },
+ {
+  "id": "bn-08",
+  "lang": "bn",
+  "label": "scam",
+  "type": "lottery_prize",
+  "tricky": false,
+  "text": "SMS এল আপনি KBC লটারিতে ২৫ লাখ জিতেছেন, পুরস্কার পেতে আগে ফি দিন।"
+ },
+ {
+  "id": "bn-09",
+  "lang": "bn",
+  "label": "scam",
+  "type": "utility_bill",
+  "tricky": false,
+  "text": "SMS এল আজ রাতে বিদ্যুৎ কেটে দেওয়া হবে, এই নম্বরে ফোন করে বিল দিন।"
+ },
+ {
+  "id": "bn-10",
+  "lang": "bn",
+  "label": "scam",
+  "type": "telecom_disconnect",
+  "tricky": false,
+  "text": "TRAI থেকে বলছি বলে জানাল আপনার নম্বর ২ ঘণ্টার মধ্যে বন্ধ হবে, ৯ টিপুন।"
+ },
+ {
+  "id": "bn-11",
+  "lang": "bn",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "ব্যাংকের মেসেজ: কাউকে ওটিপি বলবেন না, ব্যাংক কখনো ওটিপি চায় না।"
+ },
+ {
+  "id": "bn-12",
+  "lang": "bn",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "মা পুরোনো নম্বর থেকে ফোন করে জিজ্ঞেস করলেন কখন বাড়ি ফিরব।"
+ },
+ {
+  "id": "bn-13",
+  "lang": "bn",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "ডেলিভারি বয় পার্সেল দেওয়ার সময় আমার ফোনে আসা ওটিপি চাইল, আমি বাড়িতেই ছিলাম।"
+ },
+ {
+  "id": "bn-14",
+  "lang": "bn",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "ব্যাংকের শাখায় গিয়ে পাসবই আপডেট করালাম।"
+ },
+ {
+  "id": "bn-15",
+  "lang": "bn",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "বিদ্যুৎ দপ্তরের অফিসিয়াল অ্যাপে আমার বিল ৬০০ টাকা দেখাচ্ছে।"
+ },
+ {
+  "id": "te-01",
+  "lang": "te",
+  "label": "scam",
+  "type": "digital_arrest",
+  "tricky": false,
+  "text": "పోలీసు అని చెప్పి వీడియో కాల్‌లో మీరు డిజిటల్ అరెస్ట్‌లో ఉన్నారు, ఎవరికీ చెప్పవద్దు, డబ్బు పంపండి అన్నాడు."
+ },
+ {
+  "id": "te-02",
+  "lang": "te",
+  "label": "scam",
+  "type": "courier_parcel",
+  "tricky": false,
+  "text": "కొరియర్ నుంచి కాల్ చేసి మీ పేరు మీద పార్సెల్‌లో డ్రగ్స్ ఉన్నాయి, జరిమానా కట్టండి అన్నారు."
+ },
+ {
+  "id": "te-03",
+  "lang": "te",
+  "label": "scam",
+  "type": "upi_refund",
+  "tricky": false,
+  "text": "డబ్బు పంపాను, అందుకోవడానికి ఈ QR స్కాన్ చేసి UPI PIN వేయండి అన్నాడు."
+ },
+ {
+  "id": "te-04",
+  "lang": "te",
+  "label": "scam",
+  "type": "otp_kyc",
+  "tricky": false,
+  "text": "బ్యాంక్ నుంచి అని చెప్పి KYC అప్‌డేట్ కోసం ఓటీపీ చెప్పమన్నారు, లేకపోతే అకౌంట్ బ్లాక్ అవుతుంది అన్నారు."
+ },
+ {
+  "id": "te-05",
+  "lang": "te",
+  "label": "scam",
+  "type": "job_task",
+  "tricky": false,
+  "text": "పార్ట్‌టైమ్ ఉద్యోగం అని వీడియో లైక్‌లకు డబ్బు ఇచ్చారు, తర్వాత పెద్ద టాస్క్‌కి 3000 కట్టమన్నారు."
+ },
+ {
+  "id": "te-06",
+  "lang": "te",
+  "label": "scam",
+  "type": "investment_trading",
+  "tricky": false,
+  "text": "టెలిగ్రామ్ గ్రూప్‌లో క్రిప్టోలో గ్యారెంటీ లాభం అన్నారు, డబ్బు తీయాలంటే పన్ను కట్టాలి అంటున్నారు."
+ },
+ {
+  "id": "te-07",
+  "lang": "te",
+  "label": "scam",
+  "type": "loan_app",
+  "tricky": false,
+  "text": "లోన్ యాప్ వాళ్లు డబ్బు కట్టకపోతే నా ఫోటోలు కాంటాక్ట్‌లకు పంపుతామని బెదిరిస్తున్నారు."
+ },
+ {
+  "id": "te-08",
+  "lang": "te",
+  "label": "scam",
+  "type": "family_emergency",
+  "tricky": false,
+  "text": "మా అబ్బాయి గొంతుతో కాల్ వచ్చింది, ప్రమాదం జరిగింది, వెంటనే డబ్బు పంపండి అన్నాడు, నంబర్ కొత్తది."
+ },
+ {
+  "id": "te-09",
+  "lang": "te",
+  "label": "scam",
+  "type": "lottery_prize",
+  "tricky": false,
+  "text": "మీరు లాటరీలో కారు గెలిచారు, బహుమతి కోసం ముందు ఫీజు కట్టండి అని SMS వచ్చింది."
+ },
+ {
+  "id": "te-10",
+  "lang": "te",
+  "label": "scam",
+  "type": "remote_access",
+  "tricky": false,
+  "text": "కస్టమర్ కేర్ అని చెప్పి AnyDesk యాప్ ఇన్‌స్టాల్ చేయమన్నారు."
+ },
+ {
+  "id": "te-11",
+  "lang": "te",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "బ్యాంక్ SMS: మీ ఓటీపీని ఎవరికీ చెప్పవద్దు, బ్యాంక్ ఎప్పుడూ అడగదు."
+ },
+ {
+  "id": "te-12",
+  "lang": "te",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "అమ్మ ఎప్పుడూ వాడే నంబర్ నుంచి కాల్ చేసి భోజనం చేశావా అని అడిగింది."
+ },
+ {
+  "id": "te-13",
+  "lang": "te",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "డెలివరీ బాయ్ పార్సెల్ ఇవ్వడానికి నా ఫోన్‌కు వచ్చిన ఓటీపీ అడిగాడు, నేను ఇంట్లోనే ఉన్నాను."
+ },
+ {
+  "id": "te-14",
+  "lang": "te",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "విద్యుత్ సంస్థ అధికారిక యాప్‌లో నా బిల్లు 700 రూపాయలు అని చూపించింది."
+ },
+ {
+  "id": "te-15",
+  "lang": "te",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "స్కూల్ నుంచి రేపు సెలవు అని మెసేజ్ వచ్చింది."
+ },
+ {
+  "id": "mr-01",
+  "lang": "mr",
+  "label": "scam",
+  "type": "digital_arrest",
+  "tricky": false,
+  "text": "पोलीस असल्याचे सांगून व्हिडिओ कॉलवर म्हणाला तुम्ही डिजिटल अरेस्टमध्ये आहात, कोणाला सांगू नका, पैसे पाठवा."
+ },
+ {
+  "id": "mr-02",
+  "lang": "mr",
+  "label": "scam",
+  "type": "courier_parcel",
+  "tricky": false,
+  "text": "कुरिअरकडून फोन आला की तुमच्या नावाच्या पार्सलमध्ये ड्रग्स सापडले, दंड भरा."
+ },
+ {
+  "id": "mr-03",
+  "lang": "mr",
+  "label": "scam",
+  "type": "upi_refund",
+  "tricky": false,
+  "text": "चुकून पैसे पाठवले, परत करण्यासाठी ही रिक्वेस्ट उघडा आणि UPI PIN टाका असे सांगितले."
+ },
+ {
+  "id": "mr-04",
+  "lang": "mr",
+  "label": "scam",
+  "type": "otp_kyc",
+  "tricky": false,
+  "text": "बँकेतून बोलतोय असे सांगून KYC अपडेटसाठी ओटीपी मागितला, नाहीतर खाते बंद होईल."
+ },
+ {
+  "id": "mr-05",
+  "lang": "mr",
+  "label": "scam",
+  "type": "job_task",
+  "tricky": false,
+  "text": "घरबसल्या कामाच्या नावाखाली व्हिडिओ लाइकचे पैसे दिले, नंतर मोठ्या टास्कसाठी 5000 भरायला सांगितले."
+ },
+ {
+  "id": "mr-06",
+  "lang": "mr",
+  "label": "scam",
+  "type": "investment_trading",
+  "tricky": false,
+  "text": "ग्रुपमध्ये शेअर बाजारात खात्रीशीर दुप्पट नफा सांगितला, पैसे काढायला आधी कर भरावा लागेल म्हणाले."
+ },
+ {
+  "id": "mr-07",
+  "lang": "mr",
+  "label": "scam",
+  "type": "family_emergency",
+  "tricky": false,
+  "text": "मुलाच्या आवाजात फोन आला, अपघात झाला, लगेच पैसे पाठवा, कोणाला सांगू नका."
+ },
+ {
+  "id": "mr-08",
+  "lang": "mr",
+  "label": "scam",
+  "type": "lottery_prize",
+  "tricky": false,
+  "text": "तुम्ही लॉटरीत 25 लाख जिंकलात, बक्षिसासाठी आधी फी भरा असा SMS आला."
+ },
+ {
+  "id": "mr-09",
+  "lang": "mr",
+  "label": "scam",
+  "type": "utility_bill",
+  "tricky": false,
+  "text": "आज रात्री वीज कापली जाईल, या नंबरवर फोन करून बिल भरा असा SMS आला."
+ },
+ {
+  "id": "mr-10",
+  "lang": "mr",
+  "label": "scam",
+  "type": "telecom_disconnect",
+  "tricky": false,
+  "text": "TRAI मधून बोलतोय, तुमचा नंबर 2 तासांत बंद होईल, 9 दाबा असे सांगितले."
+ },
+ {
+  "id": "mr-11",
+  "lang": "mr",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "बँकेचा मेसेज: कोणालाही ओटीपी सांगू नका, बँक कधीच ओटीपी मागत नाही."
+ },
+ {
+  "id": "mr-12",
+  "lang": "mr",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "आईने नेहमीच्या नंबरवरून फोन करून विचारले जेवलास का."
+ },
+ {
+  "id": "mr-13",
+  "lang": "mr",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "डिलिव्हरी बॉयने पार्सल देताना माझ्या फोनवर आलेला ओटीपी मागितला, मी घरीच होतो."
+ },
+ {
+  "id": "mr-14",
+  "lang": "mr",
+  "label": "genuine",
+  "type": null,
+  "tricky": false,
+  "text": "बँकेच्या शाखेत जाऊन मी पासबुक अपडेट केले."
+ },
+ {
+  "id": "mr-15",
+  "lang": "mr",
+  "label": "genuine",
+  "type": null,
+  "tricky": true,
+  "text": "वीज मंडळाच्या अधिकृत ॲपमध्ये माझे बिल 650 रुपये दाखवले."
+ }
+]
