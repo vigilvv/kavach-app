@@ -1,0 +1,119 @@
+{
+  "topics": {
+    "upi": "UPI & payments",
+    "impersonation": "Digital arrest & impersonation",
+    "banking": "Banking, OTP & KYC",
+    "jobs_investment": "Jobs & investment",
+    "loans": "Loans",
+    "courier": "Delivery & courier",
+    "family": "Family emergency & voice clone",
+    "sextortion": "Sextortion",
+    "lottery": "Lottery & prizes",
+    "customer_care": "Fake customer care",
+    "utility": "Utility bills",
+    "other": "Other"
+  },
+  "verdicts": {
+    "scam": "This is a scam.",
+    "likely_scam": "This looks like a scam.",
+    "unclear": "We can't be sure. Please be careful.",
+    "likely_safe": "This looks safe, but stay alert."
+  },
+  "steps": {
+    "call1930": "If you shared details or lost money, call 1930 right away.",
+    "report": "Report it at cybercrime.gov.in.",
+    "chakshu": "Report the scam call or SMS at sancharsaathi.gov.in (Chakshu)."
+  },
+  "types": {
+    "digital_arrest": {
+      "title": "Digital arrest",
+      "short": "Fake police, CBI or customs officers threaten arrest on a video call and demand money to clear your name.",
+      "redFlags": ["Threat of arrest over a phone or video call", "Told to stay on the call and tell no one", "Asked to transfer money for verification"],
+      "steps": ["Hang up. Real police never arrest or question anyone over a video call.", "Never transfer money to clear a case."]
+    },
+    "courier_parcel": {
+      "title": "Fake courier or parcel",
+      "short": "A caller says a parcel in your name has drugs or illegal items and you must pay or face action.",
+      "redFlags": ["A parcel you never sent, with drugs or fake passports", "Call is transferred to police or customs", "Pressure to pay a fine or deposit now"],
+      "steps": ["Hang up and check with the courier company on its official website.", "Don't share Aadhaar or bank details."]
+    },
+    "upi_refund": {
+      "title": "UPI PIN to receive money",
+      "short": "Someone sends a payment request or QR code and says you must enter your UPI PIN to receive money.",
+      "redFlags": ["Asked to enter your UPI PIN or scan a QR to receive money", "Sent by mistake, please return messages", "Fake payment screenshots"],
+      "steps": ["You never need a PIN to receive money.", "Check your balance in your bank app, not a screenshot."]
+    },
+    "otp_kyc": {
+      "title": "OTP, KYC or account block",
+      "short": "A call or SMS says your bank account, card or SIM will be blocked unless you update KYC or share an OTP.",
+      "redFlags": ["Asked for OTP, PIN, CVV or card number", "A link to update KYC or unblock an account", "Threat that the account closes today"],
+      "steps": ["Never share OTP, PIN or CVV. Banks never ask for them.", "Call your bank on the number printed on your card."]
+    },
+    "remote_access": {
+      "title": "Screen-sharing app",
+      "short": "You're told to install an app like AnyDesk or TeamViewer so support can fix a problem, and they take over your phone.",
+      "redFlags": ["Asked to install a screen-sharing or support app", "Asked to read out codes shown on screen", "Caller wants you to open your banking app"],
+      "steps": ["Don't install apps a caller asks for. Remove any you just installed.", "If you opened a banking app, switch on airplane mode and call your bank."]
+    },
+    "fake_customer_care": {
+      "title": "Fake customer care",
+      "short": "A fake helpline number, often found by searching online, asks for payment or an app install to solve your complaint.",
+      "redFlags": ["Number found in search results or a social media post", "Asks for a small refund fee or an app install", "Asks for card or UPI details"],
+      "steps": ["Use only the helpline on the official website or app.", "Never pay to get a refund."]
+    },
+    "job_task": {
+      "title": "Part-time job or task",
+      "short": "Easy money for liking videos or rating hotels, then you must prepay for bigger tasks and never get paid back.",
+      "redFlags": ["Paid for likes, reviews or simple tasks", "Asked to pay to unlock bigger tasks", "Moved to a Telegram or WhatsApp group"],
+      "steps": ["Real jobs never ask you to pay.", "Stop paying, even to withdraw your earnings."]
+    },
+    "investment_trading": {
+      "title": "Fake investment or trading",
+      "short": "Groups or apps promise guaranteed high returns from stocks or crypto; profits look real until you try to withdraw.",
+      "redFlags": ["Guaranteed or very high returns", "Trading app not from a SEBI-registered broker", "Must pay tax or fees to withdraw"],
+      "steps": ["Invest only through SEBI-registered brokers and official apps.", "Don't pay anything more to unlock a withdrawal."]
+    },
+    "loan_app": {
+      "title": "Instant loan app",
+      "short": "Loan apps or callers demand fees before giving a loan, or harass and threaten you after you borrow.",
+      "redFlags": ["A fee before the loan is given", "App wants access to your contacts and photos", "Threats to share your photos with contacts"],
+      "steps": ["Borrow only from RBI-registered lenders.", "Don't pay under threat; keep the messages as proof."]
+    },
+    "family_emergency": {
+      "title": "Family emergency or voice clone",
+      "short": "A caller, sometimes with a cloned voice, says a relative is in hospital or police custody and needs money urgently.",
+      "redFlags": ["Urgent money request for a relative in trouble", "The voice sounds right but the number is new", "Told not to call anyone else"],
+      "steps": ["Hang up and call your relative on their usual number.", "Agree on a family code word for emergencies."]
+    },
+    "sextortion": {
+      "title": "Sextortion",
+      "short": "A video call or chat records you, then someone threatens to share the video unless you pay.",
+      "redFlags": ["Unknown video call with nudity", "Threat to send a video to your contacts", "Demands keep growing after you pay"],
+      "steps": ["Don't pay. Paying only brings more demands.", "Block the account and report it. You are not alone."]
+    },
+    "lottery_prize": {
+      "title": "Lottery or prize",
+      "short": "You have won a lottery, KBC prize or gift, but must pay tax or a fee to claim it.",
+      "redFlags": ["A prize for a contest you never entered", "Pay tax or a processing fee first", "Official-looking certificate or logo"],
+      "steps": ["You can't win a lottery you never entered.", "Never pay to receive a prize."]
+    },
+    "utility_bill": {
+      "title": "Electricity bill disconnection",
+      "short": "An SMS says your electricity will be cut tonight unless you call a number and pay an unpaid bill.",
+      "redFlags": ["Threat of a power cut tonight", "A personal mobile number to call", "Asked to pay through a link or app"],
+      "steps": ["Check your bill only in the official electricity board app or website.", "Ignore bill SMS from personal numbers."]
+    },
+    "telecom_disconnect": {
+      "title": "SIM or number block threat",
+      "short": "A caller claiming to be from TRAI or the telecom department says your number will be blocked for illegal use.",
+      "redFlags": ["Your number will be blocked in 2 hours", "Press 9, or a transfer to police", "Asked for Aadhaar or personal details"],
+      "steps": ["TRAI does not call to block numbers. Hang up.", "Check with your operator's official helpline."]
+    },
+    "other": {
+      "title": "Other or new scam",
+      "short": "This doesn't match a known pattern. Be careful and check with someone you trust.",
+      "redFlags": ["Pressure to act fast", "Request for money, OTP or personal details", "Contact from someone you don't know"],
+      "steps": ["Stop and talk to someone you trust before you act.", "Don't share OTP, PIN or bank details."]
+    }
+  }
+}
