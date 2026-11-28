@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { useI18n } from "../i18n";
 import type { CheckResult, Verdict } from "../lib/check";
 import { DecisionPanel } from "./DecisionPanel";
+import { RelatedNews } from "./RelatedNews";
 
 const TONE: Record<Verdict, { ring: string; bg: string; text: string; dot: string }> = {
   scam: { ring: "border-kavach-red/50", bg: "bg-kavach-red/15", text: "text-red-100", dot: "bg-kavach-red" },
@@ -121,6 +122,8 @@ export function ResultSheet({ result, screenshotUrl, speaking, onListen, onSpeak
               <a href="https://cybercrime.gov.in" target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/15 px-4 hover:bg-white/10">{t("result.report")}</a>
               <a href={shareUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/15 px-4 hover:bg-white/10">{t("result.share")}</a>
             </div>
+
+            <RelatedNews scamType={result.scamType} />
 
             <div className="mt-6 rounded-2xl bg-black/20 p-4">
               <p className="text-xs font-medium uppercase tracking-wider text-slate-400">{t("voice.heard")}</p>

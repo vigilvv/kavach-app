@@ -112,5 +112,17 @@
   "trend.all": "All",
   "scams.title": "Scams in India right now",
   "scams.subtitle": "Tap a scam to see the warning signs and what to do.",
-  "trend.demoNote": "Counts include demo data."
+  "trend.demoNote": "Counts include demo data.",
+  "news.title": "Major scams reported this week",
+  "news.aiSummary": "AI summary",
+  "news.readFull": "Read full article",
+  "news.whatHappened": "What happened",
+  "news.howItWorked": "How the scam worked",
+  "news.staySafe": "How to stay safe",
+  "news.newScam": "New scam",
+  "news.sample": "Sample",
+  "news.sampleNote": "Sample stories. Live news appears once the AI key is set.",
+  "news.aiNote": "Picked and summarised by AI from news reports. Check the original article for details.",
+  "news.untranslated": "Not available in your language yet, so this is shown in English.",
+  "news.related": "Related news"
 }

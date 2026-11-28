@@ -2,6 +2,7 @@ import { motion, useMotionValue, useReducedMotion, AnimatePresence } from "motio
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AskCaption } from "../components/AskCaption";
 import { HowItWorks } from "../components/HowItWorks";
+import { NewsSection } from "../components/NewsSection";
 import { KavachButton, type KavachButtonState } from "../components/KavachButton";
 import { ResultSheet } from "../components/ResultSheet";
 import { ScreenshotPicker } from "../components/ScreenshotPicker";
@@ -171,6 +172,7 @@ export function Home() {
       </section>
 
       <TrendingSection />
+      <NewsSection />
       <HowItWorks />
 
       <ResultSheet

@@ -188,7 +188,7 @@ const OPUS_SCHEMA = {
 
 const SERVER_FALLBACK = /^claude-(opus|sonnet|fable)/;
 
-function usageOf(model: string, u: Anthropic.Usage | Anthropic.Beta.BetaUsage): LlmUsage {
+export function usageOf(model: string, u: Anthropic.Usage | Anthropic.Beta.BetaUsage): LlmUsage {
   const base = {
     inputTokens: u.input_tokens ?? 0,
     outputTokens: u.output_tokens ?? 0,
@@ -199,7 +199,7 @@ function usageOf(model: string, u: Anthropic.Usage | Anthropic.Beta.BetaUsage): 
   return { model, ...base, costUsd: claudeCost(model, base) };
 }
 
-function addUsage(a: LlmUsage, b: LlmUsage): LlmUsage {
+export function addUsage(a: LlmUsage, b: LlmUsage): LlmUsage {
   return {
     model: a.model,
     inputTokens: a.inputTokens + b.inputTokens,
@@ -211,7 +211,7 @@ function addUsage(a: LlmUsage, b: LlmUsage): LlmUsage {
   };
 }
 
-function jsonFrom(content: ReadonlyArray<{ type: string }>): unknown {
+export function jsonFrom(content: ReadonlyArray<{ type: string }>): unknown {
   const text = content.flatMap((b) => (b.type === "text" && "text" in b && typeof b.text === "string" ? [b.text] : [])).join("");
   try {
     return JSON.parse(text);

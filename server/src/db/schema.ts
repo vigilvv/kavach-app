@@ -52,30 +52,61 @@ export const checks = pgTable(
   ],
 );
 
-export const newsItems = pgTable(
-  "news_items",
+/**
+ * Scam news (D-48): up to NEWS_PER_DAY stories a day, picked and summarised
+ * (in English) by Haiku with web search from Google News RSS candidates.
+ */
+export const newsStories = pgTable(
+  "news_stories",
   {
     id: serial("id").primaryKey(),
-    url: text("url").notNull(),
+    /** IST date of the daily run that picked it (YYYY-MM-DD). */
+    runDate: text("run_date").notNull(),
+    rank: integer("rank").notNull(),
+    /** Original headline from Google News. */
     title: text("title").notNull(),
-    description: text("description"),
-    imageUrl: text("image_url"),
     source: text("source"),
-    publishedAt: timestamp("published_at", { withTimezone: true }),
-    provider: text("provider").notNull(),
-    fetchedAt: timestamp("fetched_at", { withTimezone: true }).notNull().defaultNow(),
+    googleUrl: text("google_url").notNull(),
+    /** Publisher link, only if it appeared in Haiku's web search results. */
+    articleUrl: text("article_url"),
+    imageUrl: text("image_url"),
+    publishedAt: timestamp("published_at", { withTimezone: true }).notNull(),
+    /** Taxonomy id, or "new" for a kind of scam the taxonomy doesn't cover. */
+    scamType: text("scam_type").notNull(),
+    /** English summary: { headline, whatHappened, howItWorked, redFlags[], staySafe[], newTypeName }. */
+    summary: jsonb("summary").notNull(),
+    model: text("model").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [uniqueIndex("news_items_url_idx").on(t.url), index("news_items_published_idx").on(t.publishedAt)],
+  (t) => [uniqueIndex("news_stories_google_url_idx").on(t.googleUrl), index("news_stories_published_idx").on(t.publishedAt)],
 );
 
-export const articleSummaries = pgTable("article_summaries", {
-  newsItemId: integer("news_item_id")
-    .primaryKey()
-    .references(() => newsItems.id, { onDelete: "cascade" }),
-  summary: jsonb("summary").notNull(),
-  fromFullText: boolean("from_full_text").notNull(),
-  model: text("model").notNull(),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+/** Summary translated into a UI language the first time someone opens it there. */
+export const newsTranslations = pgTable(
+  "news_translations",
+  {
+    storyId: integer("story_id")
+      .notNull()
+      .references(() => newsStories.id, { onDelete: "cascade" }),
+    lang: text("lang").notNull(),
+    content: jsonb("content").notNull(),
+    model: text("model").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.storyId, t.lang] })],
+);
+
+/** One row per IST date: the daily news job runs at most once a day (retries a failed run a few times). */
+export const newsRuns = pgTable("news_runs", {
+  runDate: text("run_date").primaryKey(),
+  status: text("status").notNull(), // running | done | failed
+  attempts: integer("attempts").notNull().default(1),
+  candidates: integer("candidates").notNull().default(0),
+  picked: integer("picked").notNull().default(0),
+  costUsd: real("cost_usd").notNull().default(0),
+  detail: text("detail"),
+  startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+  finishedAt: timestamp("finished_at", { withTimezone: true }),
 });
 
 /** Fixed-window counters; key is e.g. "check:ip:<hash>" or "check:user:<id>". */

@@ -34,7 +34,13 @@ export function buildStatus(env: Env) {
     writer: { model: env.WRITER_MODEL, state: anthropic },
     escalation: { model: env.ESCALATION_MODEL, state: anthropic, webSearch: env.ESCALATION_WEB_SEARCH },
   };
-  const news = { source: "google-news-rss" as const };
+  const news = {
+    source: "google-news-rss" as const,
+    perDay: env.NEWS_PER_DAY,
+    model: env.NEWS_MODEL,
+    // Live daily job needs Anthropic; otherwise sample stories are shown.
+    live: env.NEWS_ENABLED && !env.MOCK_PROVIDERS && !!env.ANTHROPIC_API_KEY,
+  };
 
   const voiceReady = voice.elevenlabs !== "key not set";
   // Full checks need both judges and Anthropic; otherwise Kavach degrades (see analysis/pipeline.ts).

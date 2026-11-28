@@ -3,6 +3,7 @@ import { env } from "./config/env.js";
 import { pool } from "./db/client.js";
 import { runMigrations, waitForDb } from "./db/migrate.js";
 import { buildStatus } from "./routes/status.js";
+import { createNews } from "./news/index.js";
 import { seedDemoTrends } from "./trends/seed.js";
 
 async function main() {
@@ -14,17 +15,22 @@ async function main() {
     if (n) console.log(`[seed] inserted ${n} demo checks for trends in ${Date.now() - t0} ms`);
   }
 
-  const app = createApp(env);
+  const news = createNews(env);
+  const app = createApp(env, { news: news.service });
   const server = app.listen(env.PORT, () => {
     const s = buildStatus(env);
     console.log(`[kavach] listening on :${env.PORT}`);
     console.log(
       `[kavach] mock=${s.mock} demoMode=${s.demoMode} voice: elevenlabs=${s.voice.elevenlabs} (stt ${s.voice.sttModel}, tts ${s.voice.ttsModel}); ` +
-        `judges=${s.llm.judges.map((j) => `${j.provider}:${j.model} (${j.state})`).join(" + ")}; anthropic=${s.llm.writer.state}`,
+        `judges=${s.llm.judges.map((j) => `${j.provider}:${j.model} (${j.state})`).join(" + ")}; anthropic=${s.llm.writer.state}; ` +
+        `news=${s.news.live ? `live (${s.news.perDay}/day, ${s.news.model})` : "sample stories"}`,
     );
+    stopNews = news.start();
   });
 
+  let stopNews = () => {};
   const shutdown = (signal: string) => {
+    stopNews();
     console.log(`[kavach] ${signal} received, shutting down`);
     server.close(() => {
       pool.end().finally(() => process.exit(0));

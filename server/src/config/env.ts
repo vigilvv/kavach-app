@@ -66,6 +66,12 @@ const EnvSchema = z.object({
   /** Per-language overrides: "hi:voiceId,ta:voiceId". */
   ELEVENLABS_VOICE_IDS: optionalString,
 
+  // News (D-48): once a day, Haiku + web search picks the top scam stories from Google News RSS.
+  NEWS_ENABLED: bool(true),
+  NEWS_PER_DAY: int(3).pipe(z.number().int().min(1).max(10)),
+  NEWS_MODEL: withDefault("claude-haiku-5-5"),
+  NEWS_WEB_SEARCH_TOOL: withDefault("web_search_20250305").pipe(z.enum(["web_search_20250305", "web_search_20260209"])),
+
   RATE_LIMIT_ANON_PER_DAY: int(10),
   RATE_LIMIT_USER_PER_DAY: int(50),
   SEED_DEMO_TRENDS: bool(true),
