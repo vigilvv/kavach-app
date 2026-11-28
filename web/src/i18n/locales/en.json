@@ -41,7 +41,7 @@
   "shot.upload": "Upload screenshot",
   "shot.hint": "A WhatsApp chat, SMS or photo of a notice. Crop out bank and personal details first.",
   "shot.alt": "Your screenshot",
-  "shot.attached": "Screenshot attached. You can also tap the button and tell Kavach about it.",
+  "shot.attached": "Screenshot attached. Now tap the red button and tell Kavach what happened: who sent it and what they asked you to do.",
   "shot.remove": "Remove screenshot",
   "shot.errorType": "Please choose a PNG, JPEG or WebP image.",
   "shot.errorRead": "Couldn't open this image. Try another screenshot.",
