@@ -4,8 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AskCaption } from "../components/AskCaption";
 import { HowItWorks } from "../components/HowItWorks";
 import { KavachButton, type KavachButtonState } from "../components/KavachButton";
+import { ScreenshotPicker } from "../components/ScreenshotPicker";
 import { useI18n } from "../i18n";
 import { BrowserRecognizer, canRecognizeInBrowser } from "../lib/browserSpeech";
+import type { Screenshot } from "../lib/screenshot";
 import { type Recording, useRecorder } from "../lib/useRecorder";
 import { useStatus } from "../lib/useStatus";
 import { speak, stopSpeaking, transcribe, type TranscribeResult, type VoiceProviderName } from "../lib/voice";
@@ -25,6 +27,8 @@ export function Home() {
   const [heard, setHeard] = useState<TranscribeResult | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
   const [speaking, setSpeaking] = useState(false);
+  /** Optional screenshot; sent with the voice description to /api/check (Step 3.4). */
+  const [shot, setShot] = useState<Screenshot | null>(null);
   /** Server voice unless status says no key, or it failed during this visit. */
   const [serverVoiceFailed, setServerVoiceFailed] = useState(false);
   const useServerVoice = (status?.voice.ready ?? true) && !serverVoiceFailed;
@@ -145,6 +149,8 @@ export function Home() {
         <p className="mt-2 min-h-6 text-slate-300" aria-live="polite">
           {rec.state === "requesting" ? t("status.requesting") : t(STATUS_KEY[state])}
         </p>
+
+        <ScreenshotPicker value={shot} onChange={setShot} disabled={state !== "idle"} />
 
         <AnimatePresence mode="wait">
           {rec.error && (
