@@ -1,0 +1,21 @@
+{
+  "provider": "openai",
+  "source": "docs-sample",
+  "note": "Shape from developers.openai.com/api/reference/resources/decisions/methods/create (checked 2026-11-28). Re-record with `npm run test:live -- --record`.",
+  "recordedAt": null,
+  "request": { "method": "POST", "urlPattern": "^https://api\\.openai\\.com/v1/decisions$", "authHeader": "authorization", "bodyKeys": ["input", "model", "questions"] },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "dec_sample",
+      "object": "decision",
+      "model": "gpt-6-luna",
+      "answers": [
+        { "type": "choice", "name": "verdict", "choice": "scam", "probabilities": [{ "value": "scam", "probability": 0.84 }, { "value": "likely_scam", "probability": 0.12 }, { "value": "unclear", "probability": 0.03 }, { "value": "likely_safe", "probability": 0.01 }], "confidence": 0.8 },
+        { "type": "choice", "name": "scam_type", "choice": "digital_arrest", "probabilities": [{ "value": "digital_arrest", "probability": 0.9 }, { "value": "other", "probability": 0.1 }], "confidence": 0.85 }
+      ],
+      "usage": { "input_tokens": 1388, "input_tokens_details": { "cached_tokens": 1024 } }
+    }
+  },
+  "expect": { "verdict": "scam", "scamType": "digital_arrest", "inputTokens": 1388 }
+}

@@ -6,6 +6,8 @@
   --color-ink-800: #0d1426;
   --color-ink-700: #141d35;
   --color-kavach-red: #ff3b5c;
+  /* Darker red for filled buttons with white text (≥ 4.5:1 contrast). */
+  --color-kavach-red-strong: #d61f45;
   --color-kavach-green: #2ee59d;
   --color-kavach-amber: #ffb547;
   --color-kavach-violet: #8b7bff;

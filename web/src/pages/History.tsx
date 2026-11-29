@@ -76,7 +76,7 @@ export function History() {
         {items?.length === 0 && (
           <div className="glass rounded-2xl p-6 text-center text-slate-300">
             <p>{t("history.empty")}</p>
-            <Link to="/" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-kavach-red px-5 font-medium text-white hover:brightness-110">{t("history.new")}</Link>
+            <Link to="/" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-kavach-red-strong px-5 font-medium text-white hover:brightness-95">{t("history.new")}</Link>
           </div>
         )}
         {items?.map((i) => (

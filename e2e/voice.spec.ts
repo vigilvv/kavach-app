@@ -1,0 +1,58 @@
+import { expect, test } from "@playwright/test";
+import { quietPage } from "./helpers";
+
+test.beforeEach(({ page }) => quietPage(page));
+
+test("@smoke speak with the fake mic: red → green → checking → verdict with decision panel", async ({ page }, info) => {
+  await page.goto("/");
+  const button = page.getByTestId("kavach-button");
+  await expect(button).toHaveAttribute("data-state", "idle");
+  await page.getByRole("button", { name: /start speaking/i }).click();
+  await expect(button).toHaveAttribute("data-state", "listening");
+  // The fixture goes quiet after ~4 s, so recording stops itself after ~2 s of silence.
+  const sheet = page.getByTestId("result-sheet");
+  await expect(sheet).toBeVisible({ timeout: 25_000 });
+  await expect(sheet.getByRole("heading").first()).toBeVisible();
+  await expect(sheet).toContainText("You said");
+  await expect(sheet).toContainText("CBI");
+  await expect(sheet.getByRole("button", { name: /not what I said/i })).toBeVisible();
+  await expect(sheet.getByRole("link", { name: /1930/ }).first()).toHaveAttribute("href", "tel:1930");
+  await expect(sheet.getByTestId("decision-panel")).toBeAttached();
+
+  if (info.project.name !== "desktop") {
+    // Bottom sheet on phones: anchored to the bottom edge.
+    const box = (await sheet.boundingBox())!;
+    const vh = page.viewportSize()!.height;
+    expect(Math.abs(box.y + box.height - vh)).toBeLessThan(4);
+  }
+
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+  await expect(page.getByRole("button", { name: /Scam|Result/i }).first()).toBeVisible();
+});
+
+test("tapping again stops the recording early", async ({ page }) => {
+  await page.goto("/");
+  const button = page.getByTestId("kavach-button");
+  await page.getByRole("button", { name: /start speaking/i }).click();
+  await expect(button).toHaveAttribute("data-state", "listening");
+  await page.waitForTimeout(2_500);
+  await page.getByRole("button", { name: /stop recording/i }).click();
+  await expect(page.getByTestId("result-sheet")).toBeVisible({ timeout: 20_000 });
+});
+
+test("screenshot upload: preview, then speak, then verdict shows the screenshot", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('input[type="file"]').setInputFiles("e2e/fixtures/whatsapp-chat.png");
+  await expect(page.getByTestId("screenshot-preview")).toBeVisible();
+  await page.getByRole("button", { name: /start speaking/i }).click();
+  const sheet = page.getByTestId("result-sheet");
+  await expect(sheet).toBeVisible({ timeout: 25_000 });
+  await expect(sheet.getByRole("img", { name: /screenshot/i })).toBeVisible();
+});
+
+test("a wrong file type is refused", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('input[type="file"]').setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("hello") });
+  await expect(page.getByText("Please choose a PNG, JPEG or WebP image.")).toBeVisible();
+});

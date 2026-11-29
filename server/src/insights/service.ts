@@ -140,10 +140,10 @@ export async function queryInsights(range: InsightRange): Promise<InsightRows> {
     db.execute(sql`SELECT language, count(*)::int AS n FROM checks WHERE ${where} GROUP BY 1`),
     db.execute(sql`SELECT voice_provider AS provider, count(*)::int AS n FROM checks WHERE ${where} GROUP BY 1`),
     db.execute(sql`SELECT scam_type, count(*)::int AS n FROM checks WHERE ${where} GROUP BY 1`),
-    db.execute(sql`SELECT to_char(b.t, ${fmt}) AS t, count(c.id)::int AS n
+    db.execute(sql`SELECT to_char(b.t, ${fmt}) AS t, coalesce(x.n, 0)::int AS n
       FROM generate_series(date_trunc('day', now() AT TIME ZONE ${TZ}) - make_interval(days => ${DAYS[range]}), date_trunc(${unit}, now() AT TIME ZONE ${TZ}), ${step}) AS b(t)
-      LEFT JOIN checks c ON NOT c.is_seed AND c.created_at >= ${from} AND date_trunc(${unit}, c.created_at AT TIME ZONE ${TZ}) = b.t
-      GROUP BY b.t ORDER BY b.t`),
+      LEFT JOIN (SELECT date_trunc(${unit}, created_at AT TIME ZONE ${TZ}) AS t, count(*) AS n FROM checks WHERE ${where} GROUP BY 1) x ON x.t = b.t
+      ORDER BY b.t`),
     db.execute(sql`SELECT kind, provider, outcome, count(*)::int AS n, avg(latency_ms)::float8 AS avg_latency FROM provider_events WHERE created_at >= ${from} GROUP BY 1, 2, 3`),
   ]);
 

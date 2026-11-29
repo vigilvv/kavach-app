@@ -118,7 +118,7 @@ export function ResultSheet({ result, screenshotUrl, speaking, onListen, onSpeak
             </ol>
 
             <div className="mt-6 grid gap-2 sm:grid-cols-3">
-              <a href="tel:1930" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-kavach-red px-4 font-semibold text-white hover:brightness-110">{t("result.call1930")}</a>
+              <a href="tel:1930" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-kavach-red-strong px-4 font-semibold text-white hover:brightness-95">{t("result.call1930")}</a>
               <a href="https://cybercrime.gov.in" target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/15 px-4 hover:bg-white/10">{t("result.report")}</a>
               <a href={shareUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/15 px-4 hover:bg-white/10">{t("result.share")}</a>
             </div>

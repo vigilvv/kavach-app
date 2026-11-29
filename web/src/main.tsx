@@ -11,6 +11,7 @@ import "@fontsource-variable/noto-sans-gurmukhi";
 import "@fontsource-variable/noto-sans-oriya";
 import "@fontsource-variable/noto-sans-arabic";
 import "./index.css";
+import { MotionConfig } from "motion/react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router";
@@ -50,7 +51,9 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <I18nProvider initialLang={initialLang} initialMessages={initialMessages}>
       <AuthProvider>
-        <RouterProvider router={router} />
+        <MotionConfig reducedMotion="user">
+          <RouterProvider router={router} />
+        </MotionConfig>
       </AuthProvider>
     </I18nProvider>
   </StrictMode>,

@@ -32,7 +32,7 @@ export function Footer() {
         </div>
         <div className="sm:text-end">
           <p>{t("footer.disclaimer")}</p>
-          <p className="mt-1 text-slate-500">{t("footer.built")}</p>
+          <p className="mt-1 text-slate-400">{t("footer.built")}</p>
           <p className="mt-3">
             <Link to="/insights" className="text-slate-300 underline underline-offset-4 hover:text-white">{t("nav.insights")}</Link>
           </p>

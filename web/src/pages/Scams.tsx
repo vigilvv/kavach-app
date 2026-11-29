@@ -28,9 +28,9 @@ export function Scams() {
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t("scams.title")}</h1>
       <p className="mt-2 text-slate-300">{t("scams.subtitle")}</p>
 
-      <div role="tablist" aria-label={t("scams.title")} className="mt-8 inline-flex rounded-full border border-white/10 bg-white/5 p-1">
+      <div role="tablist" aria-label={t("scams.title")} className="mt-8 inline-flex max-w-full overflow-x-auto rounded-full border border-white/10 bg-white/5 p-1">
         {RANGES.map((r) => (
-          <button key={r} role="tab" aria-selected={range === r} onClick={() => setRange(r)} className={`min-h-10 rounded-full px-4 text-sm ${range === r ? "bg-white/15 font-medium text-white" : "text-slate-300 hover:text-white"}`}>
+          <button key={r} role="tab" aria-selected={range === r} onClick={() => setRange(r)} className={`min-h-10 shrink-0 whitespace-nowrap rounded-full px-4 text-sm ${range === r ? "bg-white/15 font-medium text-white" : "text-slate-300 hover:text-white"}`}>
             {t(`trend.range.${r}`)}
           </button>
         ))}
@@ -47,7 +47,7 @@ export function Scams() {
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="scam-list">
         {data?.items.map((item) => <ScamCard key={`${range}-${item.id}`} item={item} range={range} />)}
       </div>
-      {data?.demoData && <p className="mt-4 text-xs text-slate-500">{t("trend.demoNote")}</p>}
+      {data?.demoData && <p className="mt-4 text-xs text-slate-400">{t("trend.demoNote")}</p>}
     </section>
   );
 }

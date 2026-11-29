@@ -1,0 +1,10 @@
+# Overrides for end-to-end tests and CI:
+#   MOCK_PROVIDERS=true docker compose -f docker-compose.yml -f docker-compose.ci.yml up -d --build
+# Daily limits are off so the test suite can run many checks from one IP.
+services:
+  app:
+    environment:
+      RATE_LIMIT_ANON_PER_DAY: "0"
+      RATE_LIMIT_USER_PER_DAY: "0"
+      RATE_LIMIT_SPEAK_PER_DAY: "0"
+      RATE_LIMIT_AUTH_PER_HOUR: "0"

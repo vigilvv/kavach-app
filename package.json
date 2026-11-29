@@ -17,15 +17,23 @@
     "start": "npm run start --workspace server",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "eval": "npm run eval --workspace server --"
+    "eval": "npm run eval --workspace server --",
+    "e2e": "playwright test",
+    "e2e:nokeys": "E2E_MODE=nokeys playwright test",
+    "load": "node e2e/load-smoke.mjs"
   },
   "allowScripts": {
     "esbuild@0.18.20": true,
     "esbuild@0.25.12": true,
     "esbuild@0.28.2": true,
-    "fsevents": false
+    "fsevents": false,
+    "cpu-features": false,
+    "protobufjs": false,
+    "ssh2": false
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1"
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "autocannon": "^8.0.0"
   }
 }

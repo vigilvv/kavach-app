@@ -42,9 +42,9 @@ export function Insights() {
         {status?.mock && <span className="rounded-full border border-kavach-amber/30 bg-kavach-amber/10 px-3 py-1 text-xs text-amber-200">{t("insights.mock")}</span>}
       </div>
 
-      <div role="tablist" aria-label={t("insights.title")} className="mt-8 inline-flex rounded-full border border-white/10 bg-white/5 p-1">
+      <div role="tablist" aria-label={t("insights.title")} className="mt-8 inline-flex max-w-full overflow-x-auto rounded-full border border-white/10 bg-white/5 p-1">
         {RANGES.map((r) => (
-          <button key={r} role="tab" aria-selected={range === r} onClick={() => setRange(r)} className={`min-h-10 rounded-full px-4 text-sm ${range === r ? "bg-white/15 font-medium text-white" : "text-slate-300 hover:text-white"}`}>
+          <button key={r} role="tab" aria-selected={range === r} onClick={() => setRange(r)} className={`min-h-10 shrink-0 whitespace-nowrap rounded-full px-4 text-sm ${range === r ? "bg-white/15 font-medium text-white" : "text-slate-300 hover:text-white"}`}>
             {t(`insights.range.${r}`)}
           </button>
         ))}
@@ -53,7 +53,7 @@ export function Insights() {
       {error && <p role="alert" className="mt-6 text-amber-200">{t("insights.error")}</p>}
 
       {data && (
-        <div className="mt-6 grid gap-4" data-testid="insights">
+        <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4" data-testid="insights">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <Tile label={t("insights.checks")} value={num(data.totals.checks)} testid="tile-checks" />
             <Tile label={t("insights.avgLatency")} value={`${secs(data.totals.avgLatencyMs)} s`} hint={data.totals.p90LatencyMs != null ? t("insights.p90", { seconds: secs(data.totals.p90LatencyMs) }) : undefined} />
@@ -72,7 +72,7 @@ export function Insights() {
             <Columns series={data.series} range={range} locale={locale} label={(n) => t("insights.checksN", { count: num(n) })} />
           </Card>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
             <Card title={t("insights.routes")}>
               <ul className="space-y-4">
                 {data.routes.map((r) => (
@@ -111,7 +111,7 @@ export function Insights() {
 
           <Card title={t("insights.providers")}>
             {data.providers.length || data.voice.length ? (
-              <div className="-mx-2 overflow-x-auto">
+              <div className="-mx-2 overflow-x-auto" tabIndex={0} role="region" aria-label={t("insights.providers")}>
                 <table className="w-full min-w-[32rem] text-start text-sm" data-testid="provider-table">
                   <thead className="text-xs text-slate-400">
                     <tr>
@@ -148,7 +148,7 @@ export function Insights() {
             ) : <Nothing />}
           </Card>
 
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             {t("insights.privacy")} {t("insights.updated", { time: new Date(data.generatedAt).toLocaleTimeString(locale, { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" }) })}
           </p>
         </div>
@@ -159,7 +159,7 @@ export function Insights() {
 
 function Tile({ label, value, hint, testid }: { label: string; value: string; hint?: string; testid?: string }) {
   return (
-    <div className="glass rounded-2xl p-4 sm:p-5" data-testid={testid}>
+    <div className="glass min-w-0 rounded-2xl p-4 sm:p-5" data-testid={testid}>
       <p className="text-sm text-slate-300">{label}</p>
       <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-white" dir="ltr">{value}</p>
       {hint && <p className="mt-1 text-xs text-slate-400">{hint}</p>}
@@ -169,7 +169,7 @@ function Tile({ label, value, hint, testid }: { label: string; value: string; hi
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="glass rounded-2xl p-5" aria-label={title}>
+    <section className="glass min-w-0 rounded-2xl p-5" aria-label={title}>
       <h2 className="mb-4 text-base font-semibold text-white">{title}</h2>
       {children}
     </section>
@@ -177,7 +177,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 }
 
 function Nothing() {
-  return <p className="text-sm text-slate-500">–</p>;
+  return <p className="text-sm text-slate-400">–</p>;
 }
 
 /** Horizontal single-hue bar: label + value as text, the bar only shows proportion. */
@@ -225,7 +225,7 @@ function Columns({ series, range, locale, label }: { series: Data["series"]; ran
           </div>
         ))}
       </div>
-      <div className="mt-2 flex gap-[2px] text-[10px] text-slate-500" dir="ltr" aria-hidden="true">
+      <div className="mt-2 flex gap-[2px] text-[10px] text-slate-400" dir="ltr" aria-hidden="true">
         {series.map((s, i) => <span key={s.t} className="min-w-0 flex-1 overflow-visible whitespace-nowrap">{i % every === 0 ? when(s.t) : ""}</span>)}
       </div>
       <table className="sr-only">

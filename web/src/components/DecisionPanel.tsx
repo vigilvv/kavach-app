@@ -24,7 +24,7 @@ export function DecisionPanel({ trace, scamTitle }: { trace: CheckResult["trace"
       <ol className="mt-3 flex flex-wrap items-center gap-1.5 text-xs" aria-label={t("trace.title")}>
         {visible.map((s, i) => {
           const st = ran.get(s)!;
-          const tone = st.status === "ok" ? "border-kavach-green/40 bg-kavach-green/10 text-emerald-200" : st.status === "failed" ? "border-kavach-red/40 bg-kavach-red/10 text-red-200" : "border-white/10 text-slate-500 line-through";
+          const tone = st.status === "ok" ? "border-kavach-green/40 bg-kavach-green/10 text-emerald-200" : st.status === "failed" ? "border-kavach-red/40 bg-kavach-red/10 text-red-200" : "border-white/10 text-slate-400 line-through";
           return (
             <li key={s} className="flex items-center gap-1.5">
               {i > 0 && <span className="text-slate-600" aria-hidden="true">→</span>}
@@ -54,10 +54,10 @@ export function DecisionPanel({ trace, scamTitle }: { trace: CheckResult["trace"
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10" role="img" aria-label={`P(scam) ${Math.round((j.pScam ?? 0) * 100)}%`}>
                       <div className="h-full rounded-full bg-kavach-red" style={{ width: `${Math.round((j.pScam ?? 0) * 100)}%` }} />
                     </div>
-                    <p className="mt-1 text-xs text-slate-500" lang="en">P(scam) {Math.round((j.pScam ?? 0) * 100)}% · {fmt(j.latencyMs)}</p>
+                    <p className="mt-1 text-xs text-slate-400" lang="en">P(scam) {Math.round((j.pScam ?? 0) * 100)}% · {fmt(j.latencyMs)}</p>
                   </>
                 ) : (
-                  <p className="mt-1 text-slate-500">{t("trace.unavailable")}</p>
+                  <p className="mt-1 text-slate-400">{t("trace.unavailable")}</p>
                 )}
               </li>
             ))}

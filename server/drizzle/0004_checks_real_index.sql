@@ -1,0 +1,1 @@
+CREATE INDEX "checks_real_created_idx" ON "checks" USING btree ("created_at") WHERE NOT "checks"."is_seed";

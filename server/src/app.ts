@@ -94,7 +94,7 @@ export function createApp(env: Env, deps: AppDeps = {}) {
   app.use("/api", authRouter(users, sessions, checkLog, authLimit));
   app.use("/api", voiceRouter(voice, { speechTokens, speakLimit, transcribeLimit: checkLimit }));
   app.use("/api", trendsRouter());
-  app.use("/api", insightsRouter(deps.insights ?? queryInsights));
+  app.use("/api", insightsRouter(deps.insights ?? queryInsights, deps.insights ? 0 : 15_000));
   if (deps.news) app.use("/api", newsRouter(deps.news));
   app.use(
     "/api",

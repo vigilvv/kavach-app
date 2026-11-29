@@ -25,7 +25,7 @@ export function TrendingSection() {
       <div className="-mx-4 mt-6 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-5">
         {data.items.map((item) => <ScamCard key={item.id} item={item} range="day" compact />)}
       </div>
-      {data.demoData && <p className="mt-3 text-xs text-slate-500">{t("trend.demoNote")}</p>}
+      {data.demoData && <p className="mt-3 text-xs text-slate-400">{t("trend.demoNote")}</p>}
     </section>
   );
 }

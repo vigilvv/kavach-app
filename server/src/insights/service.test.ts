@@ -115,3 +115,24 @@ describe("llmEventsFromTrace", async () => {
     ]);
   });
 });
+
+describe("insights cache", async () => {
+  const { insightsRouter } = await import("../routes/insights.js");
+  const express = (await import("express")).default;
+  it("serves one query per range within the TTL and retries after a failure", async () => {
+    let calls = 0;
+    let fail = true;
+    const a = express().use("/api", insightsRouter(async () => {
+      calls++;
+      if (fail) throw new Error("db down");
+      return rows;
+    }, 60_000));
+    expect((await request(a).get("/api/insights")).status).toBe(503);
+    fail = false;
+    expect((await request(a).get("/api/insights")).status).toBe(200);
+    expect((await request(a).get("/api/insights?lang=hi")).status).toBe(200);
+    expect(calls).toBe(2);
+    await request(a).get("/api/insights?range=week");
+    expect(calls).toBe(3);
+  });
+});

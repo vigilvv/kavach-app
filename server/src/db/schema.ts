@@ -11,6 +11,7 @@ import {
   timestamp,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 
 export const users = pgTable(
   "users",
@@ -51,6 +52,8 @@ export const checks = pgTable(
   (t) => [
     index("checks_created_scam_idx").on(t.createdAt, t.scamType),
     index("checks_user_created_idx").on(t.userId, t.createdAt),
+    // /insights reads real checks only; the demo seed is ~120k rows.
+    index("checks_real_created_idx").on(t.createdAt).where(sql`NOT ${t.isSeed}`),
   ],
 );
 

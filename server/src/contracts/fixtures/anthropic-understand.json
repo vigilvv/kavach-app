@@ -1,0 +1,20 @@
+{
+  "provider": "anthropic",
+  "source": "docs-sample",
+  "note": "Messages API response shape (structured output in a text block). @anthropic-ai/sdk 1.x sends the API key as Authorization: Bearer. Re-record with `npm run test:live -- --record`.",
+  "recordedAt": null,
+  "request": { "method": "POST", "urlPattern": "^https://api\\.anthropic\\.com/v1/messages(\\?.*)?$", "authHeader": "authorization", "bodyKeys": ["max_tokens", "messages", "model", "output_config", "system", "thinking"] },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "msg_sample",
+      "type": "message",
+      "role": "assistant",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "content": [{ "type": "text", "text": "{\"english\":\"I got a call from someone saying he is from CBI and I will be arrested unless I stay on video call and transfer money.\",\"screenshot_text\":\"\",\"money_already_sent\":false,\"has_story\":true}" }],
+      "usage": { "input_tokens": 2100, "output_tokens": 90, "cache_read_input_tokens": 1800, "cache_creation_input_tokens": 0 }
+    }
+  },
+  "expect": { "englishIncludes": "CBI", "hasStory": true }
+}

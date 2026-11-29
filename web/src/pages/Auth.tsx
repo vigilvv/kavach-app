@@ -61,7 +61,7 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
           {error && (
             <p id={ids.err} role="alert" className="rounded-xl border border-kavach-red/30 bg-kavach-red/10 px-3 py-2 text-sm text-red-200">{t(`auth.err.${error}`)}</p>
           )}
-          <button type="submit" disabled={busy || !username || !password} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-kavach-red px-4 font-semibold text-white hover:brightness-110 disabled:opacity-50">
+          <button type="submit" disabled={busy || !username || !password} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-kavach-red-strong px-4 font-semibold text-white hover:brightness-95 disabled:opacity-50">
             {t(mode === "login" ? "auth.loginButton" : "auth.registerButton")}
           </button>
         </form>

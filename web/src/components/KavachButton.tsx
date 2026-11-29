@@ -33,7 +33,7 @@ export function KavachButton({ state, level, onPress, disabled }: Props) {
   const { rgb, text } = COLORS[state];
 
   return (
-    <div className="relative grid size-44 place-items-center sm:size-52">
+    <div className="relative grid size-44 place-items-center sm:size-52" data-testid="kavach-button" data-state={state}>
       {/* Outer glow */}
       {state === "idle" && (
         <div

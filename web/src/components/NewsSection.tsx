@@ -51,7 +51,7 @@ export function NewsSection() {
       <div className="mt-6 grid grid-cols-1 gap-3">
         {data.items.map((item) => <NewsRow key={item.id} item={item} onOpen={setOpen} />)}
       </div>
-      <p className="mt-3 text-xs text-slate-500">{data.sample ? t("news.sampleNote") : t("news.aiNote")}</p>
+      <p className="mt-3 text-xs text-slate-400">{data.sample ? t("news.sampleNote") : t("news.aiNote")}</p>
       <NewsDrawer item={open} onClose={() => setOpen(null)} />
     </section>
   );

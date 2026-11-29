@@ -2,6 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { LANGUAGES, type LanguageCode } from "../config/languages.js";
 import { TOPIC_IDS, type TopicId } from "../scams/taxonomy.js";
+import { memoByKey } from "../lib/memo.js";
 import { buildTrendItems, countByType, RANGES, topicList } from "../trends/service.js";
 
 const Query = z.object({
@@ -12,8 +13,10 @@ const Query = z.object({
 });
 
 /** GET /api/trends?range=day|week|month|year&topic=&limit=&lang= → scam types sorted by number of checks. */
-export function trendsRouter() {
+export function trendsRouter(ttlMs = 30_000) {
   const r = Router();
+  // Counts change slowly; share one query per range for a few seconds.
+  const counts = memoByKey(countByType, ttlMs);
   r.get("/trends", async (req, res) => {
     const q = Query.safeParse(req.query);
     if (!q.success) {
@@ -21,10 +24,10 @@ export function trendsRouter() {
       return;
     }
     const { range, topic, limit, lang } = q.data;
-    const { counts, demoData } = await countByType(range);
-    const items = buildTrendItems(counts, lang, topic as TopicId | undefined, limit);
+    const { counts: byType, demoData } = await counts(range);
+    const items = buildTrendItems(byType, lang, topic as TopicId | undefined, limit);
     res.set("Cache-Control", "public, max-age=60");
-    res.json({ range, topic: topic ?? null, lang, demoData, total: Object.values(counts).reduce((a, b) => a + b, 0), items, topics: topicList(lang) });
+    res.json({ range, topic: topic ?? null, lang, demoData, total: Object.values(byType).reduce((a, b) => a + b, 0), items, topics: topicList(lang) });
   });
   return r;
 }

@@ -84,7 +84,7 @@ export function NewsDrawer({ item, onClose }: { item: NewsItem | null; onClose: 
             </div>
 
             {item.lang !== lang && <p className="mt-4 rounded-xl bg-white/5 px-3 py-2 text-xs text-slate-400">{t("news.untranslated")}</p>}
-            <p className="mt-4 text-xs text-slate-500">{item.sample ? t("news.sampleNote") : t("news.aiNote")}</p>
+            <p className="mt-4 text-xs text-slate-400">{item.sample ? t("news.sampleNote") : t("news.aiNote")}</p>
 
             <a href={item.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-white/15 px-4 font-medium hover:bg-white/10" data-testid="news-read-full">
               {item.sample ? t("result.report") : t("news.readFull")} ↗

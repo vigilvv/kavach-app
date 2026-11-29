@@ -1,0 +1,18 @@
+{
+  "provider": "elevenlabs-stt",
+  "source": "docs-sample",
+  "note": "Shape from elevenlabs.io/docs/api-reference/speech-to-text/convert (checked 2026-11-28). Re-record with `npm run test:live -- --record`.",
+  "recordedAt": null,
+  "request": { "method": "POST", "urlPattern": "^https://api\\.elevenlabs\\.io/v1/speech-to-text\\?enable_logging=false$", "authHeader": "xi-api-key", "formKeys": ["file", "model_id"] },
+  "response": {
+    "status": 200,
+    "body": {
+      "language_code": "hin",
+      "language_probability": 0.97,
+      "text": "मुझे एक कॉल आया, वो बोले मैं CBI से हूँ",
+      "words": [{ "text": "मुझे", "start": 0.1, "end": 0.4, "type": "word", "logprob": -0.1 }],
+      "audio_duration_secs": 4.2
+    }
+  },
+  "expect": { "language": "hi", "textIncludes": "CBI" }
+}
