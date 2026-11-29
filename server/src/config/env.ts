@@ -41,6 +41,8 @@ const EnvSchema = z.object({
   JWT_SECRET: optionalString,
   DEMO_USERNAME: withDefault("judge"),
   DEMO_PASSWORD: withDefault("Kavach@2026"),
+  /** Show the demo login on the home page ("Hackathon judges: …"). Turn off to keep it private. */
+  SHOW_JUDGE_NOTE: bool(true),
 
   // Anthropic: Haiku (translate, read screenshots, write replies, news summaries) + Opus (hard cases).
   ANTHROPIC_API_KEY: optionalString,
@@ -72,8 +74,15 @@ const EnvSchema = z.object({
   NEWS_MODEL: withDefault("claude-haiku-5-5"),
   NEWS_WEB_SEARCH_TOOL: withDefault("web_search_20250305").pipe(z.enum(["web_search_20250305", "web_search_20260209"])),
 
+  // Per India day; 0 turns a limit off. Checks: per IP when anonymous, per account when logged in.
   RATE_LIMIT_ANON_PER_DAY: int(10),
   RATE_LIMIT_USER_PER_DAY: int(50),
+  /** Spoken replies (ElevenLabs) per IP / account per day. */
+  RATE_LIMIT_SPEAK_PER_DAY: int(60),
+  /** Login + register attempts per IP per hour. */
+  RATE_LIMIT_AUTH_PER_HOUR: int(20),
+  /** Extra origins allowed to POST to the API (comma-separated), e.g. a separate front-end host. */
+  ALLOWED_ORIGINS: optionalString,
   SEED_DEMO_TRENDS: bool(true),
 });
 

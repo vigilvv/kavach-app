@@ -1,4 +1,5 @@
-import { type ErrorRequestHandler, Router } from "express";
+import { type ErrorRequestHandler, type RequestHandler, Router } from "express";
+import type { SpeechTokens } from "../auth/session.js";
 import multer from "multer";
 import { z } from "zod";
 import { type PipelineDeps, type CheckResult, runCheck } from "../analysis/pipeline.js";
@@ -32,10 +33,21 @@ const lettersIn = (s: string) => s.replace(/[\s\p{P}]/gu, "").length;
  * + site language → transcribe → check → verdict, reply and decision trace.
  * A screenshot always needs speech with it (D-37).
  */
-export function checkRouter(voice: VoiceRouter, deps: PipelineDeps, onResult?: (r: CheckResult) => void) {
+export interface CheckRouteOptions {
+  /** Called with every finished check (and the user id when logged in). */
+  onResult?: (r: CheckResult, userId?: number) => void;
+  /** Daily check limit (runs before the upload is read). */
+  limit?: RequestHandler;
+  /** Signs the spoken reply so /api/speak will speak it (D-35). */
+  speechTokens?: SpeechTokens;
+}
+
+const pass: RequestHandler = (_req, _res, next) => next();
+
+export function checkRouter(voice: VoiceRouter, deps: PipelineDeps, opts: CheckRouteOptions = {}) {
   const r = Router();
 
-  r.post("/check", upload.fields([{ name: "audio", maxCount: 1 }, { name: "image", maxCount: 1 }]), async (req, res) => {
+  r.post("/check", opts.limit ?? pass, upload.fields([{ name: "audio", maxCount: 1 }, { name: "image", maxCount: 1 }]), async (req, res) => {
     const files = (req.files ?? {}) as Record<string, Express.Multer.File[]>;
     const audio = files.audio?.[0];
     const image = files.image?.[0];
@@ -83,8 +95,9 @@ export function checkRouter(voice: VoiceRouter, deps: PipelineDeps, onResult?: (
 
     if (context) transcript = { ...transcript, text: `${context}\n${transcript.text}` };
     const result = await runCheck({ transcript, screenshot, uiLang }, deps);
-    onResult?.(result);
-    res.json(result);
+    opts.onResult?.(result, req.user?.id);
+    const { text: spokenText, lang: spokenLang } = result.reply.spoken;
+    res.json({ ...result, speakToken: opts.speechTokens && spokenText ? opts.speechTokens.sign(spokenText, spokenLang) : null });
   });
 
   const onUploadError: ErrorRequestHandler = (err, _req, res, next) => {

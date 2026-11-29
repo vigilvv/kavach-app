@@ -54,6 +54,8 @@ export function buildStatus(env: Env) {
     voice: { ...voice, ready: voiceReady },
     llm: { ...llm, ready: llmReady },
     news,
+    // Public demo login for judges (intentionally shown on the page, D-51).
+    judgeNote: env.SHOW_JUDGE_NOTE ? { username: env.DEMO_USERNAME, password: env.DEMO_PASSWORD } : null,
   };
 }
 

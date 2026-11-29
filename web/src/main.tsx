@@ -15,6 +15,9 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router";
 import { Layout } from "./components/Layout";
+import { AuthProvider } from "./lib/auth";
+import { AuthPage } from "./pages/Auth";
+import { History } from "./pages/History";
 import { detectInitialLanguage, I18nProvider, loadMessages } from "./i18n";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
@@ -26,6 +29,9 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <Home /> },
       { path: "/scams", element: <Scams /> },
+      { path: "/login", element: <AuthPage mode="login" key="login" /> },
+      { path: "/register", element: <AuthPage mode="register" key="register" /> },
+      { path: "/history", element: <History /> },
       { path: "*", element: <NotFound /> },
     ],
   },
@@ -38,7 +44,9 @@ const initialMessages = await loadMessages(initialLang);
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <I18nProvider initialLang={initialLang} initialMessages={initialMessages}>
-      <RouterProvider router={router} />
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
     </I18nProvider>
   </StrictMode>,
 );

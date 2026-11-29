@@ -2,6 +2,8 @@ import { motion, useMotionValue, useReducedMotion, AnimatePresence } from "motio
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AskCaption } from "../components/AskCaption";
 import { HowItWorks } from "../components/HowItWorks";
+import { JudgeNote } from "../components/JudgeNote";
+import { Link } from "react-router";
 import { NewsSection } from "../components/NewsSection";
 import { KavachButton, type KavachButtonState } from "../components/KavachButton";
 import { ResultSheet } from "../components/ResultSheet";
@@ -16,7 +18,7 @@ import { useStatus } from "../lib/useStatus";
 import { speak, stopSpeaking } from "../lib/voice";
 
 const MIN_BROWSER_CHARS = 4;
-type Notice = "fallback" | "unsupported" | "error" | "noSpeech" | "noStory" | null;
+type Notice = "fallback" | "unsupported" | "error" | "noSpeech" | "noStory" | "limitAnon" | "limitUser" | null;
 type Progress = "understanding" | "checking";
 
 export function Home() {
@@ -32,6 +34,7 @@ export function Home() {
   const [notice, setNotice] = useState<Notice>(null);
   const [speaking, setSpeaking] = useState(false);
   const [shot, setShot] = useState<Screenshot | null>(null);
+  const [dailyLimit, setDailyLimit] = useState(0);
   /** Server voice unless status says no key, or it failed during this visit. */
   const [serverVoiceFailed, setServerVoiceFailed] = useState(false);
   const useServerVoice = (status?.voice.ready ?? true) && !serverVoiceFailed;
@@ -44,7 +47,7 @@ export function Home() {
   const say = useCallback(
     async (r: CheckResult, speed = 1) => {
       setSpeaking(true);
-      await speak(r.reply.spoken.text, r.reply.spoken.lang, { speed, preferServer: useServerVoice });
+      await speak(r.reply.spoken.text, r.reply.spoken.lang, { speed, preferServer: useServerVoice, token: r.speakToken });
       setSpeaking(false);
     },
     [useServerVoice],
@@ -77,7 +80,10 @@ export function Home() {
           setSheetOpen(true);
           void say(out.result);
         } else if (out.kind === "not_heard") setNotice("noSpeech");
-        else if (out.kind === "fallback") {
+        else if (out.kind === "limited") {
+          setDailyLimit(out.limit);
+          setNotice(out.loggedIn ? "limitUser" : "limitAnon");
+        } else if (out.kind === "fallback") {
           setServerVoiceFailed(true);
           setNotice(canRecognizeInBrowser() ? "fallback" : "unsupported");
         } else setNotice("error");
@@ -121,10 +127,11 @@ export function Home() {
   const statusText =
     rec.state === "requesting" ? t("status.requesting") : checking ? t(progress === "understanding" ? "progress.understanding" : "progress.checking") : t(state === "listening" ? "status.listening" : "status.idle");
 
-  const NOTICE_KEY = { fallback: "voice.fallbackNotice", unsupported: "voice.unsupported", error: "voice.error", noSpeech: "rec.noSpeech", noStory: "result.noStory" } as const;
+  const NOTICE_KEY = { fallback: "voice.fallbackNotice", unsupported: "voice.unsupported", error: "voice.error", noSpeech: "rec.noSpeech", noStory: "result.noStory", limitAnon: "limit.anon", limitUser: "limit.user" } as const;
 
   return (
     <>
+      <div className="relative">
       <section aria-labelledby="hero-title" className="mx-auto flex max-w-3xl flex-col items-center px-4 pb-20 pt-14 text-center sm:pt-20">
         <motion.p initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="glass rounded-full px-4 py-1.5 text-xs text-slate-300 sm:text-sm">
           {t("hero.chip")}
@@ -160,7 +167,13 @@ export function Home() {
           )}
           {notice && !rec.error && (
             <motion.p key={notice} role="alert" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-6 max-w-md rounded-xl border border-kavach-amber/30 bg-kavach-amber/10 px-4 py-3 text-sm text-amber-100">
-              {t(NOTICE_KEY[notice])}
+              {t(NOTICE_KEY[notice], { limit: dailyLimit })}
+              {notice === "limitAnon" && (
+                <>
+                  {" "}
+                  <Link to="/login" className="font-semibold underline underline-offset-4">{t("limit.login")}</Link>
+                </>
+              )}
             </motion.p>
           )}
           {result && !sheetOpen && !checking && (
@@ -169,7 +182,10 @@ export function Home() {
             </motion.button>
           )}
         </AnimatePresence>
+        <div className="w-full lg:hidden"><JudgeNote /></div>
       </section>
+      <div className="hidden lg:block"><JudgeNote /></div>
+      </div>
 
       <TrendingSection />
       <NewsSection />

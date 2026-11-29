@@ -8,7 +8,11 @@ import type { Env } from "./config/env.js";
 import { languagesRouter } from "./routes/languages.js";
 import { createPipelineDeps } from "./analysis/index.js";
 import type { PipelineDeps } from "./analysis/pipeline.js";
-import { logCheck } from "./lib/checks.js";
+import { resolveSecret, Sessions, SpeechTokens } from "./auth/session.js";
+import { PgUserStore, type UserStore } from "./auth/users.js";
+import { type CheckLog, PgCheckLog } from "./lib/checks.js";
+import { hourWindow, istDayWindow, PgRateLimitStore, RateLimiter, type RateLimitStore, sameOrigin } from "./limits/rateLimit.js";
+import { authRouter } from "./routes/auth.js";
 import { logProviderEvent } from "./lib/providerEvents.js";
 import { checkRouter } from "./routes/check.js";
 import { trendsRouter } from "./routes/trends.js";
@@ -24,14 +28,33 @@ export const WEB_DIST = process.env.WEB_DIST ?? path.resolve(here, "../../web/di
 export interface AppDeps {
   voice?: VoiceRouter;
   pipeline?: PipelineDeps;
-  /** Called with every finished check (defaults to the anonymous DB log). */
-  onCheck?: Parameters<typeof checkRouter>[2];
+  /** Extra hook for every finished check (tests); the check log always records it too. */
+  onCheck?: (r: Parameters<CheckLog["log"]>[0], userId?: number) => void;
   news?: NewsService;
+  users?: UserStore;
+  checkLog?: CheckLog;
+  limits?: RateLimitStore;
+  /** JWT / token secret (defaults to JWT_SECRET or a random one per boot). */
+  secret?: string;
 }
 
 export function createApp(env: Env, deps: AppDeps = {}) {
   const voice = deps.voice ?? createVoiceRouter(env, logProviderEvent);
   const pipeline = deps.pipeline ?? createPipelineDeps(env);
+  const secret = deps.secret ?? resolveSecret(env.JWT_SECRET);
+  const sessions = new Sessions(secret);
+  const speechTokens = new SpeechTokens(secret);
+  const users = deps.users ?? new PgUserStore();
+  const checkLog = deps.checkLog ?? new PgCheckLog();
+  const limiter = new RateLimiter(deps.limits ?? new PgRateLimitStore(), secret);
+  const checkLimit = limiter.middleware({
+    bucket: "check",
+    perUser: true,
+    window: istDayWindow,
+    limit: (req) => (req.user ? env.RATE_LIMIT_USER_PER_DAY : env.RATE_LIMIT_ANON_PER_DAY),
+  });
+  const speakLimit = limiter.middleware({ bucket: "speak", perUser: true, window: istDayWindow, limit: () => env.RATE_LIMIT_SPEAK_PER_DAY });
+  const authLimit = limiter.middleware({ bucket: "auth", window: hourWindow, limit: () => env.RATE_LIMIT_AUTH_PER_HOUR });
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
@@ -55,13 +78,26 @@ export function createApp(env: Env, deps: AppDeps = {}) {
   );
   app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());
+  app.use(sessions.attach());
+  app.use("/api", sameOrigin(env.ALLOWED_ORIGINS?.split(",") ?? []));
 
   app.use("/api", statusRouter(env));
   app.use("/api", languagesRouter());
-  app.use("/api", voiceRouter(voice));
+  app.use("/api", authRouter(users, sessions, checkLog, authLimit));
+  app.use("/api", voiceRouter(voice, { speechTokens, speakLimit, transcribeLimit: checkLimit }));
   app.use("/api", trendsRouter());
   if (deps.news) app.use("/api", newsRouter(deps.news));
-  app.use("/api", checkRouter(voice, pipeline, deps.onCheck ?? logCheck));
+  app.use(
+    "/api",
+    checkRouter(voice, pipeline, {
+      limit: checkLimit,
+      speechTokens,
+      onResult: (r, userId) => {
+        checkLog.log(r, userId);
+        deps.onCheck?.(r, userId);
+      },
+    }),
+  );
   app.use("/api", (_req, res) => {
     res.status(404).json({ error: "not found" });
   });

@@ -1,3 +1,5 @@
+import { SpeechTokens } from "../auth/session.js";
+import { memoryStores } from "../testing/memory.js";
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createApp } from "../app.js";
@@ -8,9 +10,9 @@ import type { VoiceProvider } from "../voice/types.js";
 import { MAX_AUDIO_BYTES } from "./voice.js";
 
 const env = loadEnv({ MOCK_PROVIDERS: "true" });
-const mockApp = () => createApp(env, { voice: new VoiceRouter({ providers: [new MockVoiceProvider()] }) });
+const mockApp = () => createApp(env, { ...memoryStores(), voice: new VoiceRouter({ providers: [new MockVoiceProvider()] }) });
 const noKeyApp = () =>
-  createApp(env, { voice: new VoiceRouter({ providers: [{ ...new MockVoiceProvider(), name: "elevenlabs", configured: false } as unknown as VoiceProvider] }) });
+  createApp(env, { ...memoryStores(), voice: new VoiceRouter({ providers: [{ ...new MockVoiceProvider(), name: "elevenlabs", configured: false } as unknown as VoiceProvider] }) });
 
 describe("POST /api/transcribe", () => {
   it("returns the transcript, language and provider", async () => {
@@ -50,8 +52,10 @@ describe("POST /api/transcribe", () => {
 });
 
 describe("POST /api/speak", () => {
+  const tokens = new SpeechTokens(memoryStores().secret);
+
   it("streams audio with the provider header", async () => {
-    const res = await request(mockApp()).post("/api/speak").send({ text: "नमस्ते", lang: "hi", speed: 0.85 }).buffer(true);
+    const res = await request(mockApp()).post("/api/speak").send({ text: "नमस्ते", lang: "hi", speed: 0.85, token: tokens.sign("नमस्ते", "hi") }).buffer(true);
     expect(res.status).toBe(200);
     expect(res.headers["content-type"]).toBe("audio/wav");
     expect(res.headers["x-voice-provider"]).toBe("mock");
@@ -66,8 +70,23 @@ describe("POST /api/speak", () => {
     expect((await request(app).post("/api/speak").send({ text: "x".repeat(1201), lang: "hi" })).status).toBe(400);
   });
 
+  it("only speaks text Kavach wrote: missing, wrong-text, wrong-language and expired tokens are refused (D-35)", async () => {
+    const app = mockApp();
+    for (const body of [
+      { text: "free TTS please", lang: "en" },
+      { text: "free TTS please", lang: "en", token: tokens.sign("Kavach's reply", "en") },
+      { text: "Kavach's reply", lang: "hi", token: tokens.sign("Kavach's reply", "en") },
+      { text: "Kavach's reply", lang: "en", token: tokens.sign("Kavach's reply", "en", Date.now() - 2 * 3_600_000) },
+      { text: "Kavach's reply", lang: "en", token: "garbage" },
+    ]) {
+      const res = await request(app).post("/api/speak").send(body);
+      expect(res.status, JSON.stringify(body)).toBe(403);
+      expect(res.body).toMatchObject({ error: "speak_token_invalid", fallback: "browser" });
+    }
+  });
+
   it("tells the browser to fall back when no key is set", async () => {
-    const res = await request(noKeyApp()).post("/api/speak").send({ text: "hello", lang: "en" });
+    const res = await request(noKeyApp()).post("/api/speak").send({ text: "hello", lang: "en", token: tokens.sign("hello", "en") });
     expect(res.status).toBe(503);
     expect(res.body.fallback).toBe("browser");
   });

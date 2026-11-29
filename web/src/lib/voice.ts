@@ -19,15 +19,15 @@ export function stopSpeaking() {
  * Speak via the server (ElevenLabs); if it can't (no key, failure, language),
  * fall back to the browser's own voices. Resolves with who spoke, or null.
  */
-export async function speak(text: string, lang: LanguageCode, opts: { speed?: number; preferServer?: boolean } = {}): Promise<VoiceProviderName | null> {
+export async function speak(text: string, lang: LanguageCode, opts: { speed?: number; preferServer?: boolean; token?: string | null } = {}): Promise<VoiceProviderName | null> {
   stopSpeaking();
   const speed = opts.speed ?? 1;
-  if (opts.preferServer !== false) {
+  if (opts.preferServer !== false && opts.token) {
     try {
       const res = await fetch("/api/speak", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, lang, ...(speed !== 1 ? { speed } : {}) }),
+        body: JSON.stringify({ text, lang, token: opts.token, ...(speed !== 1 ? { speed } : {}) }),
       });
       if (res.ok) {
         const provider = (res.headers.get("X-Voice-Provider") ?? "elevenlabs") as VoiceProviderName;

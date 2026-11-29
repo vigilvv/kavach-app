@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { useI18n } from "../i18n";
 import { KavachIcon } from "./KavachIcon";
 import { LanguageSelector } from "./LanguageSelector";
+import { UserMenu } from "./UserMenu";
 
 const NAV = [
   { href: "/#trending", key: "nav.trending" },
@@ -25,12 +26,7 @@ export function Header() {
             </a>
           ))}
           <LanguageSelector />
-          <Link
-            to="/login"
-            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-4 font-medium text-white transition-colors hover:bg-white/10 sm:px-5"
-          >
-            {t("nav.login")}
-          </Link>
+          <UserMenu />
         </nav>
       </div>
     </header>

@@ -1,3 +1,4 @@
+import { memoryStores } from "../testing/memory.js";
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { MockThinker } from "../analysis/mockThinker.js";
@@ -13,7 +14,7 @@ const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a
 
 function app() {
   const logged: CheckResult[] = [];
-  const a = createApp(env, {
+  const a = createApp(env, { ...memoryStores(),
     voice: new VoiceRouter({ providers: [new MockVoiceProvider()] }),
     pipeline: { thinker: new MockThinker(), judges: [new MockDecisionProvider("a"), new MockDecisionProvider("b")], threshold: 0.85 },
     onCheck: (r) => logged.push(r),
@@ -70,7 +71,7 @@ describe("POST /api/check", () => {
   });
 
   it("tells the browser to fall back when there's no voice key", async () => {
-    const a = createApp(env, {
+    const a = createApp(env, { ...memoryStores(),
       voice: new VoiceRouter({ providers: [Object.assign(new MockVoiceProvider(), { configured: false })] }),
       onCheck: () => {},
     });

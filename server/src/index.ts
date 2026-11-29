@@ -3,6 +3,8 @@ import { env } from "./config/env.js";
 import { pool } from "./db/client.js";
 import { runMigrations, waitForDb } from "./db/migrate.js";
 import { buildStatus } from "./routes/status.js";
+import { PgUserStore, seedDemoUser } from "./auth/users.js";
+import { PgRateLimitStore } from "./limits/rateLimit.js";
 import { createNews } from "./news/index.js";
 import { seedDemoTrends } from "./trends/seed.js";
 
@@ -15,8 +17,15 @@ async function main() {
     if (n) console.log(`[seed] inserted ${n} demo checks for trends in ${Date.now() - t0} ms`);
   }
 
+  const users = new PgUserStore();
+  await seedDemoUser(users, env.DEMO_USERNAME, env.DEMO_PASSWORD).catch((err: unknown) => console.warn("[auth] demo account not seeded:", err instanceof Error ? err.message : err));
+  const limits = new PgRateLimitStore();
+  const prune = () => void limits.prune(new Date(Date.now() - 2 * 86_400_000)).catch(() => {});
+  prune();
+  setInterval(prune, 6 * 3_600_000).unref();
+
   const news = createNews(env);
-  const app = createApp(env, { news: news.service });
+  const app = createApp(env, { news: news.service, users, limits });
   const server = app.listen(env.PORT, () => {
     const s = buildStatus(env);
     console.log(`[kavach] listening on :${env.PORT}`);

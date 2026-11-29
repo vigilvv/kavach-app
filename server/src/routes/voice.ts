@@ -1,6 +1,7 @@
 import { Readable } from "node:stream";
 import type { ReadableStream as NodeWebReadableStream } from "node:stream/web";
-import { type ErrorRequestHandler, Router } from "express";
+import { type ErrorRequestHandler, type RequestHandler, Router } from "express";
+import type { SpeechTokens } from "../auth/session.js";
 import multer from "multer";
 import { z } from "zod";
 import { LANGUAGES } from "../config/languages.js";
@@ -23,6 +24,8 @@ const SpeakBody = z.object({
   text: z.string().trim().min(1).max(1200),
   lang: z.enum(LANGUAGES.map((l) => l.code) as [string, ...string[]]),
   speed: z.number().min(0.7).max(1.2).optional(),
+  /** From the check result: proves Kavach wrote this text (D-35). */
+  token: z.string().max(200).optional(),
 });
 
 /** Map voice failures to responses that tell the browser to use its own speech features. */
@@ -32,10 +35,19 @@ function voiceErrorResponse(err: VoiceError) {
   return { status: 502, body: { error: "voice service unavailable", fallback: "browser" } };
 }
 
-export function voiceRouter(voice: VoiceRouter) {
+export interface VoiceRouteOptions {
+  /** Without it (tests), any text is spoken. */
+  speechTokens?: SpeechTokens;
+  speakLimit?: RequestHandler;
+  transcribeLimit?: RequestHandler;
+}
+
+const pass: RequestHandler = (_req, _res, next) => next();
+
+export function voiceRouter(voice: VoiceRouter, opts: VoiceRouteOptions = {}) {
   const r = Router();
 
-  r.post("/transcribe", upload.single("audio"), async (req, res) => {
+  r.post("/transcribe", opts.transcribeLimit ?? pass, upload.single("audio"), async (req, res) => {
     if (!req.file) {
       res.status(415).json({ error: "audio file missing or unsupported type" });
       return;
@@ -51,13 +63,17 @@ export function voiceRouter(voice: VoiceRouter) {
     }
   });
 
-  r.post("/speak", async (req, res) => {
+  r.post("/speak", opts.speakLimit ?? pass, async (req, res) => {
     const parsed = SpeakBody.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: "invalid request", issues: parsed.error.issues.map((i) => i.path.join(".")) });
       return;
     }
-    const { text, lang, speed } = parsed.data;
+    const { text, lang, speed, token } = parsed.data;
+    if (opts.speechTokens && !opts.speechTokens.verify(token, text, lang)) {
+      res.status(403).json({ error: "speak_token_invalid", fallback: "browser" });
+      return;
+    }
     try {
       const { result, provider } = await voice.speak(text, lang as (typeof LANGUAGES)[number]["code"], { speed });
       res.setHeader("Content-Type", result.contentType);

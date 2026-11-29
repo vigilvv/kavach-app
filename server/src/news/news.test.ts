@@ -1,3 +1,4 @@
+import { memoryStores } from "../testing/memory.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -209,7 +210,7 @@ describe("news list", () => {
 describe("GET /api/news/week", () => {
   const env = loadEnv({ MOCK_PROVIDERS: "true" });
   const svc = new NewsService({ store: new MemoryNewsStore(), writer: new MockNewsWriter() });
-  const app = createApp(env, { news: svc });
+  const app = createApp(env, { ...memoryStores(), news: svc });
 
   it("returns sample stories in the requested language", async () => {
     const res = await request(app).get("/api/news/week?lang=ta&limit=5");

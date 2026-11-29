@@ -11,7 +11,8 @@ export interface Status {
     escalation: { model: string; state: ProviderState; webSearch: boolean };
     ready: boolean;
   };
-  news: { source: string };
+  news: { source: string; perDay: number; model: string; live: boolean };
+  judgeNote: { username: string; password: string } | null;
 }
 
 export async function getJSON<T>(url: string, init?: RequestInit): Promise<T> {
