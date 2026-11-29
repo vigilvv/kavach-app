@@ -38,6 +38,8 @@ export const checks = pgTable(
     verdict: text("verdict").notNull(),
     language: text("language").notNull(),
     tiersUsed: text("tiers_used").array().notNull().default([]),
+    /** fast | opus | basic (null on rows from before 0003). */
+    route: text("route"),
     latencyMs: integer("latency_ms").notNull().default(0),
     costInr: real("cost_inr").notNull().default(0),
     voiceProvider: text("voice_provider"),

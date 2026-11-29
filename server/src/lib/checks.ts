@@ -42,6 +42,7 @@ export class PgCheckLog implements CheckLog {
         verdict: r.verdict,
         language: r.transcript.language,
         tiersUsed: r.trace.stages.filter((s) => s.status === "ok").map((s) => s.stage),
+        route: r.trace.route,
         latencyMs: r.trace.totalLatencyMs,
         costInr: r.trace.costInr,
         voiceProvider: r.trace.voiceProvider,

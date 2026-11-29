@@ -8,6 +8,7 @@ const NAV = [
   { href: "/#trending", key: "nav.trending" },
   { href: "/#news", key: "nav.news" },
   { href: "/#how", key: "nav.how" },
+  { href: "/insights", key: "nav.insights" },
 ] as const;
 
 export function Header() {
@@ -21,9 +22,15 @@ export function Header() {
         </Link>
         <nav aria-label={t("nav.main")} className="flex items-center gap-1 text-sm text-slate-300 sm:gap-2">
           {NAV.map((n) => (
-            <a key={n.href} href={n.href} className="hidden rounded-full px-3 py-2 transition-colors hover:bg-white/5 hover:text-white lg:inline">
-              {t(n.key)}
-            </a>
+            n.href.startsWith("/#") ? (
+              <a key={n.href} href={n.href} className="hidden rounded-full px-3 py-2 transition-colors hover:bg-white/5 hover:text-white lg:inline">
+                {t(n.key)}
+              </a>
+            ) : (
+              <Link key={n.href} to={n.href} className="hidden rounded-full px-3 py-2 transition-colors hover:bg-white/5 hover:text-white lg:inline">
+                {t(n.key)}
+              </Link>
+            )
           ))}
           <LanguageSelector />
           <UserMenu />

@@ -18,7 +18,7 @@ import { useStatus } from "../lib/useStatus";
 import { speak, stopSpeaking } from "../lib/voice";
 
 const MIN_BROWSER_CHARS = 4;
-type Notice = "fallback" | "unsupported" | "error" | "noSpeech" | "noStory" | "limitAnon" | "limitUser" | null;
+type Notice = "offline" | "fallback" | "unsupported" | "error" | "noSpeech" | "noStory" | "limitAnon" | "limitUser" | null;
 type Progress = "understanding" | "checking";
 
 export function Home() {
@@ -114,6 +114,7 @@ export function Home() {
     stopSpeaking();
     setNotice(null);
     setSheetOpen(false);
+    if (!navigator.onLine) return setNotice("offline");
     browserMode.current = !useServerVoice;
     if (browserMode.current) {
       if (!canRecognizeInBrowser()) return setNotice("unsupported");
@@ -127,7 +128,7 @@ export function Home() {
   const statusText =
     rec.state === "requesting" ? t("status.requesting") : checking ? t(progress === "understanding" ? "progress.understanding" : "progress.checking") : t(state === "listening" ? "status.listening" : "status.idle");
 
-  const NOTICE_KEY = { fallback: "voice.fallbackNotice", unsupported: "voice.unsupported", error: "voice.error", noSpeech: "rec.noSpeech", noStory: "result.noStory", limitAnon: "limit.anon", limitUser: "limit.user" } as const;
+  const NOTICE_KEY = { offline: "pwa.offlineCheck", fallback: "voice.fallbackNotice", unsupported: "voice.unsupported", error: "voice.error", noSpeech: "rec.noSpeech", noStory: "result.noStory", limitAnon: "limit.anon", limitUser: "limit.user" } as const;
 
   return (
     <>

@@ -13,12 +13,14 @@ import { PgUserStore, type UserStore } from "./auth/users.js";
 import { type CheckLog, PgCheckLog } from "./lib/checks.js";
 import { hourWindow, istDayWindow, PgRateLimitStore, RateLimiter, type RateLimitStore, sameOrigin } from "./limits/rateLimit.js";
 import { authRouter } from "./routes/auth.js";
-import { logProviderEvent } from "./lib/providerEvents.js";
+import { llmEventsFromTrace, logProviderEvent, type ProviderEventRow } from "./lib/providerEvents.js";
 import { checkRouter } from "./routes/check.js";
 import { trendsRouter } from "./routes/trends.js";
 import { newsRouter } from "./routes/news.js";
 import type { NewsService } from "./news/service.js";
 import { statusRouter } from "./routes/status.js";
+import { insightsRouter } from "./routes/insights.js";
+import { type InsightRange, type InsightRows, queryInsights } from "./insights/service.js";
 import { voiceRouter } from "./routes/voice.js";
 import { createVoiceRouter, type VoiceRouter } from "./voice/index.js";
 
@@ -34,6 +36,10 @@ export interface AppDeps {
   users?: UserStore;
   checkLog?: CheckLog;
   limits?: RateLimitStore;
+  /** Where AI provider outcomes go (default: provider_events table). */
+  onProviderEvent?: (e: ProviderEventRow) => void;
+  /** Aggregate rows for /insights (tests pass fixed rows). */
+  insights?: (range: InsightRange) => Promise<InsightRows>;
   /** JWT / token secret (defaults to JWT_SECRET or a random one per boot). */
   secret?: string;
 }
@@ -46,6 +52,8 @@ export function createApp(env: Env, deps: AppDeps = {}) {
   const speechTokens = new SpeechTokens(secret);
   const users = deps.users ?? new PgUserStore();
   const checkLog = deps.checkLog ?? new PgCheckLog();
+  // Tests with in-memory stores don't write provider events to Postgres.
+  const onProviderEvent = deps.onProviderEvent ?? (deps.checkLog ? () => {} : logProviderEvent);
   const limiter = new RateLimiter(deps.limits ?? new PgRateLimitStore(), secret);
   const checkLimit = limiter.middleware({
     bucket: "check",
@@ -86,6 +94,7 @@ export function createApp(env: Env, deps: AppDeps = {}) {
   app.use("/api", authRouter(users, sessions, checkLog, authLimit));
   app.use("/api", voiceRouter(voice, { speechTokens, speakLimit, transcribeLimit: checkLimit }));
   app.use("/api", trendsRouter());
+  app.use("/api", insightsRouter(deps.insights ?? queryInsights));
   if (deps.news) app.use("/api", newsRouter(deps.news));
   app.use(
     "/api",
@@ -94,6 +103,7 @@ export function createApp(env: Env, deps: AppDeps = {}) {
       speechTokens,
       onResult: (r, userId) => {
         checkLog.log(r, userId);
+        if (r.status === "ok") llmEventsFromTrace(r.trace, env.MOCK_PROVIDERS).forEach(onProviderEvent);
         deps.onCheck?.(r, userId);
       },
     }),
@@ -104,7 +114,19 @@ export function createApp(env: Env, deps: AppDeps = {}) {
 
   // Built web app + SPA fallback for client-side routes.
   if (fs.existsSync(path.join(WEB_DIST, "index.html"))) {
-    app.use(express.static(WEB_DIST, { index: false, maxAge: "1h" }));
+    app.use(
+      express.static(WEB_DIST, {
+        index: false,
+        maxAge: "1h",
+        setHeaders: (res, file) => {
+          const name = path.basename(file);
+          // Hashed build assets never change; the service worker and manifest must be re-checked every load.
+          if (file.includes(`${path.sep}assets${path.sep}`)) res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+          else if (name === "sw.js" || name.startsWith("workbox-") || name.endsWith(".webmanifest")) res.setHeader("Cache-Control", "no-cache");
+          if (name.endsWith(".webmanifest")) res.setHeader("Content-Type", "application/manifest+json");
+        },
+      }),
+    );
     app.use((req, res, next) => {
       if (req.method !== "GET" && req.method !== "HEAD") return next();
       res.setHeader("Cache-Control", "no-cache");

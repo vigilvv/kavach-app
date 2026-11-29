@@ -16,10 +16,12 @@ import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router";
 import { Layout } from "./components/Layout";
 import { AuthProvider } from "./lib/auth";
+import { initPwa } from "./lib/pwa";
 import { AuthPage } from "./pages/Auth";
 import { History } from "./pages/History";
 import { detectInitialLanguage, I18nProvider, loadMessages } from "./i18n";
 import { Home } from "./pages/Home";
+import { Insights } from "./pages/Insights";
 import { NotFound } from "./pages/NotFound";
 import { Scams } from "./pages/Scams";
 
@@ -32,10 +34,13 @@ const router = createBrowserRouter([
       { path: "/login", element: <AuthPage mode="login" key="login" /> },
       { path: "/register", element: <AuthPage mode="register" key="register" /> },
       { path: "/history", element: <History /> },
+      { path: "/insights", element: <Insights /> },
       { path: "*", element: <NotFound /> },
     ],
   },
 ]);
+
+initPwa();
 
 // Load the visitor's language before first paint so the page doesn't flash English.
 const initialLang = detectInitialLanguage();
