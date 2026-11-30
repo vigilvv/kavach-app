@@ -13,11 +13,11 @@ export class MockNewsWriter implements NewsWriter {
   readonly model = "mock-news";
   calls = { pick: 0, translate: 0 };
 
-  constructor(private readonly opts: { pick?: (c: Candidate[]) => PickResult | Error; translate?: Error } = {}) {}
+  constructor(private readonly opts: { pick?: (c: Candidate[], covered: string[]) => PickResult | Error; translate?: Error } = {}) {}
 
-  async pick(candidates: Candidate[], _covered: string[], count: number): Promise<PickResult> {
+  async pick(candidates: Candidate[], covered: string[], count: number): Promise<PickResult> {
     this.calls.pick++;
-    const custom = this.opts.pick?.(candidates);
+    const custom = this.opts.pick?.(candidates, covered);
     if (custom instanceof Error) throw custom;
     if (custom) return custom;
     const stories = candidates.slice(0, count).map((c, i) => {

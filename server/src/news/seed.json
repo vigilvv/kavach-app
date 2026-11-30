@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-11-30T12:15:25.345Z",
+  "exportedAt": "2026-11-30T12:43:17.649Z",
   "stories": [
     {
       "runDate": "2026-11-30",
@@ -9,6 +9,7 @@
       "googleUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxObHhnQS03RExsQlp2SzhtbFg1aFlXelNvTVpaeGZaUTlXUmg2Z0dGV1pYUXdlMkUyYzBUdzFsdEJlZDByR1M2a3VRYjM3Y0lOUUlTRVpBbG0ybks0MFE2N2h5VG04ZjJaWjdRT3pUUHpyeTR6WGVXemM1RUVoMU5CS3FLV25hczQ?oc=5",
       "articleUrl": "https://english.varthabharati.in/karavali/two-people-in-mangaluru-lose-over-rs-7-lakh-in-separate-cyber-fraud-cases-2294519",
       "imageUrl": "https://assetsen.varthabharati.in/h-upload/2026/11/29/1594174-fraud-vbk.jpg",
+      "publishedAt": "2026-11-30T01:07:41.000Z",
       "scamType": "fake_customer_care",
       "summary": {
         "headline": "Fake consumer forum helpline costs elderly man Rs 3.2 lakh",
@@ -28,7 +29,6 @@
         "whatHappened": "A 67-year-old man in Mangaluru searched online for how to file a National Consumer Forum complaint about a travel company that had not refunded his money. A caller posing as an official asked him to pay Rs 5 as a registration fee, and within a day about Rs 3.23 lakh was moved out of his four bank accounts."
       },
       "model": "claude-haiku-5-5",
-      "publishedAt": "2026-11-30T01:07:41.000Z",
       "translations": {
         "hi": {
           "headline": "नकली उपभोक्ता फोरम हेल्पलाइन ने बुज़ुर्ग से 3.2 लाख रुपये ठग लिए",
@@ -142,6 +142,7 @@
       "googleUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRlVlN0hBREpSSGRuQzNvdFRnNC1uQ3VxX0JIazlweVQ2NVZ4eUNoQkcycDBaSUh5UDBjcUZTNFlNU2JFSE11Tm9HZ3Z2QU9UV2xPOTJPa0xEbVZYZXVvZGJ4OEpCN3BxS2RwUkZJdWw5cno2R3VUY1pKckFGT2dsVU1jS0JtS25kWlhnTVE3VGttTVdreEtDUG94aU5xcFJzZUlUbTdMTQ?oc=5",
       "articleUrl": "https://the420.in/retired-railway-worker-in-patna-loses-rs-6-44-lakh-in-life-certificate-cyber-scam/",
       "imageUrl": "https://the420.in/wp-content/uploads/2026/11/Dnnfnfjf.jpeg",
+      "publishedAt": "2026-11-29T22:30:00.000Z",
       "scamType": "fake_customer_care",
       "summary": {
         "headline": "Fake life certificate helper drains retired railway worker's bank account",
@@ -161,7 +162,6 @@
         "whatHappened": "A retired railway worker in Patna lost Rs 6,44,974 after he called a phone number he found on Facebook for help submitting his life certificate for pension. Money was taken from his bank account in five instalments soon after he followed the caller's instructions."
       },
       "model": "claude-haiku-5-5",
-      "publishedAt": "2026-11-29T22:30:00.000Z",
       "translations": {
         "hi": {
           "headline": "नकली जीवन प्रमाण पत्र सहायक ने सेवानिवृत्त रेलवे कर्मचारी का बैंक खाता खाली कर दिया",
@@ -275,6 +275,7 @@
       "googleUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQeWR2Tm0zQ19KeUVfVUNpREFnZEdzZFM5RmJ4aFA5ZU1RMWhOWlpNcFh1LTM1S1p1eTc3eHhhdXR5R281Q0RtbEhmRFUyTHIyV2tOeE1BSUx0bGpoblAwTTg4cVdIbmZVS21RaHhyUkRkaXNFQy1hQW0yTV9nbTd4YnlTU2JTeHlhTEZWVWZUUGJrNkJlRnFMYXVhX1JTZDIzZ3MyemxUS1ZVcHN6NUVVUzdPYzNQcXhrdkNV0gHAAUFVX3lxTE43Xy0xcmVEeUNBUnRKT2VTUDl1a1NpOFZWZjUySW9QZEdxSndLaFB4WFZsRWtDSXdEdkRXdUZfanVSNnltVTFERklheXQxMmRtWmpJLXI2MFVoVEs2azBQRHdhM0V4U3V0bkRlNkpQZjhkM3V1OVNCTlRBUjNTa1Y5Q2ROUHlaQUk0UDA4UWE3N01nM0FJMjhXemRGQXpyVm5YSnRTODFfeW5tS0FSTlg4cEQzdnA0cFJORmN6WlN0WQ?oc=5",
       "articleUrl": "https://the420.in/cyber-fraudsters-dupe-79-year-old-delhi-resident-of-over-rs-70-lakh-in-10-hour-digital-arrest/",
       "imageUrl": "https://the420.in/wp-content/uploads/2026/11/Bhbbbb.jpg",
+      "publishedAt": "2026-11-29T13:30:00.000Z",
       "scamType": "digital_arrest",
       "summary": {
         "headline": "Elderly Delhi man loses Rs 70 lakh in a 10-hour digital arrest",
@@ -293,7 +294,6 @@
         "whatHappened": "A 79-year-old Delhi resident lost over Rs 70 lakh in a single day after fraudsters kept him under constant phone or video watch. An FIR has been registered and police are searching for the accused."
       },
       "model": "claude-haiku-5-5",
-      "publishedAt": "2026-11-29T13:30:00.000Z",
       "translations": {
         "hi": {
           "headline": "दिल्ली के बुज़ुर्ग ने 10 घंटे की डिजिटल गिरफ्तारी में 70 लाख रुपये गंवाए",
@@ -401,6 +401,7 @@
       "googleUrl": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQdEs1eG5rcFA5RE5oYU5xSlhBXzRaWXVQc3NEUXF4QndJemhUVlJIWDVRbjRVYkNtUGxud215bkw0Wkg3dWRNLVVkdkQ2X2hocWZRMjNMa1F5SW5TNkFQNHpYRkE0aFdLcHk4MXZNYUt1bWw0WjU3RXQwYUlYeTJPbGhuMnBSbHdLNWZ3SmVjQnNwZTl3dEhBeTFsbFJ5NUJfMEpMZUxZUTlvYzZDdTkzQnVicWJUd0FMNnF6MlJveTF5d2pVZ0RpT0pDOHdlM3lkdXhwRTJkOGU3SDFoRXBGWm1kOWJVTm_SAe4BQVVfeXFMTmpzcGVMaDhOSVBpX3F0NkZ6bjdMZHJSdTRSWGNIamNoclhGRUtLd25tRHpBRFN5SW1QR1pJcy04ckZ0T0c5M19sMVo4ekUwbmVxYWo0dW5TSFRhdWFGODlNZHI4Mm56Y0hPVUMyNTYtNVZiT3ptOEh4ZlNmREJib294Y1FvNDJTbWhmUV8tcGtYTXo1Q2VCZWdLMWVrQjBvOVpGWWF4c1ZLY2N5YzhSSUFqZHB1T1dOczlKUGRsTlNnNGdRRlM2TWh4TEJEa0kwMElCc0duQzBmTlJGeTh4ZzFSYXpUalNjano4YkkzUQ?oc=5",
       "articleUrl": "https://www.tribuneindia.com/news/jalandhar/ed-files-supplementary-chargesheet-against-seven-in-rs-7-crore-digital-arrest-case/",
       "imageUrl": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTBhODM3NDkwLWViMzQtMTFmMS05NjUxLWMxZDRhMDA2Y2M0Yi5qcGc=",
+      "publishedAt": "2026-11-30T09:51:19.000Z",
       "scamType": "digital_arrest",
       "summary": {
         "headline": "Rs 7 crore digital arrest scam shows how money was laundered",
@@ -419,65 +420,36 @@
         "whatHappened": "The Enforcement Directorate has filed a supplementary chargesheet against seven people over a Rs 7 crore digital arrest fraud on a Ludhiana industrialist. The agency says the money was split into small amounts, moved through mule accounts and withdrawn as cash."
       },
       "model": "claude-haiku-5-5",
-      "publishedAt": "2026-11-30T09:51:19.000Z",
       "translations": {}
     },
     {
       "runDate": "2026-11-30",
       "rank": 4,
-      "title": "Man duped of over Rs. 70 lakhs in 'digital arrest' scam in South Delhi",
+      "title": "​Gujarat Call Centres Run Rs 1,000 Crore US Job Scam Using Proxy Interviews",
       "source": "the420.in",
-      "googleUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSEtTLWtHVEVRSU90YVY4WU8zX0dxdUI3NURrcXVlbHp2WGh2SjhVWk5UZmM0N2t5VDRXdG1wanl1SzljRTFjRjZhTXQzeWZqSC04TG5CSWlBN0w3cFBvSzEzUkU5NXlkdzh4bWQ1d3BWNmU0MDFLemxJQWxZTTU2a3dORHZWTTZsSXlGVUI2QklreUhrd3JMdVI1WHRVMkVpNEY5SnFwUS0wbEVSMXdSVDN3?oc=5",
-      "articleUrl": "https://the420.in/south-delhi-digital-arrest-fraud-scam/",
-      "imageUrl": "https://the420.in/wp-content/uploads/2026/11/n50vtg6g_digital-arrests_625x300_30_November_24-375x375-1-300x300-1.webp",
-      "scamType": "digital_arrest",
-      "summary": {
-        "headline": "Fake ED officers scare Delhi senior citizen out of ₹70 lakh",
-        "redFlags": [
-          "A caller claims you are under arrest and asks you to stay on the phone",
-          "Official-looking warrants or RBI notices sent by WhatsApp or email",
-          "Demands to move money to a 'safe' or 'verification' account"
-        ],
-        "staySafe": [
-          "Hang up. Police, ED, CBI and RBI never ask for money or bank transfers over a call.",
-          "Call 1930 right away if you have sent any money.",
-          "Report the fraud at cybercrime.gov.in."
-        ],
-        "howItWorked": "A caller claimed to be a Delhi Police headquarters officer and said the victim was about to be arrested. The fraudsters sent fake arrest warrants and an RBI-style notice, then pressed him to verify his bank account by transferring his money.",
-        "newTypeName": "",
-        "whatHappened": "A 79-year-old man from South Delhi transferred more than ₹70 lakh in a single day after callers posed as police and Enforcement Directorate officials. Police are tracing where the money went."
-      },
-      "model": "claude-haiku-5-5",
-      "publishedAt": "2026-11-30T06:31:23.000Z",
-      "translations": {}
-    },
-    {
-      "runDate": "2026-11-30",
-      "rank": 5,
-      "title": "Mangaluru: Two men lose over ₹7 lakh in separate online fraud cases",
-      "source": "coastaldigest.com",
-      "googleUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMDhoTkxyZ0RQQ2dxbGVDZUFUZWN5YjZ1NHpGWnNVc1lpTDBxWm9PMDVDMFBVdW9aRWhQaWZfZDk1VmsyMk5QZW9XWUR5ejNrb01xSFBNZm9MQUpxUy1OSGc2ZXJOdDM4N0kwcDJ3Q1c1QWdzLWRlWEVvakVvbWdkUE4yS29HdGF3ejRwSmZ0QmxJNXpPcWhJTG1FYlJhNkxMcy1v?oc=5",
-      "articleUrl": "https://coastaldigest.com/mangaluru-two-men-lose-over-%E2%82%B97-lakh-in-separate-online-fraud-cases/",
-      "imageUrl": "https://coastaldigest.com/wp-content/uploads/2026/11/scamalert.jpg",
+      "googleUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZnlNVEdqZkxWNkVGeHl6X0FvU2pfNERNM1lXZXN5SFZHYlNrZVF4UHZZbUI3RkJXREhYYTdTRGRFbFFsZ1dQMmViTHZRZTZEdTBuVE1YOGdrdDhLdFAzV1BJMGd1UU0xeU1FRmNvQ0pmMElWNFJDME1jYkxQa24tS2p6S1NNeGFoY3hFcF84SkhYVmFPTDVz?oc=5",
+      "articleUrl": "https://the420.in/gujarat-call-centres-run-rs-1000-crore-us-job-scam-using-proxy-interviews/",
+      "imageUrl": "https://the420.in/wp-content/uploads/2026/11/Dhhdjdjdj.jpg",
+      "publishedAt": "2026-11-30T10:42:28.000Z",
       "scamType": "new",
       "summary": {
-        "headline": "Fake help to file consumer complaint drains senior's bank accounts",
+        "headline": "Fake job agencies in Gujarat take lakhs from students seeking US jobs",
         "redFlags": [
-          "Official-looking help offered by an unknown caller who found you online",
-          "A tiny fee asked through a link on WhatsApp",
-          "Requests to open links or install files to 'register' a complaint"
+          "Job placement agency asks for a large upfront fee",
+          "Offers to have someone else attend your job interview for you",
+          "Stops answering calls and emails after payment"
         ],
         "staySafe": [
-          "File consumer complaints only on the official government portal or in person, never through a stranger.",
-          "Do not open links sent by unknown people, even for a small payment.",
-          "If money is lost, call your bank at once to block accounts and call 1930."
+          "Never pay large placement fees before you have a signed job offer",
+          "Check the agency's registration and reviews before paying anything",
+          "Do not let anyone else sit for your interview; it is fraud and can cost you the job",
+          "Call 1930 or report at cybercrime.gov.in if you have paid and been cheated"
         ],
-        "howItWorked": "The fake helper claimed a Rs 5 fee was needed to register the complaint and sent a WhatsApp link to pay. The link allowed money to be taken from the victim's accounts through repeated bank transfers.",
-        "newTypeName": "Fake consumer complaint helper",
-        "whatHappened": "A 67-year-old Mangaluru man searching online for help with a consumer complaint was contacted by someone offering to file it for a small fee. He paid through a link and then about Rs 3.2 lakh was moved from his four bank accounts without his knowledge."
+        "howItWorked": "Agencies charged up to Rs 4 lakh per candidate and promised placement. Some also offered paid 'proxy interviews', where call centre staff answered questions for candidates in live online interviews with American firms. After payment, some agencies stopped replying to emails.",
+        "newTypeName": "Fake job placement agency",
+        "whatHappened": "More than 100 fake call centres posing as placement consultancies in Gujarat are reportedly taking large fees from Indian students who want jobs in the United States. Enforcement agencies are reported to be looking into these operations."
       },
       "model": "claude-haiku-5-5",
-      "publishedAt": "2026-11-30T05:37:20.000Z",
       "translations": {}
     }
   ]

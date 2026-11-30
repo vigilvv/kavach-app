@@ -74,7 +74,9 @@ export async function runNewsJob(deps: NewsJobDeps): Promise<NewsJobOutcome> {
     const recent = await deps.store.recent(new Date(now.getTime() - 7 * 86_400_000), 50);
     const seen = new Set(recent.flatMap((s) => [s.googleUrl, dedupeKey(s.title)]));
     const fresh = candidates.filter((c) => !seen.has(c.googleUrl) && !seen.has(dedupeKey(c.title)));
-    const covered = recent.map((s) => s.title);
+    // Both the Google headline and our AI headline: the article we summarised can name the incident
+    // differently from the Google headline, and the AI headline is what visitors see.
+    const covered = [...new Set(recent.flatMap((s) => [s.title, s.summary.headline]))];
     if (fresh.length === 0) {
       await deps.store.finishRun(runDate, { status: "done", candidates: 0, picked: 0, costUsd: 0, detail: "no candidates" });
       log(`${runDate}: no candidate headlines`);

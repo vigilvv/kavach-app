@@ -177,6 +177,15 @@ describe("daily news job", () => {
     expect(await runNewsJob(deps)).toEqual({ ran: false, reason: "already_ran" }); // 3 attempts used
   });
 
+  it("tells the writer which incidents are covered by Google headline and by our AI headline", async () => {
+    const deps = jobDeps();
+    await runNewsJob(deps);
+    let covered: string[] = [];
+    deps.writer = new MockNewsWriter({ pick: (_c, cov) => ((covered = cov), { stories: [], searchedUrls: new Set(), usage: { model: "m", inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, webSearches: 0, costUsd: 0 } }) });
+    await runNewsJob({ ...deps, force: true });
+    for (const s of deps.store.stories) expect(covered).toEqual(expect.arrayContaining([s.title, s.summary.headline]));
+  });
+
   it("force picks more stories the same day, ranked after the ones already picked", async () => {
     const deps = jobDeps();
     await runNewsJob(deps);
