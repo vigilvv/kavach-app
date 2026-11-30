@@ -50,7 +50,7 @@ describe("provider contracts", () => {
     const c = loadContract("anthropic-understand");
     const f = replayFetch(c);
     const client = new Anthropic({ apiKey: "key", fetch: f.impl, maxRetries: 0 });
-    const u = await new AnthropicThinker({ writerModel: "claude-haiku-5-5", escalationModel: "claude-opus-5-5", webSearch: true, client }).understand("story", "hi");
+    const u = await new AnthropicThinker({ writerModel: "claude-haiku-5-5", escalationModel: "claude-sonnet-5-5", webSearch: true, client }).understand("story", "hi");
     expect(requestProblems(c, f.seen[0]!)).toEqual([]);
     expect(u.english).toContain(c.expect.englishIncludes as string);
     expect(u.hasStory).toBe(c.expect.hasStory);

@@ -47,7 +47,7 @@ const EnvSchema = z.object({
   // Anthropic: Haiku (translate, read screenshots, write replies, news summaries) + Opus (hard cases).
   ANTHROPIC_API_KEY: optionalString,
   WRITER_MODEL: withDefault("claude-haiku-5-5"),
-  ESCALATION_MODEL: withDefault("claude-opus-5-5"),
+  ESCALATION_MODEL: withDefault("claude-sonnet-5-5"), // D-69: Sonnet (half Opus's price); Opus still works here
   ESCALATION_WEB_SEARCH: bool(true),
   // Judges (decision models): "provider:model". Both must agree on SCAM for the fast path.
   DECISION_PRIMARY: withDefault("cloudflare:@cf/cloudflare/clef").pipe(z.string().regex(/^(cloudflare|openai|mock):.+$/)),

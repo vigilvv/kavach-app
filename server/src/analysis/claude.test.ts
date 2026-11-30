@@ -14,7 +14,7 @@ function fakeClient(responses: unknown[]) {
   } as unknown as Anthropic;
   return { client, calls };
 }
-const cfg = { writerModel: "claude-haiku-5-5", escalationModel: "claude-opus-5-5", webSearch: true };
+const cfg = { writerModel: "claude-haiku-5-5", escalationModel: "claude-sonnet-5-5", webSearch: true };
 
 describe("AnthropicThinker", () => {
   it("understand: Haiku, no thinking, low effort, JSON schema, cached system, image first", async () => {
@@ -42,7 +42,7 @@ describe("AnthropicThinker", () => {
     const o = await new AnthropicThinker({ ...cfg, client: f.client }).escalate({ native: "n", english: "e", cardLang: "en", spokenLang: "ta", judges: [], reasons: ["judge_not_scam"], moneyAlreadySent: false });
     expect(f.calls.beta).toHaveLength(2);
     const p = f.calls.beta[0];
-    expect(p).toMatchObject({ model: "claude-opus-5-5", betas: ["server-side-fallback-2026-07-01"], fallbacks: "default", thinking: { type: "adaptive" } });
+    expect(p).toMatchObject({ model: "claude-sonnet-5-5", betas: ["server-side-fallback-2026-07-01"], fallbacks: "default", thinking: { type: "adaptive" } });
     expect(p.output_config.effort).toBe("medium");
     expect(p.tools).toEqual([{ type: "web_search_20260209", name: "web_search", max_uses: 3 }]);
     expect(f.calls.beta[1].messages).toHaveLength(2); // paused turn sent back, no extra user message

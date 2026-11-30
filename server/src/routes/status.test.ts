@@ -23,7 +23,7 @@ describe("buildStatus", () => {
     const s = buildStatus(loadEnv({}));
     expect(s.llm.judges.map((j) => `${j.provider}:${j.model}`)).toEqual(["cloudflare:@cf/cloudflare/clef", "openai:gpt-6-luna"]);
     expect(s.llm.writer.model).toBe("claude-haiku-5-5");
-    expect(s.llm.escalation.model).toBe("claude-opus-5-5");
+    expect(s.llm.escalation.model).toBe("claude-sonnet-5-5");
   });
 
   it("treats empty and placeholder keys as unset", () => {

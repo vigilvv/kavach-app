@@ -66,7 +66,7 @@ async function evaluate(m: "pipeline" | "haiku-alone"): Promise<EvalOutcome[]> {
 }
 
 const modes = mode === "both" ? (["pipeline", "haiku-alone"] as const) : ([mode as "pipeline" | "haiku-alone"] as const);
-const names = { pipeline: "Two judges + Haiku + Opus", "haiku-alone": "Haiku alone" };
+const names = { pipeline: "Two judges + Haiku + Sonnet", "haiku-alone": "Haiku alone" };
 console.log(`Kavach eval: ${items.length} stories, threshold ${threshold}, ${env.MOCK_PROVIDERS ? "MOCK providers" : "LIVE providers (spends credits)"}`);
 
 const runs = [];

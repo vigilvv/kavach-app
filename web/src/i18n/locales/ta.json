@@ -189,7 +189,7 @@
   "insights.overTime": "காலப்போக்கில் சரிபார்ப்புகள்",
   "insights.routes": "ஒவ்வொரு சரிபார்ப்புக்கும் பதில் எப்படி வந்தது",
   "insights.route.fast": "விரைவுப் பதில் (இரண்டு சரிபார்ப்புகள் + Haiku)",
-  "insights.route.opus": "நிபுணர் சரிபார்ப்பு (Claude Opus)",
+  "insights.route.opus": "நிபுணர் சரிபார்ப்பு (Claude Sonnet)",
   "insights.route.basic": "அடிப்படைச் சரிபார்ப்பு (AI கிடைக்கவில்லை)",
   "insights.routeStats": "சராசரி {seconds} வினாடி · ஒன்றுக்கு {cost}",
   "insights.verdicts": "முடிவுகள்",

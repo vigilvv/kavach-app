@@ -189,7 +189,7 @@
   "insights.overTime": "కాలక్రమంలో తనిఖీలు",
   "insights.routes": "ఒక్కో తనిఖీకి జవాబు ఎలా వచ్చింది",
   "insights.route.fast": "త్వరిత జవాబు (రెండు తనిఖీలు + Haiku)",
-  "insights.route.opus": "నిపుణుల తనిఖీ (Claude Opus)",
+  "insights.route.opus": "నిపుణుల తనిఖీ (Claude Sonnet)",
   "insights.route.basic": "ప్రాథమిక తనిఖీ (AI అందుబాటులో లేదు)",
   "insights.routeStats": "సగటు {seconds} సె · ఒక్కోదానికి {cost}",
   "insights.verdicts": "ఫలితాలు",

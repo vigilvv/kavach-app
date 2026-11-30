@@ -6,7 +6,7 @@ describe("loadEnv", () => {
     const e = loadEnv({});
     expect(e.PORT).toBe(8080);
     expect(e.WRITER_MODEL).toBe("claude-haiku-5-5");
-    expect(e.ESCALATION_MODEL).toBe("claude-opus-5-5");
+    expect(e.ESCALATION_MODEL).toBe("claude-sonnet-5-5");
     expect(e.DECISION_PRIMARY).toBe("cloudflare:@cf/cloudflare/clef");
     expect(e.DECISION_SECOND).toBe("openai:gpt-6-luna");
     expect(e.ELEVENLABS_STT_MODEL).toBe("scribe_v3");

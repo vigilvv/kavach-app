@@ -189,7 +189,7 @@
   "insights.overTime": "കാലക്രമത്തിൽ പരിശോധനകൾ",
   "insights.routes": "ഓരോ പരിശോധനയ്ക്കും മറുപടി എങ്ങനെ കിട്ടി",
   "insights.route.fast": "വേഗ മറുപടി (രണ്ട് പരിശോധന + Haiku)",
-  "insights.route.opus": "വിദഗ്ധ പരിശോധന (Claude Opus)",
+  "insights.route.opus": "വിദഗ്ധ പരിശോധന (Claude Sonnet)",
   "insights.route.basic": "അടിസ്ഥാന പരിശോധന (AI ലഭ്യമല്ല)",
   "insights.routeStats": "ശരാശരി {seconds} സെ · ഓരോന്നിനും {cost}",
   "insights.verdicts": "ഫലങ്ങൾ",

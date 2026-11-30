@@ -189,7 +189,7 @@
   "insights.overTime": "Checks over time",
   "insights.routes": "How each check was answered",
   "insights.route.fast": "Quick answer (two checks + Haiku)",
-  "insights.route.opus": "Expert check (Claude Opus)",
+  "insights.route.opus": "Expert check (Claude Sonnet)",
   "insights.route.basic": "Basic check (no AI available)",
   "insights.routeStats": "Average {seconds} s · {cost} per check",
   "insights.verdicts": "Verdicts",

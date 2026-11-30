@@ -189,7 +189,7 @@
   "insights.overTime": "समय के साथ जाँचें",
   "insights.routes": "हर जाँच का जवाब कैसे मिला",
   "insights.route.fast": "तुरंत जवाब (दो जाँचें + Haiku)",
-  "insights.route.opus": "विशेषज्ञ जाँच (Claude Opus)",
+  "insights.route.opus": "विशेषज्ञ जाँच (Claude Sonnet)",
   "insights.route.basic": "बुनियादी जाँच (AI उपलब्ध नहीं)",
   "insights.routeStats": "औसत {seconds} सेकंड · हर जाँच {cost}",
   "insights.verdicts": "नतीजे",

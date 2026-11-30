@@ -375,6 +375,6 @@ export class AnthropicThinker implements Thinker {
         usage,
       };
     }
-    throw new ThinkerError("provider_failed", "Opus did not finish after resuming");
+    throw new ThinkerError("provider_failed", "escalation model did not finish after resuming");
   }
 }

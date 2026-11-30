@@ -189,7 +189,7 @@
   "insights.overTime": "সময়ৰ লগে লগে পৰীক্ষা",
   "insights.routes": "প্ৰতিটো পৰীক্ষাৰ উত্তৰ কেনেকৈ আহিল",
   "insights.route.fast": "দ্ৰুত উত্তৰ (দুটা পৰীক্ষা + Haiku)",
-  "insights.route.opus": "বিশেষজ্ঞ পৰীক্ষা (Claude Opus)",
+  "insights.route.opus": "বিশেষজ্ঞ পৰীক্ষা (Claude Sonnet)",
   "insights.route.basic": "মৌলিক পৰীক্ষা (AI উপলব্ধ নহয়)",
   "insights.routeStats": "গড় {seconds} ছে · প্ৰতিটো {cost}",
   "insights.verdicts": "ফলাফল",

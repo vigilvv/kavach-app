@@ -189,7 +189,7 @@
   "insights.overTime": "ਸਮੇਂ ਨਾਲ ਜਾਂਚਾਂ",
   "insights.routes": "ਹਰ ਜਾਂਚ ਦਾ ਜਵਾਬ ਕਿਵੇਂ ਮਿਲਿਆ",
   "insights.route.fast": "ਤੁਰੰਤ ਜਵਾਬ (ਦੋ ਜਾਂਚਾਂ + Haiku)",
-  "insights.route.opus": "ਮਾਹਿਰ ਜਾਂਚ (Claude Opus)",
+  "insights.route.opus": "ਮਾਹਿਰ ਜਾਂਚ (Claude Sonnet)",
   "insights.route.basic": "ਮੁੱਢਲੀ ਜਾਂਚ (AI ਉਪਲਬਧ ਨਹੀਂ)",
   "insights.routeStats": "ਔਸਤ {seconds} ਸਕਿੰਟ · ਹਰੇਕ {cost}",
   "insights.verdicts": "ਨਤੀਜੇ",

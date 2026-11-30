@@ -189,7 +189,7 @@
   "insights.overTime": "সময়ের সাথে যাচাই",
   "insights.routes": "প্রতিটি যাচাইয়ের উত্তর কীভাবে এল",
   "insights.route.fast": "দ্রুত উত্তর (দুটি যাচাই + Haiku)",
-  "insights.route.opus": "বিশেষজ্ঞ যাচাই (Claude Opus)",
+  "insights.route.opus": "বিশেষজ্ঞ যাচাই (Claude Sonnet)",
   "insights.route.basic": "সাধারণ যাচাই (AI পাওয়া যায়নি)",
   "insights.routeStats": "গড় {seconds} সেকেন্ড · প্রতি যাচাই {cost}",
   "insights.verdicts": "ফলাফল",

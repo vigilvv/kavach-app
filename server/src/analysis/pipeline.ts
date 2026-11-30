@@ -174,7 +174,7 @@ export async function runCheck(input: CheckInput, deps: PipelineDeps): Promise<C
       const { value: o, ms } = await time(() =>
         deps.thinker!.escalate({ ...ctxBase, native, english: english.text, judges: outcomes, reasons, moneyAlreadySent: understanding.moneyAlreadySent }),
       );
-      addCost("Opus: decide + reply", o.usage);
+      addCost(`Expert check (${o.usage.model}): decide + reply`, o.usage);
       stages.push({ stage: "opus", status: "ok", latencyMs: ms, model: o.usage.model, detail: o.usage.webSearches ? `${o.usage.webSearches} web search(es)` : undefined });
       const ctx: ReplyContext = { ...ctxBase, verdict: o.verdict, scamType: o.scamType };
       // Same safety net as the writer: adds missing 1930/report steps for risky verdicts.

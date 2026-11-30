@@ -189,7 +189,7 @@
   "insights.overTime": "وقت کے ساتھ جانچیں",
   "insights.routes": "ہر جانچ کا جواب کیسے ملا",
   "insights.route.fast": "فوری جواب (دو جانچیں + Haiku)",
-  "insights.route.opus": "ماہر جانچ (Claude Opus)",
+  "insights.route.opus": "ماہر جانچ (Claude Sonnet)",
   "insights.route.basic": "بنیادی جانچ (AI دستیاب نہیں)",
   "insights.routeStats": "اوسط {seconds} سیکنڈ · ہر ایک {cost}",
   "insights.verdicts": "نتائج",

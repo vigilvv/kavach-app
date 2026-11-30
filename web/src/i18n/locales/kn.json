@@ -189,7 +189,7 @@
   "insights.overTime": "ಕಾಲಾನುಕ್ರಮದಲ್ಲಿ ಪರಿಶೀಲನೆಗಳು",
   "insights.routes": "ಪ್ರತಿ ಪರಿಶೀಲನೆಗೆ ಉತ್ತರ ಹೇಗೆ ಬಂತು",
   "insights.route.fast": "ತ್ವರಿತ ಉತ್ತರ (ಎರಡು ಪರಿಶೀಲನೆ + Haiku)",
-  "insights.route.opus": "ತಜ್ಞರ ಪರಿಶೀಲನೆ (Claude Opus)",
+  "insights.route.opus": "ತಜ್ಞರ ಪರಿಶೀಲನೆ (Claude Sonnet)",
   "insights.route.basic": "ಮೂಲ ಪರಿಶೀಲನೆ (AI ಲಭ್ಯವಿಲ್ಲ)",
   "insights.routeStats": "ಸರಾಸರಿ {seconds} ಸೆ · ಪ್ರತಿಯೊಂದಕ್ಕೆ {cost}",
   "insights.verdicts": "ಫಲಿತಾಂಶಗಳು",
