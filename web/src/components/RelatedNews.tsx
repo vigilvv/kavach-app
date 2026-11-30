@@ -1,22 +1,15 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useI18n } from "../i18n";
-import { fetchNews, type NewsItem } from "../lib/news";
+import { type NewsItem, useNews } from "../lib/news";
 import { NewsDrawer } from "./NewsDrawer";
 import { NewsRow } from "./NewsSection";
 
 /** Result card: 3 recent news stories, same scam type first. Hidden when there is only sample news. */
 export function RelatedNews({ scamType }: { scamType: string }) {
   const { t, lang } = useI18n();
-  const [items, setItems] = useState<NewsItem[]>([]);
+  const data = useNews({ lang, limit: 3, type: scamType });
+  const items = data && !data.sample ? data.items : [];
   const [open, setOpen] = useState<NewsItem | null>(null);
-
-  useEffect(() => {
-    const ac = new AbortController();
-    fetchNews({ lang, limit: 3, type: scamType }, ac.signal)
-      .then((d) => setItems(d.sample ? [] : d.items))
-      .catch(() => setItems([]));
-    return () => ac.abort();
-  }, [lang, scamType]);
 
   if (items.length === 0) return null;
   return (

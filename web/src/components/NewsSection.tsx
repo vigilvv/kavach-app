@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useI18n } from "../i18n";
-import { fetchNews, formatNewsDate, type NewsItem, type NewsList } from "../lib/news";
+import { formatNewsDate, type NewsItem, useNews } from "../lib/news";
 import { NewsDrawer } from "./NewsDrawer";
 import { NewsThumb } from "./NewsThumb";
 
@@ -35,14 +35,8 @@ export function NewsRow({ item, onOpen, compact }: { item: NewsItem; onOpen: (i:
 /** Home: "Major scams reported this week" — 5 stories picked daily (D-48), summaries in the site language. */
 export function NewsSection() {
   const { t, lang } = useI18n();
-  const [data, setData] = useState<NewsList | null>(null);
+  const data = useNews({ lang, limit: 5 });
   const [open, setOpen] = useState<NewsItem | null>(null);
-
-  useEffect(() => {
-    const ac = new AbortController();
-    fetchNews({ lang, limit: 5 }, ac.signal).then(setData).catch(() => {});
-    return () => ac.abort();
-  }, [lang]);
 
   if (!data || data.items.length === 0) return null;
   return (
