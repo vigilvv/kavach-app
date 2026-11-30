@@ -1,5 +1,7 @@
 # Kavach: voice-first scam checker for India
 
+[![CI](https://github.com/vigilvv/kavach-app/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vigilvv/kavach-app/actions/workflows/ci.yml)
+
 **Tell Kavach about a suspicious call or message, in your own language, and hear back in seconds whether it's a scam and what to do.**
 
 Kavach (कवच, "shield") is for the people scammers target most: parents and grandparents who are more comfortable speaking than typing.
@@ -11,6 +13,7 @@ Built for the **Wispr Flow × Scaler "India Runs on Voice"** hackathon. Built ha
 
 - **Live demo:** https://kavach-app.elsorlabs.com (being deployed)
 - **Judge login:** `judge` / `Kavach@2026`. On the login page, "Fill in the judge demo login" fills it in for you.
+- **Tests:** 325 automated tests run on every push ([latest CI runs](https://github.com/vigilvv/kavach-app/actions/workflows/ci.yml); e.g. [this green run on `main`](https://github.com/vigilvv/kavach-app/actions/runs/46375670795)). See [Tests and CI](#tests-and-ci).
 
 ---
 
@@ -241,8 +244,26 @@ npm run test:live --workspace server -- --only cloudflare   # one real call per 
 npm run test:integration --workspace server                 # real Postgres 17 via Testcontainers
 ```
 
-CI (`.github/workflows/ci.yml`) runs typecheck, unit tests (including the eval gate), integration tests and the build. It
-then runs both E2E passes against `docker compose` (no keys and mock mode) and the load smoke test.
+### Tests and CI
+
+| Suite | Count | What it covers |
+|---|---|---|
+| Server unit (Vitest) | **224** | Escalation rule, redaction, judges and Claude adapters (request params, refusals, `pause_turn`), pipeline routes and degraded modes, voice router failover, auth, rate limits, speak tokens, news (feed parsing, publisher names, SSRF guard), insights, pricing, taxonomy content in all 13 languages |
+| ↳ incl. provider contracts | 6 | Pinned request/response fixtures replayed through the real adapters (Anthropic SDK, Cloudflare, OpenAI Decisions, ElevenLabs, Google News feed) |
+| ↳ incl. eval gate | 30 stories | Full pipeline in mock mode; fails if the false-safe rate is above 5% |
+| Web unit (Vitest) | **40** | Translations: all 13 locales have exactly the English keys, keep every `{placeholder}`, no empty strings, nothing left in English; placeholder formatting |
+| Integration (Testcontainers) | **11** | Real PostgreSQL 17: migrations, auth, `/api/check` end to end with history and delete, 429 per IP, insights and trends SQL, live-run sample, news cache |
+| End-to-end (Playwright) | **46 + 4** | Against `docker compose up`: fake-mic voice flow (red → green → verdict + decision panel), tap-to-stop, screenshot and wrong-file errors, judge login + httpOnly cookie + history, trends and `/scams`, news drawer, `/insights`, Hindi/Urdu (RTL), PWA offline, axe accessibility on every page; desktop, Pixel and iPhone layouts. Plus 4 checks with no `.env` at all |
+| Load smoke (autocannon) | 1 run | `/api/trends`, `/api/insights`, `/api/check` (mock AI) with 0 errors |
+| Live provider smoke | opt-in | `npm run test:live`: one real call per provider (spends credits; not in CI) |
+
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml), [runs](https://github.com/vigilvv/kavach-app/actions/workflows/ci.yml))
+runs on every push and pull request:
+1. **Typecheck, unit and integration tests, build** (~45 s).
+2. **End-to-end:** builds the Docker image, runs the no-keys pass, then the mock-mode pass, then the load smoke test (~4 min).
+
+A full run takes about 5 minutes and costs nothing: the repo is public, and every test uses mock providers or a throwaway
+Postgres.
 
 ### Project layout
 
