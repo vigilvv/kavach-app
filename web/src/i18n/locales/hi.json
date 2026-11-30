@@ -52,7 +52,7 @@
   "footer.lost.body": "तुरंत {phone} पर कॉल करें, यह राष्ट्रीय साइबर फ़्रॉड हेल्पलाइन है।",
   "footer.report.title": "शिकायत करें",
   "footer.report.body": "{site} पर शिकायत दर्ज करें",
-  "footer.disclaimer": "Kavach सिर्फ़ मार्गदर्शन देता है, कानूनी सलाह नहीं। आपकी आवाज़ कभी सेव नहीं की जाती।",
+  "footer.disclaimer": "Kavach सिर्फ़ मार्गदर्शन देता है, कानूनी सलाह नहीं। Kavach आपकी आवाज़ कभी सेव नहीं करता।",
   "footer.built": "Wispr Flow से हैंड्स-फ़्री बनाया गया",
   "notFound.title": "पेज नहीं मिला",
   "notFound.back": "होम पर वापस जाएँ",

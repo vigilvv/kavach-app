@@ -52,7 +52,7 @@
   "footer.lost.body": "এখনই {phone} নম্বরে কল করুন, এটি জাতীয় সাইবার জালিয়াতি হেল্পলাইন।",
   "footer.report.title": "অভিযোগ জানান",
   "footer.report.body": "{site}-এ অভিযোগ দায়ের করুন",
-  "footer.disclaimer": "Kavach শুধু পরামর্শ দেয়, আইনি পরামর্শ নয়। আপনার অডিও কখনো সংরক্ষণ করা হয় না।",
+  "footer.disclaimer": "Kavach শুধু পরামর্শ দেয়, আইনি পরামর্শ নয়। Kavach কখনো আপনার অডিও সংরক্ষণ করে না।",
   "footer.built": "Wispr Flow দিয়ে হ্যান্ডস-ফ্রি তৈরি",
   "notFound.title": "পেজটি পাওয়া যায়নি",
   "notFound.back": "হোমে ফিরে যান",
