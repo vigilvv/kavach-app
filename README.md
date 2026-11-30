@@ -1,0 +1,263 @@
+# Kavach: voice-first scam checker for India
+
+**Tell Kavach about a suspicious call or message, in your own language, and hear back in seconds whether it's a scam and what to do.**
+
+Kavach (कवच, "shield") is for the people scammers target most: parents and grandparents who are more comfortable speaking than typing.
+Tap the button and describe what happened ("someone from the CBI says a parcel in my name had drugs…"). You can also add a screenshot.
+Kavach answers out loud in the language you spoke and shows a card with the warning signs and the next steps:
+**call 1930** and report at **cybercrime.gov.in**.
+
+Built for the **Wispr Flow × Scaler "India Runs on Voice"** hackathon. Built hands-free with Wispr Flow.
+
+- **Live demo:** https://kavach-app.elsorlabs.com (being deployed)
+- **Judge login:** `judge` / `Kavach@2026`. There's also a one-tap "Log in as judge" button on the home page.
+
+---
+
+## Quick start (no keys needed)
+
+```bash
+git clone https://github.com/vigilvv/kavach-app.git
+cd kavach-app
+docker compose up --build
+```
+
+Open **http://localhost:3000**. With no `.env` the app runs in **demo mode**:
+- The browser's own speech recognition and voices are used.
+- A built-in keyword checker answers, labelled "basic check". It never says "safe".
+- News shows labelled sample stories.
+- Every key-dependent feature says "key not set".
+
+To use the real AI and voice providers:
+
+```bash
+cp .env.example .env   # fill in the keys you have; every key is optional
+docker compose up --build
+```
+
+For offline demos and tests, `MOCK_PROVIDERS=true` uses deterministic fake providers and spends no credits.
+
+---
+
+## What it does
+
+- **Speak in 13 languages:** Assamese, Bengali, English, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu and Urdu, including code-mixed speech like Hinglish.
+- **The whole site switches language:** pick one from the selector (Urdu is right-to-left).
+  - The **card follows the site language**.
+  - The **spoken reply follows the language you spoke**.
+- **One tap:** tap, speak, tap again (or just stop talking). Kavach transcribes, checks and answers in a single request, with no confirm step.
+- **Screenshots:** add a photo of the SMS or WhatsApp message. Kavach reads it in any script.
+  - The image is shrunk and stripped of GPS and other metadata in the browser.
+  - It is never stored.
+- **Follow-up questions:** when a story is too vague, Kavach asks one question ("Did he ask for money or an OTP?"). You answer by voice, and it decides with both turns.
+- **"How Kavach decided" panel:** on every answer it shows
+  - which stages ran, and each judge's verdict and probability;
+  - whether the judges agreed, and why a check was escalated;
+  - how many personal details were hidden;
+  - the time and **₹ cost of that check**.
+- **Scams people are asking about:** the scam types people checked today, this week, month or year, with counts, warning signs and how to stay safe (`/scams`).
+- **This week's scam news:** real Indian scam stories picked daily from Google News, with an AI summary in your language.
+  - Major trusted outlets come first.
+  - The publisher name is taken from the link you open.
+- **Accounts:** log in to keep a private history of your checks (`/history`). Deleting a check keeps only its anonymous trend count.
+- **Insights page (`/insights`):** checks, average and p90 answer time, ₹ per check, how answers were routed, languages, and provider health. Real checks only.
+- **Installable app (PWA):** works offline for the last news and trends, and shows an install card on phones.
+
+---
+
+## How Kavach decides
+
+A wrong **"safe"** can cost a family its savings, so Kavach only gives a quick answer when two independent judges agree
+it's a scam. Everything else gets an expert check. Kavach never says "safe": the best it says is "no clear signs of a
+scam, still verify".
+
+```mermaid
+flowchart LR
+  A[Voice / text\n+ optional screenshot] --> B[ElevenLabs\nspeech-to-text]
+  B --> C[Claude Haiku 5.5\nread screenshot + translate to English]
+  C --> R[Redact personal details\nphone, Aadhaar, PAN, UPI, cards, OTP]
+  R --> J1[Judge 1\nCloudflare Clef]
+  R --> J2[Judge 2\nOpenAI Decisions]
+  J1 --> D{Both say SCAM, confident,\nsame type, not high-stakes,\nno money sent?}
+  J2 --> D
+  D -- yes: fast path --> W[Claude Haiku 5.5\nwrites the reply]
+  D -- no: expert check --> S[Claude Sonnet 5.5\n+ web search]
+  W --> O[Card in site language\n+ spoken reply via ElevenLabs]
+  S --> O
+```
+
+1. **Understand.** ElevenLabs turns the voice into text, in its own script and any language mix. **Haiku 5.5** reads any
+   screenshot and translates everything to English. Personal details are redacted before any other model sees the text.
+2. **Two judges, in parallel, on the English text.** Each answers two questions:
+   - *is this a scam?* (scam / likely scam / unclear / likely safe)
+   - *which of the 14 scam types is it?*
+
+   The judges are **Cloudflare Workers AI Clef** and the **OpenAI Decisions API**: decision models that return a
+   probability for every option.
+3. **Escalation rule** (`server/src/analysis/escalation.ts`, a pure, unit-tested function):
+   - **Fast path** only when *both* judges say `scam` with P ≥ `ESCALATION_CONFIDENCE` (0.85), agree on the type,
+     the type isn't high-stakes (digital arrest, investment), and no money has been sent.
+     Then **Haiku 5.5** writes the reply with the verdict locked.
+   - **Everything else**, including every disagreement or doubt, goes to the **expert check: Claude Sonnet 5.5** with
+     adaptive thinking and web search for current scam reports. It may ask one follow-up question.
+4. **Reply.**
+   - The card shows the verdict, scam type, story-specific warning signs and numbered steps (always 1930 and cybercrime.gov.in for scams).
+   - Buttons: Call 1930, Report online, Share on WhatsApp.
+   - The spoken reply is under 30 seconds, in the language you spoke.
+   - A reply check adds missing safety steps and falls back to a pre-written reply if a model's output is unusable.
+5. **Degraded modes:**
+   - **ElevenLabs down:** browser speech is used.
+   - **Expert check down:** the judges plus Haiku answer, with a caution note.
+   - **Haiku down:** a pre-written reply is used.
+   - **No model reachable:** an offline keyword "basic check" answers, and it never says safe.
+
+---
+
+## Live numbers (30 Nov 2026, real keys, from a laptop in India)
+
+Measured during the live run (Step 8). The full 120-story evaluation is scheduled for the finale (see [Evaluation](#evaluation)).
+
+| Check | Route | Result | Time to answer | Cost |
+|---|---|---|---|---|
+| English SMS + call asking for an OTP ("SBI KYC") | Fast path | scam · OTP/KYC | 8.9 s | **₹0.08** |
+| Hindi question + Hindi screenshot of a fake SBI SMS | Fast path | scam · OTP/KYC, phone number hidden | 10.6 s | **₹0.11** |
+| "Amazon" part-time job moved to Telegram, no money asked yet | Expert check (judges disagreed) | likely scam · job/task | 11.1 s | **₹2.06** |
+| Spoken Hindi: electricity will be cut tonight, pay ₹10 via an app | Expert check (judge unsure) | scam · utility bill | 14.4 s + first audio in 0.9 s | **₹2.37** |
+| Vague Hindi call about "your son" → follow-up question → voice answer (₹50,000 on UPI) | Expert check, two turns | unclear → scam · family emergency | 12.0 s, then 10.8 s | **₹2.25 + ₹0.90** |
+
+| Stage | Typical time |
+|---|---|
+| ElevenLabs speech-to-text (Scribe v3) | ~1–2 s for 10–15 s of speech |
+| Haiku understand (text / with screenshot) | ~2.2 s / ~3.8 s |
+| Both judges in parallel | ~0.7–3 s (Clef ~0.3–1 s; OpenAI ~1.6–3 s) |
+| Haiku reply (fast path) | ~5 s |
+| Sonnet expert check with web search | ~7 s |
+| ElevenLabs text-to-speech, first audio byte | ~0.9 s |
+
+The judges together cost under ₹0.05 per check. Most of the cost of an escalated check is the expert step, so the fast
+path is about 25× cheaper.
+
+---
+
+## Evaluation
+
+`server/eval/dataset.json` holds **120 labelled stories**:
+- **80 scams** covering all 14 types.
+- **40 genuine messages**, 22 of them tricky (real bank fraud alerts, delivery OTPs…).
+- Languages: Hindi 40, English 20, and 15 each in Tamil, Bengali, Telugu and Marathi, including Hinglish.
+
+```bash
+npm run eval -- --mode both               # two judges + Haiku + Sonnet  vs  Haiku alone
+npm run eval -- --mode pipeline --subset 20 --lang hi,ta
+npm run eval -- --threshold 0.85 --max-false-safe 0.05
+```
+
+It reports:
+- the **false-safe rate** (the key metric), recall, precision, missed scams, false alarms (and how many were tricky ones);
+- scam-type accuracy;
+- the fast / expert / basic split;
+- average and p90 latency, ₹ per check, and a per-language table.
+
+Results are saved to `server/eval/results/`. With `MOCK_PROVIDERS=true` it runs offline, and CI runs a 30-story mock
+check that fails if the false-safe rate goes above 5%.
+
+**Live results:** the full live run (about ₹140 in API costs) is planned for the finale on 13 Dec. Its table, comparing
+two judges + Haiku + Sonnet against Haiku alone, will be added here.
+
+---
+
+## API keys
+
+Every key is optional. Here's what each one unlocks:
+
+| Key | Unlocks | Without it | Notes |
+|---|---|---|---|
+| `ANTHROPIC_API_KEY` | Haiku (understand, screenshots, replies, news) and Sonnet (expert check) | Basic keyword check only; sample news | console.anthropic.com |
+| `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` | Judge 1 (Clef) | Judge missing → everything goes to the expert check | Workers AI; free tier ≈ 430 checks/day |
+| `OPENAI_API_KEY` | Judge 2 (Decisions API) | Same as above | Fractions of a paisa per check |
+| `ELEVENLABS_API_KEY` | Speech-to-text and natural spoken replies | Browser speech recognition and voices | Key needs speech-to-text + text-to-speech access |
+
+All variables are listed with comments in [`.env.example`](.env.example).
+
+---
+
+## Swapping providers
+
+- **Judges:** `DECISION_PRIMARY` and `DECISION_SECOND` take `provider:model`.
+  - Providers: `cloudflare`, `openai` or `mock`.
+  - Examples: `cloudflare:@cf/cloudflare/clef` (default) or `cloudflare:@cf/cloudflare/clef-flash` (cheaper, less confident).
+  - A new judge implements `DecisionProvider` in `server/src/llm/decision/`.
+- **Claude models:**
+  - `WRITER_MODEL` (default `claude-haiku-5-5`).
+  - `ESCALATION_MODEL` (default `claude-sonnet-5-5`; `claude-opus-5-5` also works).
+  - `NEWS_MODEL`.
+  - Tune `ESCALATION_CONFIDENCE` with the eval.
+- **Voice:** `server/src/voice/router.ts` tries each voice provider in turn.
+  - ElevenLabs is the only one today. Sarvam can be added as a fallback by implementing `VoiceProvider`.
+  - Models: `ELEVENLABS_STT_MODEL` and `ELEVENLABS_TTS_MODEL` (`eleven_v3`; `eleven_v4_turbo` also works).
+  - Voices: `ELEVENLABS_VOICE_ID_DEFAULT`, plus optional per-language voices such as `ELEVENLABS_VOICE_IDS=hi:<id>,ta:<id>`.
+- **Database:** any Postgres via `DATABASE_URL` (Neon, Supabase, RDS…). Migrations run on start.
+
+---
+
+## Privacy (and the DPDP Act 2023)
+
+- **Kavach never stores your audio or screenshots.** They are processed in memory and dropped.
+- **Personal details are redacted before any AI call and before logging:** phone numbers, Aadhaar, PAN, card and account numbers, UPI IDs, emails, IFSC codes, and OTPs/PINs (in several scripts). Amounts, dates and 1930 are kept.
+- **Anonymous use stores no text.** Each check is logged only as scam type, verdict, language, route, time and cost. These feed the trend counts and `/insights`.
+- **Logged-in users** also get the redacted story and the result card saved to their own history, and can delete it at any time.
+- **What the providers keep:**
+  - **ElevenLabs** (voice) keeps audio under its standard retention policy, unless the account is on an enterprise or trial plan with Zero Retention Mode (set `ELEVENLABS_ZERO_RETENTION=true`).
+  - **OpenAI Decisions** offers zero data retention only to eligible customers.
+  - **Cloudflare Clef** keeps no data.
+  - **Anthropic's** API terms apply to the Claude calls.
+- **What you can still do:** for screenshots, the app asks you to crop out personal details, because text inside an image can't be redacted before the model reads it.
+
+These choices follow the DPDP Act 2023 principles of purpose limitation and data minimisation. This is not legal advice.
+
+---
+
+## Demo data
+
+- **Trend counts:** on first boot Kavach seeds about **118,000 demo checks** over the past year (`SEED_DEMO_TRENDS=true`), so "Scams people are asking about" isn't empty. These rows are flagged `is_seed`, the UI says the counts include demo data, and `/insights` leaves them out.
+- **News:** without an Anthropic key the news section shows labelled **sample** stories. With a key, real stories are picked once a day. That costs about ₹3 per day, because Haiku uses web search.
+
+---
+
+## Development
+
+Requires **Node 24** and PostgreSQL 17 (or `docker compose up db`).
+
+```bash
+npm install
+npm run dev            # server (tsx watch) + web (Vite, proxies /api to :3000)
+npm test               # unit tests: server (vitest) + web
+npm run typecheck
+npm run e2e            # Playwright against a running app (desktop, Pixel, iPhone layouts)
+npm run e2e:nokeys     # the no-.env boot checks
+npm run load           # autocannon load smoke
+npm run test:live --workspace server -- --only cloudflare   # one real call per provider (spends credits)
+npm run test:integration --workspace server                 # real Postgres 17 via Testcontainers
+```
+
+CI (`.github/workflows/ci.yml`) runs typecheck, unit tests (including the eval gate), integration tests and the build. It
+then runs both E2E passes against `docker compose` (no keys and mock mode) and the load smoke test.
+
+### Project layout
+
+```
+web/      Vite + React + TypeScript + Tailwind v4 + Framer Motion + PWA, i18n in web/src/i18n/locales/<lang>.json
+server/   Node 24 + Express + TypeScript + Drizzle + Postgres
+  src/analysis/   pipeline, judges, escalation rule, redaction, Claude calls, offline rules, pricing
+  src/voice/      ElevenLabs STT/TTS behind a provider router
+  src/scams/      14-type taxonomy + content in 13 languages, reply checks
+  src/news/       Google News RSS → Haiku + web search → stories, translations, publisher names
+  src/auth/, src/routes/, src/insights/, src/db/
+  eval/           120-story dataset + runner
+e2e/      Playwright tests + load smoke
+docker-compose.yml, Dockerfile, .env.example
+```
+
+---
+
+Kavach gives guidance, not legal advice. If you've lost money, **call 1930 now**; the first hour matters.
