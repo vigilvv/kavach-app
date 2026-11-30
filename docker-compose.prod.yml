@@ -1,0 +1,40 @@
+# Live demo override (https://kavach-app.elsorlabs.com). Used only on the server:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# The base docker-compose.yml stays the judges' no-.env version.
+# /opt/kavach/.env (from Parameter Store) holds the app keys and POSTGRES_PASSWORD;
+# /opt/kavach/tunnel.env holds only TUNNEL_TOKEN, so the app never sees it.
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    environment:
+      # Applied only when the volume is first created.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+    logging: *logging
+
+  app:
+    # No host port: only cloudflared (same compose network) can reach the app.
+    ports: !reset []
+    environment:
+      DATABASE_URL: postgres://kavach:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@db:5432/kavach
+      MOCK_PROVIDERS: "false"
+      TRUST_CF_CONNECTING_IP: "true"
+    logging: *logging
+
+  cloudflared:
+    # Multi-arch (amd64 + arm64). Pinned; bump deliberately.
+    image: cloudflare/cloudflared:2026.11.2
+    command: tunnel --no-autoupdate run
+    env_file:
+      - path: tunnel.env
+        required: true
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+    logging: *logging

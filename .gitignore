@@ -18,3 +18,10 @@ test-results/
 *.tsbuildinfo
 server/eval/results/*-mock.*
 docs/claude/
+docs/reports/
+tunnel.env
+infra/.terraform/
+*.tfstate
+*.tfstate.*
+infra/terraform.tfvars
+*.tfplan

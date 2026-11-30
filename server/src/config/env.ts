@@ -85,6 +85,12 @@ const EnvSchema = z.object({
   RATE_LIMIT_AUTH_PER_HOUR: int(20),
   /** Extra origins allowed to POST to the API (comma-separated), e.g. a separate front-end host. */
   ALLOWED_ORIGINS: optionalString,
+  /**
+   * Behind a Cloudflare Tunnel (live demo): take the visitor IP from CF-Connecting-IP for rate limits.
+   * Safe only when nothing but cloudflared can reach the app, so it stays off for local runs.
+   * DEPLOY_* vars (Terraform/scripts) are not part of this schema and are ignored.
+   */
+  TRUST_CF_CONNECTING_IP: bool(false),
   SEED_DEMO_TRENDS: bool(true),
   /** Load the real checks from the 30 Nov live test run into /insights once (D-73). */
   SEED_LIVE_SAMPLE: bool(true),

@@ -178,6 +178,18 @@ describe("rate limits", () => {
     expect((await speak()).status).toBe(429);
   });
 
+  it("TRUST_CF_CONNECTING_IP: visitors behind the tunnel get separate counters; off by default", async () => {
+    const on = setup({ RATE_LIMIT_ANON_PER_DAY: "1", TRUST_CF_CONNECTING_IP: "true" }).app;
+    const via = (app: typeof on, ip: string) => check(request(app)).set("X-Forwarded-For", "172.18.0.5").set("CF-Connecting-IP", ip);
+    expect((await via(on, "198.51.100.1")).status).toBe(200);
+    expect((await via(on, "198.51.100.1")).status).toBe(429);
+    expect((await via(on, "2001:db8::7")).status).toBe(200); // another visitor, same cloudflared hop
+    // Off (judges' local run): the header is ignored, so it can't be used to dodge the limit.
+    const off = setup({ RATE_LIMIT_ANON_PER_DAY: "1" }).app;
+    expect((await via(off, "198.51.100.1")).status).toBe(200);
+    expect((await via(off, "198.51.100.2")).status).toBe(429);
+  });
+
   it("India day window starts at midnight IST", () => {
     const { start, end } = istDayWindow(new Date("2026-11-28T20:00:00Z")); // 01:30 IST on the 29th
     expect(start.toISOString()).toBe("2026-11-28T18:30:00.000Z");

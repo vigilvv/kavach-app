@@ -11,6 +11,7 @@ import type { PipelineDeps } from "./analysis/pipeline.js";
 import { resolveSecret, Sessions, SpeechTokens } from "./auth/session.js";
 import { PgUserStore, type UserStore } from "./auth/users.js";
 import { type CheckLog, PgCheckLog } from "./lib/checks.js";
+import { cfConnectingIp } from "./limits/clientIp.js";
 import { hourWindow, istDayWindow, PgRateLimitStore, RateLimiter, type RateLimitStore, sameOrigin } from "./limits/rateLimit.js";
 import { authRouter } from "./routes/auth.js";
 import { llmEventsFromTrace, logProviderEvent, type ProviderEventRow } from "./lib/providerEvents.js";
@@ -66,6 +67,7 @@ export function createApp(env: Env, deps: AppDeps = {}) {
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
+  if (env.TRUST_CF_CONNECTING_IP) app.use(cfConnectingIp);
 
   app.use(
     helmet({

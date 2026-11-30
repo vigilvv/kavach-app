@@ -9,3 +9,4 @@ CLAUDE.md
 coverage
 playwright-report
 test-results
+tunnel.env
