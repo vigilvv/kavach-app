@@ -29,6 +29,8 @@ export interface PickedStory {
   candidateIndex: number;
   /** Publisher link from the web search results ("" if none was found). */
   articleUrl: string;
+  /** Haiku confirms the linked article is about the same incident as the headline (else dropped). */
+  matchesHeadline: boolean;
   scamType: NewsTypeId;
   text: StoryText;
 }

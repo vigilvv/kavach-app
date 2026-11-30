@@ -83,6 +83,7 @@ describe("acceptPicks", () => {
   const base = (over: Partial<PickResult["stories"][number]>) => ({
     candidateIndex: 0,
     articleUrl: "https://paper.in/a",
+    matchesHeadline: true,
     scamType: "digital_arrest" as const,
     text: { headline: "H", whatHappened: "W", howItWorked: "", redFlags: [], staySafe: [], newTypeName: "" },
     ...over,
@@ -105,6 +106,26 @@ describe("acceptPicks", () => {
     const out = acceptPicks(pick, candidates, 3);
     expect(out.map((o) => o.candidate.googleUrl)).toEqual([candidates[0]!.googleUrl, candidates[1]!.googleUrl, candidates[2]!.googleUrl]);
     expect(out.map((o) => o.articleUrl)).toEqual(["https://paper.in/a", null, null]);
+  });
+
+  it("drops stories whose article is about a different incident, names the link's publisher, and puts trusted outlets first", () => {
+    const pick: PickResult = {
+      stories: [
+        base({ candidateIndex: 0, articleUrl: "https://the420.in/story" }), // aggregator
+        base({ candidateIndex: 1, articleUrl: "https://www.thehindu.com/news/x", matchesHeadline: false }), // wrong incident
+        base({ candidateIndex: 2, articleUrl: "https://timesofindia.indiatimes.com/city/y" }), // trusted
+        base({ candidateIndex: 3, articleUrl: "" }), // no link: Google News page, candidate source
+      ],
+      searchedUrls: new Set(["https://the420.in/story", "https://www.thehindu.com/news/x", "https://timesofindia.indiatimes.com/city/y"]),
+      usage,
+    };
+    const cands = candidates.map((c, i) => (i === 3 ? { ...c, source: "NDTV" } : c));
+    const out = acceptPicks(pick, cands, 3);
+    expect(out.map((o) => [o.source, o.trusted])).toEqual([
+      ["The Times of India", true],
+      ["NDTV", true],
+      ["the420.in", false],
+    ]);
   });
 
   it("collects URLs from web_search_tool_result blocks", () => {

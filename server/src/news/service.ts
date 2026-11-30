@@ -1,3 +1,4 @@
+import { publisherFromUrl } from "./publishers.js";
 import type { LanguageCode } from "../config/languages.js";
 import { contentFor } from "../scams/content.js";
 import { SCAM_TYPES, type ScamTypeId } from "../scams/taxonomy.js";
@@ -66,7 +67,8 @@ export function toCard(s: StoredStory, text: StoryText, textLang: LanguageCode, 
     id: String(s.id),
     sample: false,
     headline: text.headline,
-    source: s.source,
+    // Name the publisher of the page the link opens (stories stored before D-71 had the RSS source).
+    source: publisherFromUrl(s.articleUrl)?.name ?? s.source,
     publishedAt: s.publishedAt.toISOString(),
     url: s.articleUrl ?? s.googleUrl,
     imageUrl: s.imageUrl,

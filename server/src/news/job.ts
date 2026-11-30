@@ -1,3 +1,4 @@
+import { isTrustedName, publisherFromUrl } from "./publishers.js";
 import { dedupeKey, fetchCandidates } from "./googleNews.js";
 import type { NewsStore, NewStory } from "./store.js";
 import { findThumbnail } from "./thumbnail.js";
@@ -25,11 +26,13 @@ export type NewsJobOutcome =
 /** Pure: keep valid, distinct picks, at most `perDay`; accept an article URL only if web search returned it. */
 export function acceptPicks(pick: PickResult, candidates: Candidate[], perDay: number) {
   const used = new Set<number>();
-  const out: Array<{ candidate: Candidate; articleUrl: string | null; p: PickResult["stories"][number] }> = [];
+  const out: Array<{ candidate: Candidate; articleUrl: string | null; source: string | null; trusted: boolean; p: PickResult["stories"][number] }> = [];
   for (const p of pick.stories) {
     const candidate = candidates[p.candidateIndex];
     if (!candidate || used.has(p.candidateIndex)) continue;
     if (!p.text.headline || !p.text.whatHappened) continue;
+    // The article (or story) is about a different incident than the headline: drop it (D-71).
+    if (!p.matchesHeadline) continue;
     used.add(p.candidateIndex);
     let articleUrl: string | null = null;
     try {
@@ -38,10 +41,16 @@ export function acceptPicks(pick: PickResult, candidates: Candidate[], perDay: n
     } catch {
       /* not a URL: link to the Google News page instead */
     }
-    out.push({ candidate, articleUrl, p });
-    if (out.length >= perDay) break;
+    // The publisher shown is the one whose page the link opens; with no article link we open
+    // the Google News page for the candidate, so its source name is right.
+    const pub = publisherFromUrl(articleUrl);
+    const source = pub ? pub.name : candidate.source;
+    const trusted = pub ? pub.trusted : isTrustedName(candidate.source);
+    out.push({ candidate, articleUrl, source, trusted, p });
   }
-  return out;
+  // Trusted outlets first, keeping Haiku's order within each group (Array.sort is stable).
+  out.sort((a, b) => Number(b.trusted) - Number(a.trusted));
+  return out.slice(0, perDay);
 }
 
 /**
@@ -79,7 +88,7 @@ export async function runNewsJob(deps: NewsJobDeps): Promise<NewsJobOutcome> {
         runDate,
         rank,
         title: a.candidate.title,
-        source: a.candidate.source,
+        source: a.source,
         googleUrl: a.candidate.googleUrl,
         articleUrl: a.articleUrl,
         imageUrl: await thumb([a.articleUrl, a.candidate.googleUrl]),

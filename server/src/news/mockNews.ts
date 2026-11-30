@@ -25,6 +25,7 @@ export class MockNewsWriter implements NewsWriter {
       return {
         candidateIndex: i,
         articleUrl: `https://news.example/article-${i + 1}`,
+        matchesHeadline: true,
         scamType,
         text: {
           headline: c.title,
