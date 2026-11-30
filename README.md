@@ -180,7 +180,71 @@ Every key is optional. Here's what each one unlocks:
 | `OPENAI_API_KEY` | Judge 2 (Decisions API) | Same as above | Fractions of a paisa per check |
 | `ELEVENLABS_API_KEY` | Speech-to-text and natural spoken replies | Browser speech recognition and voices | Key needs speech-to-text + text-to-speech access |
 
-All variables are listed with comments in [`.env.example`](.env.example).
+---
+
+## Environment variables
+
+All of these are optional. An unset or empty value uses the default shown here. The API keys are in the table above.
+For the full list with comments, see [`.env.example`](.env.example).
+
+**Server and login**
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `PORT` | Port the app listens on | `3000` |
+| `DATABASE_URL` | Postgres connection | `postgres://kavach:kavach@db:5432/kavach` (the compose `db` service) |
+| `JWT_SECRET` | Signs login sessions | Random on each boot (everyone is logged out on restart) |
+| `DEMO_USERNAME` / `DEMO_PASSWORD` | Demo account created on boot | `judge` / `Kavach@2026` |
+| `SHOW_JUDGE_NOTE` | Show "Fill in the judge demo login" on the login page | `true` |
+| `MOCK_PROVIDERS` | Fake providers for tests and offline demos (spends no credits) | `false` |
+
+**How Kavach decides**
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `DECISION_PRIMARY` | Judge 1, as `provider:model` | `cloudflare:@cf/cloudflare/clef` |
+| `DECISION_SECOND` | Judge 2, as `provider:model` | `openai:gpt-6-luna` |
+| `ESCALATION_CONFIDENCE` | How sure both judges must be of SCAM to skip the expert check | `0.85` |
+| `WRITER_MODEL` | Translates, reads screenshots, writes replies | `claude-haiku-5-5` |
+| `ESCALATION_MODEL` | The expert check | `claude-sonnet-5-5` |
+| `ESCALATION_WEB_SEARCH` | Let the expert check search the web | `true` |
+
+**Voice**
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `ELEVENLABS_STT_MODEL` | Speech-to-text model | `scribe_v3` |
+| `ELEVENLABS_TTS_MODEL` | Text-to-speech model | `eleven_v3` |
+| `ELEVENLABS_VOICE_ID_DEFAULT` | Voice for spoken replies | `JBFqnCBsd6RMkjVDRZzb` |
+| `ELEVENLABS_VOICE_IDS` | Per-language voices, e.g. `hi:<id>,ta:<id>` | none |
+| `ELEVENLABS_ZERO_RETENTION` | ElevenLabs keeps no audio or text (enterprise/trial plans only) | `false` |
+
+**News**
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `NEWS_ENABLED` | Daily scam news from Google News RSS | `true` |
+| `NEWS_PER_DAY` | Stories picked each day (1–10) | `3` |
+| `NEWS_MODEL` | Picks and summarises the stories | `claude-haiku-5-5` |
+
+**Limits and demo data**
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `RATE_LIMIT_ANON_PER_DAY` | Checks per IP per day without login (`0` = off) | `3` |
+| `RATE_LIMIT_USER_PER_DAY` | Checks per account per day | `20` |
+| `RATE_LIMIT_SPEAK_PER_DAY` | Spoken replies per IP or account per day | `60` |
+| `RATE_LIMIT_AUTH_PER_HOUR` | Login/register attempts per IP per hour | `20` |
+| `ALLOWED_ORIGINS` | Extra sites allowed to POST to the API (same-origin always works) | none |
+| `SEED_DEMO_TRENDS` | A year of demo checks (marked as demo) so trend counts aren't empty on a fresh install | `true` |
+| `SEED_LIVE_SAMPLE` | Load the 6 real checks from the 30 Nov live run into `/insights` | `true` |
+
+**Hosting (live server only)**
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `TRUST_CF_CONNECTING_IP` | Behind a Cloudflare Tunnel, count rate limits by the visitor's real IP. Keep `false` if the app can be reached directly | `false` |
+| `POSTGRES_PASSWORD` | Database password, used only by `docker-compose.prod.yml` | none (the local compose uses `kavach`) |
 
 ---
 
