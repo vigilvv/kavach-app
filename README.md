@@ -262,8 +262,7 @@ runs on every push and pull request:
 1. **Typecheck, unit and integration tests, build** (~45 s).
 2. **End-to-end:** builds the Docker image, runs the no-keys pass, then the mock-mode pass, then the load smoke test (~4 min).
 
-A full run takes about 5 minutes and costs nothing: the repo is public, and every test uses mock providers or a throwaway
-Postgres.
+A full run takes about 5 minutes. Every test uses mock providers or a throwaway Postgres, so CI never calls a paid API.
 
 ### Project layout
 
