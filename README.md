@@ -11,7 +11,6 @@ Kavach answers out loud in the language you spoke and shows a card with the warn
 
 Built for the **Wispr Flow × Scaler "India Runs on Voice"** hackathon. Built hands-free with Wispr Flow.
 
-- **Live demo:** https://kavach-app.elsorlabs.com (being deployed)
 - **Judge login:** `judge` / `Kavach@2026`. On the login page, "Fill in the judge demo login" fills it in for you.
 - **Tests:** 325 automated tests run on every push ([latest CI runs](https://github.com/vigilvv/kavach-app/actions/workflows/ci.yml); e.g. [this green run on `main`](https://github.com/vigilvv/kavach-app/actions/runs/46375670795)). See [Tests and CI](#tests-and-ci).
 
@@ -224,7 +223,7 @@ For the full list with comments, see [`.env.example`](.env.example).
 | Variable | Purpose | Default |
 |---|---|---|
 | `NEWS_ENABLED` | Daily scam news from Google News RSS | `true` |
-| `NEWS_PER_DAY` | Stories picked each day (1–10) | `3` |
+| `NEWS_PER_DAY` | Stories picked each day (0–10). `0` turns the daily pick off and shows only the shipped stories | `3` (`.env.example`: `0`) |
 | `NEWS_MODEL` | Picks and summarises the stories | `claude-haiku-5-5` |
 
 **Limits and demo data**
@@ -238,6 +237,7 @@ For the full list with comments, see [`.env.example`](.env.example).
 | `ALLOWED_ORIGINS` | Extra sites allowed to POST to the API (same-origin always works) | none |
 | `SEED_DEMO_TRENDS` | A year of demo checks (marked as demo) so trend counts aren't empty on a fresh install | `true` |
 | `SEED_LIVE_SAMPLE` | Load the 6 real checks from the 30 Nov live run into `/insights` | `true` |
+| `SEED_NEWS` | Load the 5 real news stories shipped in `server/src/news/seed.json` (all 13 languages) on startup | `true` |
 
 **Hosting (live server only)**
 
@@ -288,7 +288,7 @@ These choices follow the DPDP Act 2023 principles of purpose limitation and data
 
 - **Live-run sample:** `/insights` ships with the 6 real checks (and 27 provider calls) from our 30 Nov 2026 live test run: anonymous (no text, no user), flagged `is_live_sample`, loaded once (`SEED_LIVE_SAMPLE=true`) and labelled on the page.
 - **Trend counts:** on first boot Kavach seeds about **118,000 demo checks** over the past year (`SEED_DEMO_TRENDS=true`), so "Scams people are asking about" isn't empty. These rows are flagged `is_seed`, the UI says the counts include demo data, and `/insights` leaves them out.
-- **News:** without an Anthropic key the news section shows labelled **sample** stories. With a key, real stories are picked once a day. That costs about ₹3 per day, because Haiku uses web search.
+- **News:** Kavach ships **5 real scam stories** (picked by Haiku from Google News on 29–30 Nov 2026) with summaries in all 13 languages, in `server/src/news/seed.json`. They load on every startup (`SEED_NEWS=true`; existing stories are kept, nothing is duplicated), so the news section and the `/news` page work with no keys and switching language is instant. The home page shows 3 and links to `/news` for all of them. The daily pick is off for now (`NEWS_PER_DAY=0`); with an Anthropic key and `NEWS_PER_DAY` set to 1–10, new stories are picked once a day (about ₹3 per day, because Haiku uses web search). With no stories at all, labelled **sample** stories are shown.
 
 ---
 
