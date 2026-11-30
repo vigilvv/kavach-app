@@ -17,7 +17,7 @@ env_get() {
 # env_need KEY: like env_get, but stops with a message when the value is missing.
 env_need() {
   local v; v=$(env_get "$1")
-  if [ -z "$v" ] || [[ "$v" == your-* ]]; then echo "Set $1 in .env (see .env.example, Deployment section)" >&2; exit 1; fi
+  if [ -z "$v" ] || [[ "$v" == your-* ]]; then echo "Set $1 in .env (the DEPLOY_* settings are listed in the deployment notes)" >&2; exit 1; fi
   printf '%s' "$v"
 }
 

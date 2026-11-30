@@ -5,3 +5,4 @@
 parked: the live demo is currently deployed by hand. Don't run them until the project owner decides to switch.
 
 Not yet run: `terraform validate` and the provider lock file (`.terraform.lock.hcl`).
+Its `DEPLOY_*` settings are left out of `.env.example` while it is parked.
