@@ -61,6 +61,9 @@ const PICK_SCHEMA = {
   additionalProperties: false,
 } as const;
 
+/** Stories per translation call (see translate()). */
+const TRANSLATE_BATCH = 2;
+
 const TRANSLATE_SYSTEM = `You translate short scam-safety news summaries for Kavach, a service for ordinary people in India.
 Translate every field into the target language, in simple everyday words an elderly reader would understand. Use the language's usual script.
 Keep numbers, amounts, 1930, cybercrime.gov.in, and names of apps, banks and agencies as they are (you may add the local name in brackets).
@@ -186,7 +189,22 @@ export class AnthropicNewsWriter implements NewsWriter {
     throw new ThinkerError("provider_failed", "news model did not finish after resuming");
   }
 
+  /**
+   * Translate in batches of TRANSLATE_BATCH stories: some scripts (Kannada, Punjabi) take several
+   * times the tokens of English, and 5 stories in one reply ran past max_tokens.
+   */
   async translate(stories: Array<{ id: number; text: StoryText }>, lang: LanguageCode) {
+    const texts = new Map<number, StoryText>();
+    let usage: LlmUsage | null = null;
+    for (let i = 0; i < stories.length; i += TRANSLATE_BATCH) {
+      const r = await this.translateBatch(stories.slice(i, i + TRANSLATE_BATCH), lang);
+      for (const [id, t] of r.texts) texts.set(id, t);
+      usage = usage ? addUsage(usage, r.usage) : r.usage;
+    }
+    return { texts, usage: usage ?? { model: this.cfg.model, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, webSearches: 0, costUsd: 0 } };
+  }
+
+  private async translateBatch(stories: Array<{ id: number; text: StoryText }>, lang: LanguageCode) {
     const client = this.need();
     const l = findLanguage(lang)!;
     const input = stories.map(({ id, text: t }) => ({
@@ -204,6 +222,7 @@ export class AnthropicNewsWriter implements NewsWriter {
       { timeout: 45_000 },
     );
     if (res.stop_reason === "refusal") throw new ThinkerError("refused", "translation declined");
+    if (res.stop_reason === "max_tokens") throw new Error(`translation to ${lang} cut off at max_tokens`);
     const o = jsonFrom(res.content) as { stories: Array<RawText & { id: number }> };
     const wanted = new Set(stories.map((s) => s.id));
     const texts = new Map<number, StoryText>();

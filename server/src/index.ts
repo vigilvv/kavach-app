@@ -44,7 +44,7 @@ async function main() {
     console.log(
       `[kavach] mock=${s.mock} demoMode=${s.demoMode} voice: elevenlabs=${s.voice.elevenlabs} (stt ${s.voice.sttModel}, tts ${s.voice.ttsModel}); ` +
         `judges=${s.llm.judges.map((j) => `${j.provider}:${j.model} (${j.state})`).join(" + ")}; anthropic=${s.llm.writer.state}; ` +
-        `news=${s.news.live ? `live (${s.news.perDay}/day, ${s.news.model})` : "sample stories"}`,
+        `news=${s.news.live ? (s.news.perDay > 0 ? `live (${s.news.perDay}/day, ${s.news.model})` : `stored stories only (NEWS_PER_DAY=0)`) : "stored or sample stories"}`,
     );
     stopNews = news.start();
   });

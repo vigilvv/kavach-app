@@ -20,6 +20,7 @@ export function createNews(env: Env) {
   const job: NewsJobDeps = { store, writer, perDay: env.NEWS_PER_DAY };
   return {
     service: new NewsService({ store, writer }),
-    start: () => (newsIsLive(env) ? startNewsScheduler(job) : () => {}),
+    // NEWS_PER_DAY=0: no daily pick; stored stories are still shown and translated on demand.
+    start: () => (newsIsLive(env) && env.NEWS_PER_DAY > 0 ? startNewsScheduler(job) : () => {}),
   };
 }

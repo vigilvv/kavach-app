@@ -29,7 +29,7 @@ async function main() {
 
   if (cmd === "pick") {
     if (!writer.configured) throw new Error("live news is off (needs ANTHROPIC_API_KEY, NEWS_ENABLED=true, MOCK_PROVIDERS=false)");
-    const perDay = Number(arg ?? env.NEWS_PER_DAY);
+    const perDay = Number(arg ?? (env.NEWS_PER_DAY || 3));
     console.error(JSON.stringify(await runNewsJob({ store, writer, perDay, force: true, log })));
   } else if (cmd === "translate") {
     if (!writer.configured) throw new Error("live news is off (needs ANTHROPIC_API_KEY, NEWS_ENABLED=true, MOCK_PROVIDERS=false)");
