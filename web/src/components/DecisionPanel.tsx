@@ -10,13 +10,13 @@ const judgeName = (provider: string, model?: string) =>
   provider === "cloudflare" && model?.endsWith("clef-flash") ? "Cloudflare Clef-flash" : (JUDGE_NAMES[provider] ?? provider);
 
 /** "How Kavach decided": which stages ran, both judges, agreement, why it escalated, time and cost. */
-export function DecisionPanel({ trace, scamTitle }: { trace: CheckResult["trace"]; scamTitle: (id: string) => string }) {
+export function DecisionPanel({ trace, scamTitle, defaultOpen = false }: { trace: CheckResult["trace"]; scamTitle: (id: string) => string; defaultOpen?: boolean }) {
   const { t } = useI18n();
   const ran = new Map(trace.stages.map((s) => [s.stage, s]));
   const visible = STAGES.filter((s) => ran.has(s));
 
   return (
-    <details className="group rounded-2xl border border-white/10 bg-white/[0.03] p-4" data-testid="decision-panel">
+    <details open={defaultOpen} className="group rounded-2xl border border-white/10 bg-white/[0.03] p-4" data-testid="decision-panel">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between font-medium">
         {t("trace.title")}
         <svg viewBox="0 0 20 20" className="size-4 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">

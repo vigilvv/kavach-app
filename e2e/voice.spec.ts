@@ -17,7 +17,10 @@ test("@smoke speak with the fake mic: red → green → checking → verdict wit
   await expect(sheet).toContainText("CBI");
   await expect(sheet.getByRole("button", { name: /not what I said/i })).toBeVisible();
   await expect(sheet.getByRole("link", { name: /1930/ }).first()).toHaveAttribute("href", "tel:1930");
-  await expect(sheet.getByTestId("decision-panel")).toBeAttached();
+  await expect(sheet.getByTestId("decision-panel")).toHaveAttribute("open", "");
+  await expect(sheet.getByRole("button", { name: /slower/i })).toHaveCount(0);
+  await expect(sheet.getByRole("link", { name: /whatsapp/i })).toHaveCount(0);
+  await expect(sheet.getByTestId("related-news")).toHaveCount(0);
 
   if (info.project.name !== "desktop") {
     // Bottom sheet on phones: anchored to the bottom edge.

@@ -3,7 +3,9 @@ import { useEffect, useRef } from "react";
 import { useI18n } from "../i18n";
 import type { CheckResult, Verdict } from "../lib/check";
 import { DecisionPanel } from "./DecisionPanel";
-import { RelatedNews } from "./RelatedNews";
+
+/** "Share on WhatsApp" is hidden for now; set true to bring it back. */
+const SHOW_SHARE = false;
 
 const TONE: Record<Verdict, { ring: string; bg: string; text: string; dot: string }> = {
   scam: { ring: "border-kavach-red/50", bg: "bg-kavach-red/15", text: "text-red-100", dot: "bg-kavach-red" },
@@ -83,9 +85,6 @@ export function ResultSheet({ result, screenshotUrl, speaking, onListen, onSpeak
                 <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
                 {t("voice.listen")}
               </button>
-              <button type="button" onClick={() => onListen(0.8)} disabled={speaking} className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-sm hover:bg-white/10 disabled:opacity-60">
-                {t("voice.slower")}
-              </button>
             </div>
 
             <p className="mt-5 leading-relaxed text-slate-100" lang={card.lang}>{card.summary}</p>
@@ -117,13 +116,11 @@ export function ResultSheet({ result, screenshotUrl, speaking, onListen, onSpeak
               ))}
             </ol>
 
-            <div className="mt-6 grid gap-2 sm:grid-cols-3">
+            <div className={`mt-6 grid gap-2 ${SHOW_SHARE ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
               <a href="tel:1930" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-kavach-red-strong px-4 font-semibold text-white hover:brightness-95">{t("result.call1930")}</a>
               <a href="https://cybercrime.gov.in" target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/15 px-4 hover:bg-white/10">{t("result.report")}</a>
-              <a href={shareUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/15 px-4 hover:bg-white/10">{t("result.share")}</a>
+              {SHOW_SHARE && <a href={shareUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/15 px-4 hover:bg-white/10">{t("result.share")}</a>}
             </div>
-
-            <RelatedNews scamType={result.scamType} />
 
             <div className="mt-6 rounded-2xl bg-black/20 p-4">
               <p className="text-xs font-medium uppercase tracking-wider text-slate-400">{t("voice.heard")}</p>
@@ -135,7 +132,7 @@ export function ResultSheet({ result, screenshotUrl, speaking, onListen, onSpeak
             </div>
 
             <div className="mt-4">
-              <DecisionPanel trace={result.trace} scamTitle={scamTitle} />
+              <DecisionPanel trace={result.trace} scamTitle={scamTitle} defaultOpen />
             </div>
           </motion.section>
         </motion.div>
