@@ -1,7 +1,7 @@
 /**
  * Prices for the ₹-per-check figure in the decision trace. Estimates for the
  * judges' panel; check provider pricing pages before quoting in the deck.
- * Sources: claude-api skill model table (2026-11-03), Cloudflare/OpenAI docs (2026-11-28).
+ * Sources: claude-api skill model table (2026-11-03; Sonnet 5.5 added 2026-11-30), Cloudflare/OpenAI docs (2026-11-28).
  */
 export const USD_TO_INR = 88; // approximate; display only
 
@@ -15,6 +15,7 @@ export interface TokenPrice {
 export const CLAUDE_PRICES: Record<string, TokenPrice> = {
   "claude-haiku-5-5": { inputPerM: 0.1, outputPerM: 0.5, cacheReadPerM: 0.01, cacheWritePerM: 0.125 },
   "claude-opus-5-5": { inputPerM: 4, outputPerM: 20, cacheReadPerM: 0.2, cacheWritePerM: 5 },
+  "claude-sonnet-5-5": { inputPerM: 2, outputPerM: 10, cacheReadPerM: 0.1, cacheWritePerM: 2.5 },
 };
 
 /** Web search server tool: assumed $10 per 1,000 searches (verify on the pricing page). */
