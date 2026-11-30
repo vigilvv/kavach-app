@@ -104,7 +104,7 @@ flowchart LR
      adaptive thinking and web search for current scam reports. It may ask one follow-up question.
 4. **Reply.**
    - The card shows the verdict, scam type, story-specific warning signs and numbered steps (always 1930 and cybercrime.gov.in for scams).
-   - Buttons: Call 1930, Report online, Share on WhatsApp.
+   - Buttons: Call 1930 and Report online. The "How Kavach decided" panel is open below.
    - The spoken reply is under 30 seconds, in the language you spoke.
    - A reply check adds missing safety steps and falls back to a pre-written reply if a model's output is unusable.
 5. **Degraded modes:**
@@ -174,7 +174,7 @@ Every key is optional. Here's what each one unlocks:
 
 | Key | Unlocks | Without it | Notes |
 |---|---|---|---|
-| `ANTHROPIC_API_KEY` | Haiku (understand, screenshots, replies, news) and Sonnet (expert check) | Basic keyword check only; sample news | console.anthropic.com |
+| `ANTHROPIC_API_KEY` | Haiku (understand, screenshots, replies, news) and Sonnet (expert check) | Basic keyword check only; the 5 shipped news stories, no daily pick | console.anthropic.com |
 | `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` | Judge 1 (Clef) | Judge missing → everything goes to the expert check | Workers AI; free tier ≈ 430 checks/day |
 | `OPENAI_API_KEY` | Judge 2 (Decisions API) | Same as above | Fractions of a paisa per check |
 | `ELEVENLABS_API_KEY` | Speech-to-text and natural spoken replies | Browser speech recognition and voices | Key needs speech-to-text + text-to-speech access |
