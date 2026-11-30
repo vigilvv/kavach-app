@@ -4,7 +4,7 @@ import { loadEnv } from "./env.js";
 describe("loadEnv", () => {
   it("boots with an empty environment using defaults", () => {
     const e = loadEnv({});
-    expect(e.PORT).toBe(8080);
+    expect(e.PORT).toBe(3000);
     expect(e.WRITER_MODEL).toBe("claude-haiku-5-5");
     expect(e.ESCALATION_MODEL).toBe("claude-sonnet-5-5");
     expect(e.DECISION_PRIMARY).toBe("cloudflare:@cf/cloudflare/clef");

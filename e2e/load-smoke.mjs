@@ -5,7 +5,7 @@
 // mock AI) gets 20 connections for 10 s. Prints requests/s and latency percentiles.
 import autocannon from "autocannon";
 
-const base = process.env.E2E_BASE_URL ?? "http://localhost:8080";
+const base = process.env.E2E_BASE_URL ?? "http://localhost:3000";
 const boundary = "----kavachload";
 const form = (fields) =>
   Object.entries(fields)

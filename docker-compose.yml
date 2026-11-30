@@ -22,11 +22,11 @@ services:
         required: false
     environment:
       DATABASE_URL: ${DATABASE_URL:-postgres://kavach:kavach@db:5432/kavach}
-      PORT: ${PORT:-8080}
+      PORT: ${PORT:-3000}
       # Shell or .env value; true = offline fake providers (demos/tests without keys).
       MOCK_PROVIDERS: ${MOCK_PROVIDERS:-false}
     ports:
-      - "${PORT:-8080}:${PORT:-8080}"
+      - "${PORT:-3000}:${PORT:-3000}"
     depends_on:
       db:
         condition: service_healthy

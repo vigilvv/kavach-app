@@ -28,7 +28,7 @@ export async function quietPage(page: Page) {
 
 /** One anonymous check through the API (browser-text path), e.g. to have something on /insights. */
 export async function apiCheck(page: Page, text: string) {
-  const base = new URL(page.url() === "about:blank" ? (process.env.E2E_BASE_URL ?? "http://localhost:8080") : page.url()).origin;
+  const base = new URL(page.url() === "about:blank" ? (process.env.E2E_BASE_URL ?? "http://localhost:3000") : page.url()).origin;
   const res = await page.request.post("/api/check", { multipart: { text, uiLang: "en" }, headers: { Origin: base } });
   expect(res.status()).toBe(200);
   return res.json();

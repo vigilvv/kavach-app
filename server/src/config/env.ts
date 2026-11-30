@@ -36,7 +36,7 @@ const withDefault = (def: string) => optionalString.transform((v) => v ?? def);
 
 const EnvSchema = z.object({
   NODE_ENV: withDefault("development"),
-  PORT: int(8080),
+  PORT: int(3000),
   DATABASE_URL: withDefault("postgres://kavach:kavach@localhost:5432/kavach"),
   JWT_SECRET: optionalString,
   DEMO_USERNAME: withDefault("judge"),
