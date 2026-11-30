@@ -77,8 +77,8 @@ const EnvSchema = z.object({
   NEWS_WEB_SEARCH_TOOL: withDefault("web_search_20250305").pipe(z.enum(["web_search_20250305", "web_search_20260209"])),
 
   // Per India day; 0 turns a limit off. Checks: per IP when anonymous, per account when logged in.
-  RATE_LIMIT_ANON_PER_DAY: int(10),
-  RATE_LIMIT_USER_PER_DAY: int(50),
+  RATE_LIMIT_ANON_PER_DAY: int(3), // D-74: 3 free checks a day without login
+  RATE_LIMIT_USER_PER_DAY: int(20), // D-74: 20 a day when logged in
   /** Spoken replies (ElevenLabs) per IP / account per day. */
   RATE_LIMIT_SPEAK_PER_DAY: int(60),
   /** Login + register attempts per IP per hour. */
@@ -86,6 +86,8 @@ const EnvSchema = z.object({
   /** Extra origins allowed to POST to the API (comma-separated), e.g. a separate front-end host. */
   ALLOWED_ORIGINS: optionalString,
   SEED_DEMO_TRENDS: bool(true),
+  /** Load the real checks from the 30 Nov live test run into /insights once (D-73). */
+  SEED_LIVE_SAMPLE: bool(true),
 });
 
 export type Env = z.infer<typeof EnvSchema>;

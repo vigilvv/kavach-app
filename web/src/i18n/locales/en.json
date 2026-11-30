@@ -145,13 +145,7 @@
   "auth.err.invalid": "Please check the username and password rules.",
   "auth.err.rate_limited": "Too many attempts. Please try again in an hour.",
   "auth.err.network": "Couldn't reach Kavach. Please check your connection.",
-  "judge.title": "Hackathon judges",
-  "judge.body": "Use this demo login:",
-  "judge.copy": "Copy",
-  "judge.copied": "Copied",
-  "judge.login": "Log in as judge",
   "judge.fill": "Fill in the judge demo login",
-  "judge.dismiss": "Hide this note",
   "history.title": "My checks",
   "history.subtitle": "Checks you made while logged in. Personal details were removed before saving.",
   "history.empty": "No checks yet. Tap the big button on the home page and describe a call or message.",
@@ -211,5 +205,6 @@
   "insights.voice": "Voice used",
   "insights.error": "Couldn't load insights. Try again in a moment.",
   "insights.privacy": "Only anonymous totals are shown: no stories, names or phone numbers.",
+  "insights.liveSample": "Includes {count} real checks from our live test run on 30 Nov 2026 (real AI and voice providers).",
   "insights.updated": "Updated {time} IST."
 }

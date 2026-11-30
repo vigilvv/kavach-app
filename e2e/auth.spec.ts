@@ -12,8 +12,9 @@ test("wrong password is rejected", async ({ page }) => {
 });
 
 test("@smoke judge one-tap login → My checks → log out; cookie is httpOnly", async ({ page, context }) => {
-  await page.goto("/");
-  await page.getByTestId("judge-login").filter({ visible: true }).click();
+  await page.goto("/login");
+  await page.getByTestId("judge-fill").click();
+  await page.getByTestId("auth-form").getByRole("button", { name: "Log in" }).click();
   const menu = page.getByTestId("user-menu");
   await expect(menu).toBeVisible();
   const cookie = (await context.cookies()).find((c) => c.name === "kavach_session");

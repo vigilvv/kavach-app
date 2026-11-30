@@ -6,7 +6,7 @@ import { memoryStores } from "../testing/memory.js";
 import { buildInsights, type InsightRange, type InsightRows } from "./service.js";
 
 const rows: InsightRows = {
-  totals: { checks: 10, avg_latency: 3210.4, p50_latency: 2900, p90_latency: 6100.6, avg_cost: 0.04567, total_cost: 0.4567 },
+  totals: { checks: 10, live_sample: 2, avg_latency: 3210.4, p50_latency: 2900, p90_latency: 6100.6, avg_cost: 0.04567, total_cost: 0.4567 },
   routes: [
     { route: "opus", n: 3, avg_latency: 9000, avg_cost: 0.9 },
     { route: "fast", n: 7, avg_latency: 2500, avg_cost: 0.02 },
@@ -28,7 +28,7 @@ describe("buildInsights", () => {
   const out = buildInsights("day", rows, "en", new Date("2026-11-29T05:00:00Z"));
 
   it("rounds totals", () => {
-    expect(out.totals).toEqual({ checks: 10, avgLatencyMs: 3210, p50LatencyMs: 2900, p90LatencyMs: 6101, avgCostInr: 0.046, totalCostInr: 0.46 });
+    expect(out.totals).toEqual({ checks: 10, liveSampleChecks: 2, avgLatencyMs: 3210, p50LatencyMs: 2900, p90LatencyMs: 6101, avgCostInr: 0.046, totalCostInr: 0.46 });
   });
 
   it("lists every route in a fixed order with shares, zeros included", () => {
@@ -59,7 +59,7 @@ describe("buildInsights", () => {
   });
 
   it("handles an empty window", () => {
-    const empty = buildInsights("week", { totals: { checks: 0, avg_latency: null, p50_latency: null, p90_latency: null, avg_cost: null, total_cost: null }, routes: [], verdicts: [], languages: [], voice: [], scamTypes: [], series: [], providers: [] }, "en");
+    const empty = buildInsights("week", { totals: { checks: 0, live_sample: 0, avg_latency: null, p50_latency: null, p90_latency: null, avg_cost: null, total_cost: null }, routes: [], verdicts: [], languages: [], voice: [], scamTypes: [], series: [], providers: [] }, "en");
     expect(empty.totals).toMatchObject({ checks: 0, avgLatencyMs: null, totalCostInr: 0 });
     expect(empty.routes.every((r) => r.share === 0)).toBe(true);
   });

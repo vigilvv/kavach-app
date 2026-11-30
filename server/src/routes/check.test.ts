@@ -9,7 +9,7 @@ import { MockDecisionProvider } from "../llm/decision/mock.js";
 import { MockVoiceProvider } from "../voice/providers/mock.js";
 import { VoiceRouter } from "../voice/router.js";
 
-const env = loadEnv({ MOCK_PROVIDERS: "true" });
+const env = loadEnv({ MOCK_PROVIDERS: "true", RATE_LIMIT_ANON_PER_DAY: "0" }) // limits are tested in auth.test.ts;
 const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(64)]);
 
 function app() {

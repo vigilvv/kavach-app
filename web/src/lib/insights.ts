@@ -7,7 +7,7 @@ export interface Insights {
   range: InsightRange;
   timezone: string;
   generatedAt: string;
-  totals: { checks: number; avgLatencyMs: number | null; p50LatencyMs: number | null; p90LatencyMs: number | null; avgCostInr: number | null; totalCostInr: number };
+  totals: { checks: number; liveSampleChecks: number; avgLatencyMs: number | null; p50LatencyMs: number | null; p90LatencyMs: number | null; avgCostInr: number | null; totalCostInr: number };
   routes: Array<{ route: Route; count: number; share: number; avgLatencyMs: number | null; avgCostInr: number | null }>;
   verdicts: Array<{ verdict: "scam" | "likely_scam" | "unclear" | "likely_safe"; count: number; share: number }>;
   languages: Array<{ code: string; count: number; share: number }>;

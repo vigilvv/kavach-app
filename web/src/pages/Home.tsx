@@ -2,7 +2,6 @@ import { motion, useMotionValue, useReducedMotion, AnimatePresence } from "motio
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AskCaption } from "../components/AskCaption";
 import { HowItWorks } from "../components/HowItWorks";
-import { JudgeNote } from "../components/JudgeNote";
 import { Link } from "react-router";
 import { NewsSection } from "../components/NewsSection";
 import { KavachButton, type KavachButtonState } from "../components/KavachButton";
@@ -183,9 +182,7 @@ export function Home() {
             </motion.button>
           )}
         </AnimatePresence>
-        <div className="w-full lg:hidden"><JudgeNote /></div>
       </section>
-      <div className="hidden lg:block"><JudgeNote /></div>
       </div>
 
       <TrendingSection />

@@ -47,6 +47,8 @@ export const checks = pgTable(
     redactedText: text("redacted_text"),
     result: jsonb("result"),
     isSeed: boolean("is_seed").notNull().default(false),
+    /** Real checks from our 30 Nov 2026 live test run, shipped with the app and loaded once (D-73). */
+    isLiveSample: boolean("is_live_sample").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
@@ -142,6 +144,8 @@ export const providerEvents = pgTable(
     outcome: text("outcome").notNull(), // ok | error | timeout | unsupported | failover
     detail: text("detail"),
     latencyMs: integer("latency_ms"),
+    /** From the shipped live-run sample (D-73). */
+    isLiveSample: boolean("is_live_sample").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("provider_events_created_idx").on(t.createdAt)],

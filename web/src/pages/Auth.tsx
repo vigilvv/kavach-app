@@ -69,6 +69,7 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
         {mode === "login" && status?.judgeNote && (
           <button
             type="button"
+            data-testid="judge-fill"
             onClick={() => {
               setUsername(status.judgeNote!.username);
               setPassword(status.judgeNote!.password);

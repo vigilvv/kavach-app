@@ -14,7 +14,7 @@ export async function expectNoHorizontalScroll(page: Page) {
   expect(sw, "page scroll width").toBeLessThanOrEqual(w);
 }
 
-/** Dismiss the judge note / install card so they don't cover buttons on small screens. */
+/** Dismiss the install card so it doesn't cover buttons on small screens. */
 export async function quietPage(page: Page) {
   await page.addInitScript(() => {
     try {

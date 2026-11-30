@@ -6,6 +6,7 @@ import { seedDemoUser, PgUserStore } from "../auth/users.js";
 import { loadEnv } from "../config/env.js";
 import { db, pool } from "../db/client.js";
 import { runMigrations } from "../db/migrate.js";
+import { LIVE_SAMPLE, seedLiveSample } from "../insights/liveSample.js";
 import { queryInsights } from "../insights/service.js";
 import { PgRateLimitStore } from "../limits/rateLimit.js";
 import { PgNewsStore } from "../news/store.js";
@@ -144,6 +145,22 @@ describe("insights and trends SQL", () => {
     const res = await request(app()).get("/api/insights?range=week&lang=hi");
     expect(res.status).toBe(200);
     expect(res.body.series).toHaveLength(7);
+  });
+
+  it("live-run sample loads once, flagged, and insights count it (D-73)", async () => {
+    expect(LIVE_SAMPLE.checks.length).toBe(6);
+    expect(LIVE_SAMPLE.checks.every((c) => c.costInr > 0 && c.latencyMs > 1000)).toBe(true); // real runs, not mock
+    // Same rows, dated now so they fall inside today's window.
+    const now = new Date().toISOString();
+    const data = { checks: LIVE_SAMPLE.checks.map((c) => ({ ...c, createdAt: now })), providerEvents: LIVE_SAMPLE.providerEvents.map((e) => ({ ...e, createdAt: now })) };
+    const before = await queryInsights("day");
+    expect(await seedLiveSample(data)).toBe(6);
+    expect(await seedLiveSample(data)).toBe(0); // runs once
+    const after = await queryInsights("day");
+    expect(after.totals.checks - before.totals.checks).toBe(6);
+    expect(after.totals.live_sample).toBe(6);
+    expect(await count(sql`SELECT count(*) AS n FROM provider_events WHERE is_live_sample`)).toBe(LIVE_SAMPLE.providerEvents.length);
+    expect(await count(sql`SELECT count(*) AS n FROM checks WHERE is_live_sample AND (redacted_text IS NOT NULL OR user_id IS NOT NULL)`)).toBe(0);
   });
 
   it("demo seed fills a year once; insights ignore it, trends include it", async () => {

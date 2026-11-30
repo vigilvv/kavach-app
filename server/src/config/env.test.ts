@@ -17,10 +17,10 @@ describe("loadEnv", () => {
   });
 
   it("parses booleans and numbers", () => {
-    const e = loadEnv({ MOCK_PROVIDERS: "TRUE", ESCALATION_CONFIDENCE: "0.9", RATE_LIMIT_ANON_PER_DAY: "3" });
+    const e = loadEnv({ MOCK_PROVIDERS: "TRUE", ESCALATION_CONFIDENCE: "0.9", RATE_LIMIT_ANON_PER_DAY: "5" });
     expect(e.MOCK_PROVIDERS).toBe(true);
     expect(e.ESCALATION_CONFIDENCE).toBe(0.9);
-    expect(e.RATE_LIMIT_ANON_PER_DAY).toBe(3);
+    expect(e.RATE_LIMIT_ANON_PER_DAY).toBe(5);
   });
 
   it("rejects invalid provider names without echoing values", () => {

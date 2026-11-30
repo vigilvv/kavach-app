@@ -31,8 +31,9 @@ test.describe("@nokeys boot without any keys", () => {
   });
 
   test("judge login works", async ({ page }) => {
-    await page.goto("/");
-    await page.getByTestId("judge-login").filter({ visible: true }).click();
+    await page.goto("/login");
+    await page.getByTestId("judge-fill").click();
+    await page.getByTestId("auth-form").getByRole("button", { name: "Log in" }).click();
     await expect(page.getByTestId("user-menu")).toBeVisible();
   });
 });

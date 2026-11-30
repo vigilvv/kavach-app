@@ -10,7 +10,7 @@ Kavach answers out loud in the language you spoke and shows a card with the warn
 Built for the **Wispr Flow × Scaler "India Runs on Voice"** hackathon. Built hands-free with Wispr Flow.
 
 - **Live demo:** https://kavach-app.elsorlabs.com (being deployed)
-- **Judge login:** `judge` / `Kavach@2026`. There's also a one-tap "Log in as judge" button on the home page.
+- **Judge login:** `judge` / `Kavach@2026`. On the login page, "Fill in the judge demo login" fills it in for you.
 
 ---
 
@@ -59,8 +59,8 @@ For offline demos and tests, `MOCK_PROVIDERS=true` uses deterministic fake provi
 - **This week's scam news:** real Indian scam stories picked daily from Google News, with an AI summary in your language.
   - Major trusted outlets come first.
   - The publisher name is taken from the link you open.
-- **Accounts:** log in to keep a private history of your checks (`/history`). Deleting a check keeps only its anonymous trend count.
-- **Insights page (`/insights`):** checks, average and p90 answer time, ₹ per check, how answers were routed, languages, and provider health. Real checks only.
+- **Accounts:** **3 free checks a day without logging in, 20 a day with an account.** Log in to keep a private history of your checks (`/history`). Deleting a check keeps only its anonymous trend count.
+- **Insights page (`/insights`):** checks, average and p90 answer time, ₹ per check, how answers were routed, languages, and provider health. Real checks only. A fresh install starts with the **6 real checks from our live test run on 30 Nov 2026**, labelled as such on the page.
 - **Installable app (PWA):** works offline for the last news and trends, and shows an install card on phones.
 
 ---
@@ -219,6 +219,7 @@ These choices follow the DPDP Act 2023 principles of purpose limitation and data
 
 ## Demo data
 
+- **Live-run sample:** `/insights` ships with the 6 real checks (and 27 provider calls) from our 30 Nov 2026 live test run: anonymous (no text, no user), flagged `is_live_sample`, loaded once (`SEED_LIVE_SAMPLE=true`) and labelled on the page.
 - **Trend counts:** on first boot Kavach seeds about **118,000 demo checks** over the past year (`SEED_DEMO_TRENDS=true`), so "Scams people are asking about" isn't empty. These rows are flagged `is_seed`, the UI says the counts include demo data, and `/insights` leaves them out.
 - **News:** without an Anthropic key the news section shows labelled **sample** stories. With a key, real stories are picked once a day. That costs about ₹3 per day, because Haiku uses web search.
 

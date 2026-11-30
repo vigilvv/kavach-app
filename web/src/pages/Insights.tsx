@@ -148,6 +148,12 @@ export function Insights() {
             ) : <Nothing />}
           </Card>
 
+          {data.totals.liveSampleChecks > 0 && (
+            <p className="glass rounded-2xl px-5 py-3 text-sm text-slate-300" data-testid="insights-live-sample">
+              {t("insights.liveSample", { count: num(data.totals.liveSampleChecks) })}
+            </p>
+          )}
+
           <p className="text-xs text-slate-400">
             {t("insights.privacy")} {t("insights.updated", { time: new Date(data.generatedAt).toLocaleTimeString(locale, { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" }) })}
           </p>
