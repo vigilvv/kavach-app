@@ -101,6 +101,11 @@ export class NewsService {
     const now = this.deps.now?.() ?? new Date();
     const days = preferType ? 30 : 7;
     let stories = await this.deps.store.recent(new Date(now.getTime() - days * 86_400_000), preferType ? 50 : limit);
+    // A quiet week (or a fresh install with only the seeded stories): top up with older stories.
+    if (stories.length < limit) {
+      const have = new Set(stories.map((s) => s.id));
+      stories = [...stories, ...(await this.deps.store.latest(limit + stories.length)).filter((s) => !have.has(s.id))];
+    }
     if (stories.length === 0) return { items: sampleCards(lang, limit, preferType), sample: true, translated: true };
     if (preferType) stories = [...stories.filter((s) => s.scamType === preferType), ...stories.filter((s) => s.scamType !== preferType)];
     stories = stories.slice(0, limit);

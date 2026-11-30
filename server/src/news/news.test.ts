@@ -177,6 +177,14 @@ describe("daily news job", () => {
     expect(await runNewsJob(deps)).toEqual({ ran: false, reason: "already_ran" }); // 3 attempts used
   });
 
+  it("force picks more stories the same day, ranked after the ones already picked", async () => {
+    const deps = jobDeps();
+    await runNewsJob(deps);
+    expect(await runNewsJob({ ...deps, force: true })).toMatchObject({ ran: true, status: "done", picked: 3 });
+    expect(deps.store.stories.map((s) => s.rank)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(new Set(deps.store.stories.map((s) => s.googleUrl)).size).toBe(6);
+  });
+
   it("does nothing without a configured writer", async () => {
     const writer = Object.assign(new MockNewsWriter(), { configured: false }) as MockNewsWriter;
     expect(await runNewsJob(jobDeps(undefined, writer))).toEqual({ ran: false, reason: "not_configured" });
@@ -214,6 +222,16 @@ describe("news list", () => {
     const bn = await svc.list("bn", 5);
     expect(bn.translated).toBe(false);
     expect(bn.items.every((i) => i.lang === "en")).toBe(true);
+  });
+
+  it("tops up a quiet week with older stories (e.g. seeded news on a fresh install)", async () => {
+    const deps = jobDeps();
+    await runNewsJob(deps);
+    const later = new Date(FIXTURE_NOW.getTime() + 30 * 86_400_000);
+    const svc = new NewsService({ store: deps.store, writer: deps.writer, now: () => later });
+    const en = await svc.list("en", 5);
+    expect(en).toMatchObject({ sample: false });
+    expect(en.items).toHaveLength(3);
   });
 
   it("related news puts stories of the same scam type first; 'new' types carry their own name", async () => {

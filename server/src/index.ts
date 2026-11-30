@@ -6,6 +6,7 @@ import { buildStatus } from "./routes/status.js";
 import { PgUserStore, seedDemoUser } from "./auth/users.js";
 import { PgRateLimitStore } from "./limits/rateLimit.js";
 import { createNews } from "./news/index.js";
+import { seedNews } from "./news/seed.js";
 import { seedLiveSample } from "./insights/liveSample.js";
 import { seedDemoTrends } from "./trends/seed.js";
 
@@ -21,6 +22,11 @@ async function main() {
   if (env.SEED_LIVE_SAMPLE) {
     const n = await seedLiveSample().catch((err: unknown) => (console.warn("[seed] live sample failed:", err instanceof Error ? err.message : err), 0));
     if (n) console.log(`[seed] loaded ${n} real checks from the 30 Nov live test run into /insights`);
+  }
+
+  if (env.SEED_NEWS) {
+    const n = await seedNews().catch((err: unknown) => (console.warn("[seed] news failed:", err instanceof Error ? err.message : err), 0));
+    if (n) console.log(`[seed] loaded ${n} shipped news stories`);
   }
 
   const users = new PgUserStore();

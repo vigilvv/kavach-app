@@ -23,6 +23,7 @@ import { History } from "./pages/History";
 import { detectInitialLanguage, I18nProvider, loadMessages } from "./i18n";
 import { Home } from "./pages/Home";
 import { Insights } from "./pages/Insights";
+import { News } from "./pages/News";
 import { NotFound } from "./pages/NotFound";
 import { Scams } from "./pages/Scams";
 
@@ -36,6 +37,7 @@ const router = createBrowserRouter([
       { path: "/register", element: <AuthPage mode="register" key="register" /> },
       { path: "/history", element: <History /> },
       { path: "/insights", element: <Insights /> },
+      { path: "/news", element: <News /> },
       { path: "*", element: <NotFound /> },
     ],
   },

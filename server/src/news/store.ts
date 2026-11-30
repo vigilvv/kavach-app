@@ -36,6 +36,8 @@ export interface NewsStore {
   finishRun(runDate: string, r: RunResult): Promise<void>;
   /** Stories published since `since`, newest first. */
   recent(since: Date, limit: number): Promise<StoredStory[]>;
+  /** The newest stories whatever their age (tops up a quiet week, e.g. a fresh install with seeded news). */
+  latest(limit: number): Promise<StoredStory[]>;
   insertStories(stories: NewStory[]): Promise<number>;
   translations(ids: number[], lang: LanguageCode): Promise<Map<number, StoryText>>;
   saveTranslations(lang: LanguageCode, texts: Map<number, StoryText>, model: string): Promise<void>;
@@ -69,6 +71,11 @@ export class PgNewsStore implements NewsStore {
       .where(gte(newsStories.publishedAt, since))
       .orderBy(desc(newsStories.runDate), newsStories.rank)
       .limit(limit);
+    return rows.map((r) => ({ ...r, scamType: r.scamType as NewsTypeId, summary: r.summary as StoryText }));
+  }
+
+  async latest(limit: number): Promise<StoredStory[]> {
+    const rows = await db.select().from(newsStories).orderBy(desc(newsStories.runDate), newsStories.rank).limit(limit);
     return rows.map((r) => ({ ...r, scamType: r.scamType as NewsTypeId, summary: r.summary as StoryText }));
   }
 
@@ -124,6 +131,10 @@ export class MemoryNewsStore implements NewsStore {
       .filter((s) => s.publishedAt >= since)
       .sort((a, b) => b.runDate.localeCompare(a.runDate) || a.rank - b.rank)
       .slice(0, limit);
+  }
+
+  async latest(limit: number) {
+    return [...this.stories].sort((a, b) => b.runDate.localeCompare(a.runDate) || a.rank - b.rank).slice(0, limit);
   }
 
   async insertStories(stories: NewStory[]) {

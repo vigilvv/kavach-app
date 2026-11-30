@@ -94,6 +94,8 @@ const EnvSchema = z.object({
   SEED_DEMO_TRENDS: bool(true),
   /** Load the real checks from the 30 Nov live test run into /insights once (D-73). */
   SEED_LIVE_SAMPLE: bool(true),
+  /** Load the news stories shipped in news/seed.json (real stories with translations) on startup. */
+  SEED_NEWS: bool(true),
 });
 
 export type Env = z.infer<typeof EnvSchema>;

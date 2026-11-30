@@ -1,0 +1,490 @@
+{
+  "exportedAt": "2026-11-30T12:15:25.345Z",
+  "stories": [
+    {
+      "runDate": "2026-11-30",
+      "rank": 0,
+      "title": "Targeting Cyber Scam Center Enablers in Southeast Asia",
+      "source": "U.S. Embassy in Singapore (.gov)",
+      "googleUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxObHhnQS03RExsQlp2SzhtbFg1aFlXelNvTVpaeGZaUTlXUmg2Z0dGV1pYUXdlMkUyYzBUdzFsdEJlZDByR1M2a3VRYjM3Y0lOUUlTRVpBbG0ybks0MFE2N2h5VG04ZjJaWjdRT3pUUHpyeTR6WGVXemM1RUVoMU5CS3FLV25hczQ?oc=5",
+      "articleUrl": "https://english.varthabharati.in/karavali/two-people-in-mangaluru-lose-over-rs-7-lakh-in-separate-cyber-fraud-cases-2294519",
+      "imageUrl": "https://assetsen.varthabharati.in/h-upload/2026/11/29/1594174-fraud-vbk.jpg",
+      "scamType": "fake_customer_care",
+      "summary": {
+        "headline": "Fake consumer forum helpline costs elderly man Rs 3.2 lakh",
+        "redFlags": [
+          "Official complaint bodies do not ask for a payment through a link sent by a caller",
+          "A small fee like Rs 5 is used to make the request look harmless",
+          "Someone who finds a helpline online and then gets an unexpected call from a 'helper' may be a scammer"
+        ],
+        "staySafe": [
+          "Do not click payment links or install apps sent by anyone who calls you about a complaint",
+          "File consumer complaints only through official government channels, and ask family to check the process with you",
+          "If money is taken, call 1930 at once and ask your bank to block the accounts",
+          "Report the fraud at cybercrime.gov.in"
+        ],
+        "howItWorked": "The scammer posed as someone helping with a consumer complaint and sent a payment link for a small fee. After the victim paid, the link gave the scammer access that let money be transferred from several accounts without his knowledge.",
+        "newTypeName": "",
+        "whatHappened": "A 67-year-old man in Mangaluru searched online for how to file a National Consumer Forum complaint about a travel company that had not refunded his money. A caller posing as an official asked him to pay Rs 5 as a registration fee, and within a day about Rs 3.23 lakh was moved out of his four bank accounts."
+      },
+      "model": "claude-haiku-5-5",
+      "createdAt": "2026-11-30T03:04:07.210Z",
+      "publishedAt": "2026-11-30T01:07:41.000Z",
+      "translations": {
+        "hi": {
+          "headline": "नकली उपभोक्ता फोरम हेल्पलाइन ने बुज़ुर्ग से 3.2 लाख रुपये ठग लिए",
+          "redFlags": [
+            "सरकारी शिकायत संस्थाएं फोन करने वाले के भेजे लिंक से भुगतान नहीं मांगतीं",
+            "5 रुपये जैसा छोटा शुल्क इसलिए मांगा जाता है ताकि मामला सामान्य लगे",
+            "ऑनलाइन हेल्पलाइन खोजने के बाद अचानक किसी 'सहायक' का फोन आना ठग का संकेत हो सकता है"
+          ],
+          "staySafe": [
+            "शिकायत के बारे में फोन करने वाले किसी भी व्यक्ति का भेजा भुगतान लिंक न खोलें और न कोई ऐप इंस्टॉल करें",
+            "उपभोक्ता शिकायत केवल आधिकारिक सरकारी माध्यमों से ही दर्ज करें, और प्रक्रिया परिवार के किसी सदस्य के साथ जांच लें",
+            "अगर पैसे निकल जाएं तो तुरंत 1930 पर कॉल करें और बैंक से खाते ब्लॉक करने को कहें",
+            "cybercrime.gov.in पर धोखाधड़ी की शिकायत दर्ज करें"
+          ],
+          "howItWorked": "ठग ने खुद को उपभोक्ता शिकायत में मदद करने वाला बताया और छोटे शुल्क के लिए एक भुगतान लिंक भेजा। पीड़ित के भुगतान करने के बाद, उस लिंक से ठग को ऐसी पहुंच मिल गई जिससे उनकी जानकारी के बिना कई खातों से पैसे निकाले जा सके।",
+          "newTypeName": "नकली उपभोक्ता फोरम हेल्पलाइन घोटाला",
+          "whatHappened": "मंगलुरु में 67 वर्षीय एक व्यक्ति ने एक ट्रैवल कंपनी के खिलाफ शिकायत करने के लिए ऑनलाइन खोज की, क्योंकि कंपनी ने उनका पैसा वापस नहीं किया था। एक फोन करने वाले ने खुद को अधिकारी बताकर उनसे 5 रुपये पंजीकरण शुल्क मांगा, और एक ही दिन में उनके चार बैंक खातों से लगभग 3.23 लाख रुपये निकाल लिए गए।"
+        },
+        "bn": {
+          "headline": "ভুয়া গ্রাহক ফোরাম হেল্পলাইন এক বয়স্ক ব্যক্তির ৩.২ লাখ টাকা খরচ করিয়ে দিল",
+          "redFlags": [
+            "সরকারি অভিযোগ সংস্থা ফোনে পাঠানো লিংকের মাধ্যমে পেমেন্ট চায় না",
+            "৫ টাকার মতো ছোট ফি দিয়ে অনুরোধটিকে নিরীহ দেখানো হয়",
+            "অনলাইনে হেল্পলাইন খুঁজে পাওয়ার পর কোনো অপ্রত্যাশিত ফোন এলে, যিনি 'সাহায্য' করছেন বলছেন তিনি প্রতারক হতে পারেন"
+          ],
+          "staySafe": [
+            "অভিযোগ নিয়ে ফোন করা কারও পাঠানো পেমেন্ট লিংকে ক্লিক করবেন না বা অ্যাপ ইনস্টল করবেন না",
+            "শুধু সরকারি স্বীকৃত মাধ্যমেই গ্রাহক অভিযোগ দায়ের করুন এবং প্রক্রিয়াটি পরিবারের কারও সঙ্গে যাচাই করুন",
+            "টাকা চুরি হলে অবিলম্বে ১৯৩০ নম্বরে ফোন করুন এবং ব্যাংককে অ্যাকাউন্ট বন্ধ করতে বলুন",
+            "cybercrime.gov.in-এ প্রতারণার অভিযোগ জানান"
+          ],
+          "howItWorked": "প্রতারক গ্রাহক অভিযোগে সাহায্যকারী সেজে একটি ছোট ফি-এর জন্য পেমেন্ট লিংক পাঠায়। ভুক্তভোগী টাকা দেওয়ার পর লিংকটি প্রতারকদের এমন সুযোগ দেয় যাতে তাঁর জানা ছাড়াই কয়েকটি অ্যাকাউন্ট থেকে টাকা সরানো যায়।",
+          "newTypeName": "",
+          "whatHappened": "মাঙ্গালুরুর ৬৭ বছর বয়সী এক ব্যক্তি একটি ভ্রমণ সংস্থার বিরুদ্ধে অভিযোগ করতে চেয়েছিলেন, যারা তাঁর টাকা ফেরত দেয়নি। তিনি অনলাইনে জাতীয় গ্রাহক ফোরামে অভিযোগ দায়েরের উপায় খুঁজছিলেন। একজন সরকারি কর্মকর্তা সেজে এক ফোনকারী তাঁর কাছে নিবন্ধন ফি হিসেবে ৫ টাকা চায়। এক দিনের মধ্যে তাঁর চারটি ব্যাংক অ্যাকাউন্ট থেকে প্রায় ৩.২৩ লাখ টাকা সরিয়ে নেওয়া হয়।"
+        },
+        "gu": {
+          "headline": "નકલી ગ્રાહક ફોરમ હેલ્પલાઇન એક વૃદ્ધ વ્યક્તિને 3.2 લાખ રૂપિયામાં પડી",
+          "redFlags": [
+            "સરકારી ફરિયાદ વિભાગો કૉલ કરનાર પાસેથી મોકલેલી લિંક દ્વારા ચુકવણી માગતા નથી",
+            "5 રૂપિયા જેવી નાની ફી વિનંતીને હાનિકારક બતાવવા માટે વપરાય છે",
+            "ઓનલાઇન હેલ્પલાઇન શોધ્યા પછી અચાનક 'મદદગાર'નો કૉલ આવે તો તે ઠગ હોઈ શકે"
+          ],
+          "staySafe": [
+            "ફરિયાદ વિશે કૉલ કરનાર કોઈ પણ વ્યક્તિએ મોકલેલી પેમેન્ટ લિંક ક્લિક કરશો નહીં કે એપ ઇન્સ્ટૉલ કરશો નહીં",
+            "ગ્રાહક ફરિયાદ ફક્ત સરકારી અધિકૃત ચૅનલ દ્વારા જ કરો, અને પ્રક્રિયા પરિવારના સભ્ય સાથે તપાસો",
+            "પૈસા ઉપડી જાય તો તરત 1930 પર કૉલ કરો અને બૅંકને ખાતું બ્લૉક કરવા કહો",
+            "cybercrime.gov.in પર છેતરપિંડીની જાણ કરો"
+          ],
+          "howItWorked": "ઠગે પોતાને ગ્રાહક ફરિયાદમાં મદદ કરનાર ગણાવ્યો અને નાની ફી માટે એક પેમેન્ટ લિંક મોકલી. પીડિતે ચુકવણી કરી કે તરત લિંકથી ઠગને એવો પ્રવેશ મળ્યો કે જેનાથી તેમની જાણ વગર અનેક ખાતામાંથી પૈસા ટ્રાન્સફર થઈ શક્યા.",
+          "newTypeName": "નકલી ગ્રાહક ફરિયાદ મદદ છેતરપિંડી",
+          "whatHappened": "મેંગલુરુના 67 વર્ષના એક વ્યક્તિએ ટ્રાવેલ કંપની સામે ફરિયાદ કરવા ઓનલાઇન શોધ કરી, કારણ કે કંપનીએ તેમના પૈસા પાછા આપ્યા ન હતા. એક કૉલરે પોતાને અધિકારી ગણાવીને 5 રૂપિયા નોંધણી ફી માગી, અને એક જ દિવસમાં તેમના ચાર બૅંક ખાતામાંથી લગભગ 3.23 લાખ રૂપિયા ઉપડી ગયા."
+        },
+        "ml": {
+          "headline": "വ്യാജ ഉപഭോക്തൃ ഫോറം ഹെൽപ്‌ലൈൻ; വയോധികന് 3.2 ലക്ഷം രൂപ നഷ്ടം",
+          "redFlags": [
+            "ഔദ്യോഗിക പരാതി സംവിധാനങ്ങൾ ഫോൺ വിളിക്കുന്നവർ അയയ്ക്കുന്ന ലിങ്ക് വഴി പണം ആവശ്യപ്പെടില്ല",
+            "5 രൂപ പോലുള്ള ചെറിയ ഫീസ് അപകടമില്ലാത്തതായി തോന്നിക്കാനാണ് ഉപയോഗിക്കുന്നത്",
+            "ഓൺലൈനിൽ ഹെൽപ്‌ലൈൻ കണ്ടെത്തിയ ശേഷം 'സഹായി' എന്ന് പറഞ്ഞ് അപ്രതീക്ഷിത കോൾ വരുന്നത് തട്ടിപ്പാകാം"
+          ],
+          "staySafe": [
+            "പരാതിയെക്കുറിച്ച് വിളിക്കുന്ന ആരുടെയും പേയ്‌മെന്റ് ലിങ്കുകൾ ക്ലിക്ക് ചെയ്യരുത്; ആപ്പുകൾ ഇൻസ്റ്റാൾ ചെയ്യരുത്",
+            "ഔദ്യോഗിക സർക്കാർ മാർഗങ്ങളിലൂടെ മാത്രം ഉപഭോക്തൃ പരാതി നൽകുക; നടപടിക്രമം കുടുംബാംഗങ്ങളുമായി ഒരുമിച്ച് പരിശോധിക്കുക",
+            "പണം നഷ്ടപ്പെട്ടാൽ ഉടൻ 1930 (ഹെൽപ്‌ലൈൻ) വിളിക്കുക; അക്കൗണ്ടുകൾ മരവിപ്പിക്കാൻ ബാങ്കിനോട് ആവശ്യപ്പെടുക",
+            "cybercrime.gov.in ൽ തട്ടിപ്പ് റിപ്പോർട്ട് ചെയ്യുക"
+          ],
+          "howItWorked": "പരാതിയിൽ സഹായിക്കുന്ന ആളായി നടിച്ച തട്ടിപ്പുകാരൻ ചെറിയ ഫീസിനായി ഒരു പേയ്‌മെന്റ് ലിങ്ക് അയച്ചു. ഇര പണം അടച്ചതോടെ, ലിങ്ക് വഴി തട്ടിപ്പുകാരന് പ്രവേശനം ലഭിച്ചു, അതുവഴി അദ്ദേഹം അറിയാതെ പല അക്കൗണ്ടുകളിൽ നിന്നും പണം മാറ്റി.",
+          "newTypeName": "",
+          "whatHappened": "മംഗളൂരുവിലെ 67 വയസ്സുള്ള ഒരാൾ, തന്റെ പണം തിരികെ നൽകാത്ത ഒരു യാത്രാ കമ്പനിക്കെതിരെ ദേശീയ ഉപഭോക്തൃ ഫോറത്തിൽ പരാതി നൽകുന്നത് എങ്ങനെയെന്ന് ഓൺലൈനിൽ തിരഞ്ഞു. ഔദ്യോഗിക ആളാണെന്ന് നടിച്ച ഒരാൾ വിളിച്ച് 5 രൂപ രജിസ്ട്രേഷൻ ഫീസ് അടയ്ക്കാൻ ആവശ്യപ്പെട്ടു. ഒരു ദിവസത്തിനുള്ളിൽ അദ്ദേഹത്തിന്റെ നാല് ബാങ്ക് അക്കൗണ്ടുകളിൽ നിന്നായി ഏകദേശം 3.23 ലക്ഷം രൂപ മാറ്റപ്പെട്ടു."
+        },
+        "or": {
+          "headline": "ନକଲି ଉପଭୋକ୍ତା ମଞ୍ଚ ହେଲପଲାଇନ୍ ବୃଦ୍ଧଙ୍କୁ ୩.୨ ଲକ୍ଷ ଟଙ୍କା ହରାଇଲା",
+          "redFlags": [
+            "ସରକାରୀ ଅଭିଯୋଗ ସଂସ୍ଥା କେବେ ହେଲେ କଲ୍ କରି ଲିଙ୍କ୍ ଦେଇ ପେମେଣ୍ଟ ମାଗେ ନାହିଁ",
+            "ସାମାନ୍ୟ ଶୁଳ୍କ ଯେପରି ୫ ଟଙ୍କା ଦେଖାଇ ଅନୁରୋଧକୁ ନିରୀହ ଲାଗେ",
+            "ଅନଲାଇନରେ ହେଲପଲାଇନ୍ ଖୋଜିବା ପରେ ଅପ୍ରତ୍ୟାଶିତ କଲ୍ ଆସିଲେ ସାବଧାନ ରୁହନ୍ତୁ"
+          ],
+          "staySafe": [
+            "ଅଭିଯୋଗ ପାଇଁ କଲ୍ କରୁଥିବା କାହାର ପଠାଇଥିବା ପେମେଣ୍ଟ ଲିଙ୍କ୍ ବା ଆପ୍ କେବେ କ୍ଲିକ୍ ବା ଇନଷ୍ଟଲ୍ କରନ୍ତୁ ନାହିଁ",
+            "କେବଳ ସରକାରୀ ସରକାରୀ ମାଧ୍ୟମରେ ଉପଭୋକ୍ତା ଅଭିଯୋଗ ଦାଖଲ କରନ୍ତୁ, ଏବଂ ପରିବାର ସଦସ୍ୟଙ୍କୁ ସଙ୍ଗେ ନେଇ ପ୍ରକ୍ରିୟା ଯାଞ୍ଚ କରନ୍ତୁ",
+            "ଟଙ୍କା ଗଲେ ତୁରନ୍ତ ୧୯୩୦ (1930) କୁ କଲ୍ କରି ବ୍ୟାଙ୍କକୁ ଖାତା ବ୍ଲକ୍ କରିବାକୁ କୁହନ୍ତୁ",
+            "cybercrime.gov.in ରେ ପ୍ରତାରଣା ରିପୋର୍ଟ କରନ୍ତୁ"
+          ],
+          "howItWorked": "ଠକ ଉପଭୋକ୍ତା ଅଭିଯୋଗରେ ସାହାଯ୍ୟକାରୀ ସାଜି ଛୋଟ ଶୁଳ୍କ ପାଇଁ ଏକ ପେମେଣ୍ଟ ଲିଙ୍କ୍ ପଠାଇଲା। ପୀଡ଼ିତ ଟଙ୍କା ଦେବା ପରେ, ଲିଙ୍କ୍ ଠକକୁ ଏପରି ପ୍ରବେଶ ଦେଲା ଯାହାଦ୍ୱାରା ତାଙ୍କ ଅଜାଣତରେ ଅନେକ ଖାତାରୁ ଟଙ୍କା ସ୍ଥାନାନ୍ତରିତ ହେଲା।",
+          "newTypeName": "",
+          "whatHappened": "ମଙ୍ଗଳୁରୁର ଜଣେ ୬୭ ବର୍ଷୀୟ ବ୍ୟକ୍ତି ଏକ ଭ୍ରମଣ କମ୍ପାନୀ ବିରୁଦ୍ଧରେ ଅଭିଯୋଗ କରିବାକୁ ଅନଲାଇନରେ ଖୋଜିଥିଲେ, କାରଣ କମ୍ପାନୀ ତାଙ୍କ ଟଙ୍କା ଫେରାଇ ନ ଥିଲା। ଜଣେ ସରକାରୀ ଅଧିକାରୀ ସାଜିଥିବା ଲୋକ ତାଙ୍କୁ ପଞ୍ଜୀକରଣ ଶୁଳ୍କ ଭାବେ ୫ ଟଙ୍କା ଦେବାକୁ କହିଲେ, ଏବଂ ଗୋଟିଏ ଦିନ ମଧ୍ୟରେ ତାଙ୍କ ଚାରିଟି ବ୍ୟାଙ୍କ ଖାତାରୁ ପ୍ରାୟ ୩.୨୩ ଲକ୍ଷ ଟଙ୍କା ଅନ୍ୟ ଖାତାକୁ ଚାଲିଗଲା।"
+        },
+        "as": {
+          "headline": "নকল গ্ৰাহক ফোৰামৰ হেল্পলাইনে বয়স্ক এজনৰ পৰা ৩.২ লাখ টকা লুটিলে",
+          "redFlags": [
+            "সৰকাৰী অভিযোগ কৰ্তৃপক্ষে কোনো ফোনকৰাৰ জৰিয়তে পঠোৱা লিংকৰ মাধ্যমে পেমেণ্ট নিবলৈ নকয়",
+            "৫ টকাৰ দৰে সৰু মাচুল দিয়া হয় যাতে অনুৰোধটো নিৰ্দোষ যেন লাগে",
+            "অনলাইনত হেল্পলাইন বিচাৰি পাই পিছত কোনো 'সহায়ক'ৰ অপ্ৰত্যাশিত ফোন পালে সেয়া প্ৰতাৰণা হ'ব পাৰে"
+          ],
+          "staySafe": [
+            "অভিযোগৰ বিষয়ে ফোন কৰা কাৰো পঠোৱা পেমেণ্ট লিংক ক্লিক নকৰিব বা এপ্ ইনষ্টল নকৰিব",
+            "সৰকাৰী জৰিয়তেহে গ্ৰাহক অভিযোগ দাখিল কৰক, আৰু প্ৰক্ৰিয়াটো পৰিয়ালৰ সদস্যক দেখুৱাই পৰীক্ষা কৰক",
+            "টকা উঠি গ'লে তৎক্ষণাৎ ১৯৩০ নম্বৰত ফোন কৰক আৰু বেংকক একাউণ্ট বন্ধ কৰিবলৈ কওক",
+            "cybercrime.gov.in ত প্ৰতাৰণাৰ প্ৰতিবেদন দিয়ক"
+          ],
+          "howItWorked": "প্ৰতাৰকে অভিযোগ সহায়ক বুলি ভাওঁ দি এটা সৰু মাচুলৰ বাবে পেমেণ্ট লিংক পঠিয়াইছিল। পীড়িত ব্যক্তিয়ে টকা দিয়াৰ পিছত, লিংকটোৱে প্ৰতাৰকক এনে সুবিধা দিলে যাৰ দ্বাৰা তেওঁৰ অজ্ঞাতে কেইবাটাও একাউণ্টৰ পৰা টকা স্থানান্তৰ কৰিব পৰা গ'ল।",
+          "newTypeName": "",
+          "whatHappened": "মাংগালুৰুৰ ৬৭ বছৰীয়া এজন ব্যক্তিয়ে এটা ভ্ৰমণ কোম্পানীৰ বিৰুদ্ধে অভিযোগ কৰিবলৈ অনলাইনত বিচাৰিছিল, কাৰণ তেওঁৰ টকা ঘূৰাই দিয়া হোৱা নাছিল। সৰকাৰী লোক বুলি ভাওঁৱা এজন ব্যক্তিয়ে তেওঁক ৫ টকা পঞ্জীয়ন মাচুল দিবলৈ কয়, আৰু এদিনৰ ভিতৰতে তেওঁৰ চাৰিটা বেংক একাউণ্টৰ পৰা প্ৰায় ৩.২৩ লাখ টকা উঠি গ'ল।"
+        }
+      }
+    },
+    {
+      "runDate": "2026-11-30",
+      "rank": 1,
+      "title": "Cops recover Rs 47L for sr citizen trapped in ‘digital arrest’",
+      "source": "Mumbai Mirror",
+      "googleUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRlVlN0hBREpSSGRuQzNvdFRnNC1uQ3VxX0JIazlweVQ2NVZ4eUNoQkcycDBaSUh5UDBjcUZTNFlNU2JFSE11Tm9HZ3Z2QU9UV2xPOTJPa0xEbVZYZXVvZGJ4OEpCN3BxS2RwUkZJdWw5cno2R3VUY1pKckFGT2dsVU1jS0JtS25kWlhnTVE3VGttTVdreEtDUG94aU5xcFJzZUlUbTdMTQ?oc=5",
+      "articleUrl": "https://the420.in/retired-railway-worker-in-patna-loses-rs-6-44-lakh-in-life-certificate-cyber-scam/",
+      "imageUrl": "https://the420.in/wp-content/uploads/2026/11/Dnnfnfjf.jpeg",
+      "scamType": "fake_customer_care",
+      "summary": {
+        "headline": "Fake life certificate helper drains retired railway worker's bank account",
+        "redFlags": [
+          "Pension and life certificate help should come only from the bank, the pension office or official channels",
+          "A number found on Facebook or an ad is not an official helpline",
+          "Any link or APK file sent to install an app for a certificate is a warning sign"
+        ],
+        "staySafe": [
+          "Submit your life certificate only through your bank branch, official pension portal or verified government channels",
+          "Never download APK files or apps sent by a stranger, even if they claim to help with pension papers",
+          "If money goes missing, call 1930 immediately and ask the bank to freeze the account",
+          "Report the fraud at cybercrime.gov.in"
+        ],
+        "howItWorked": "The number looked like it belonged to an official or authorised helper for life certificates. Reports say the victim was also led to download an APK file, a risky app file from outside the official app store, which let the scammers get into his account.",
+        "newTypeName": "",
+        "whatHappened": "A retired railway worker in Patna lost Rs 6,44,974 after he called a phone number he found on Facebook for help submitting his life certificate for pension. Money was taken from his bank account in five instalments soon after he followed the caller's instructions."
+      },
+      "model": "claude-haiku-5-5",
+      "createdAt": "2026-11-30T03:04:07.210Z",
+      "publishedAt": "2026-11-29T22:30:00.000Z",
+      "translations": {
+        "hi": {
+          "headline": "नकली जीवन प्रमाण पत्र सहायक ने सेवानिवृत्त रेलवे कर्मचारी का बैंक खाता खाली कर दिया",
+          "redFlags": [
+            "पेंशन और जीवन प्रमाण पत्र में मदद केवल बैंक, पेंशन कार्यालय या आधिकारिक माध्यमों से ही मिलनी चाहिए",
+            "फेसबुक या विज्ञापन पर मिला नंबर आधिकारिक हेल्पलाइन नहीं होता",
+            "प्रमाण पत्र के लिए ऐप इंस्टॉल कराने हेतु भेजा गया कोई भी लिंक या APK फाइल खतरे का संकेत है"
+          ],
+          "staySafe": [
+            "जीवन प्रमाण पत्र केवल अपनी बैंक शाखा, आधिकारिक पेंशन पोर्टल या सत्यापित सरकारी माध्यम से ही जमा करें",
+            "किसी अजनबी द्वारा भेजी APK फाइल या ऐप कभी डाउनलोड न करें, भले ही वह पेंशन के कागज़ात में मदद का दावा करे",
+            "अगर पैसे गायब हों तो तुरंत 1930 पर कॉल करें और बैंक से खाता फ्रीज़ करने को कहें",
+            "cybercrime.gov.in पर धोखाधड़ी की शिकायत दर्ज करें"
+          ],
+          "howItWorked": "वह नंबर किसी अधिकारी या जीवन प्रमाण पत्र के अधिकृत सहायक जैसा लगता था। रिपोर्टों के अनुसार पीड़ित को एक APK फाइल डाउनलोड करने के लिए भी कहा गया, यानी आधिकारिक ऐप स्टोर के बाहर से मिली एक जोखिमभरी ऐप फाइल, जिससे ठगों को उनके खाते तक पहुंच मिल गई।",
+          "newTypeName": "नकली जीवन प्रमाण पत्र सहायक घोटाला",
+          "whatHappened": "पटना में एक सेवानिवृत्त रेलवे कर्मचारी ने पेंशन के लिए जीवन प्रमाण पत्र जमा करने में मदद हेतु फेसबुक पर मिला एक फोन नंबर मिलाया। फोन करने वाले के निर्देशों का पालन करने के बाद कुछ ही समय में उनके बैंक खाते से 6,44,974 रुपये पांच किस्तों में निकाल लिए गए।"
+        },
+        "bn": {
+          "headline": "ভুয়া জীবন প্রমাণপত্র সহায়ক পাটনার অবসরপ্রাপ্ত রেলকর্মীর ব্যাংক অ্যাকাউন্ট খালি করে দিল",
+          "redFlags": [
+            "পেনশন ও জীবন প্রমাণপত্রের সাহায্য শুধু ব্যাংক, পেনশন দপ্তর বা সরকারি মাধ্যম থেকেই আসা উচিত",
+            "ফেসবুক বা বিজ্ঞাপনে পাওয়া নম্বর কোনো সরকারি হেল্পলাইন নয়",
+            "প্রমাণপত্রের জন্য অ্যাপ ইনস্টল করতে পাঠানো যে কোনো লিংক বা APK ফাইল সতর্কতার লক্ষণ"
+          ],
+          "staySafe": [
+            "শুধু আপনার ব্যাংক শাখা, সরকারি পেনশন পোর্টাল বা যাচাইকৃত সরকারি মাধ্যমেই জীবন প্রমাণপত্র জমা দিন",
+            "পেনশনের কাগজপত্রে সাহায্যের কথা বলে অচেনা কারও পাঠানো APK ফাইল বা অ্যাপ কখনও ডাউনলোড করবেন না",
+            "টাকা হারিয়ে গেলে অবিলম্বে ১৯৩০ নম্বরে ফোন করুন এবং ব্যাংককে অ্যাকাউন্ট জমা রাখতে বলুন",
+            "cybercrime.gov.in-এ প্রতারণার অভিযোগ জানান"
+          ],
+          "howItWorked": "নম্বরটি কোনো সরকারি কর্মকর্তা বা অনুমোদিত জীবন প্রমাণপত্র সহায়কের বলে মনে হয়েছিল। প্রতিবেদন অনুযায়ী, ভুক্তভোগীকে একটি APK ফাইল ডাউনলোড করতে বলা হয়, অর্থাৎ অফিসিয়াল অ্যাপ স্টোরের বাইরের একটি ঝুঁকিপূর্ণ অ্যাপ ফাইল, যা দিয়ে প্রতারকরা তাঁর অ্যাকাউন্টে ঢুকে পড়ে।",
+          "newTypeName": "",
+          "whatHappened": "পাটনার এক অবসরপ্রাপ্ত রেলকর্মী পেনশনের জন্য জীবন প্রমাণপত্র জমা দিতে সাহায্য পাওয়ার আশায় ফেসবুকে পাওয়া একটি ফোন নম্বরে কল করেন। ফোনকারীর নির্দেশ মেনে চলার পর তাঁর ব্যাংক অ্যাকাউন্ট থেকে পাঁচ কিস্তিতে মোট ৬,৪৪,৯৭৪ টাকা সরিয়ে নেওয়া হয়।"
+        },
+        "gu": {
+          "headline": "નકલી લાઇફ સર્ટિફિકેટ મદદગાર નિવૃત્ત રેલવે કર્મચારીનું બૅંક ખાતું ખાલી કરી ગયો",
+          "redFlags": [
+            "પેન્શન અને લાઇફ સર્ટિફિકેટની મદદ ફક્ત બૅંક, પેન્શન કચેરી કે સત્તાવાર ચૅનલ પાસેથી જ મળવી જોઈએ",
+            "ફેસબુક કે જાહેરાતમાં મળેલો નંબર સત્તાવાર હેલ્પલાઇન નથી",
+            "સર્ટિફિકેટ માટે એપ ઇન્સ્ટૉલ કરવા મોકલેલી કોઈ પણ લિંક કે APK ફાઇલ ચેતવણીનો સંકેત છે"
+          ],
+          "staySafe": [
+            "તમારું લાઇફ સર્ટિફિકેટ ફક્ત બૅંક શાખા, સત્તાવાર પેન્શન પોર્ટલ કે ચકાસાયેલી સરકારી ચૅનલ દ્વારા જ સબમિટ કરો",
+            "પેન્શનના કાગળોમાં મદદ માટે કોઈ અજાણ્યા વ્યક્તિએ મોકલેલી APK ફાઇલ કે એપ ક્યારેય ડાઉનલોડ કરશો નહીં",
+            "પૈસા ગુમ થાય તો તરત 1930 પર કૉલ કરો અને બૅંકને ખાતું ફ્રીઝ કરવા કહો",
+            "cybercrime.gov.in પર છેતરપિંડીની જાણ કરો"
+          ],
+          "howItWorked": "આ નંબર કોઈ અધિકારી કે અધિકૃત લાઇફ સર્ટિફિકેટ મદદગારનો હોય તેવો લાગતો હતો. અહેવાલો કહે છે કે પીડિતને APK ફાઇલ ડાઉનલોડ કરવા પણ કહેવામાં આવ્યું, જે સત્તાવાર એપ સ્ટોર બહારની જોખમી એપ ફાઇલ છે અને તેના દ્વારા ઠગોને તેમના ખાતામાં પ્રવેશ મળ્યો.",
+          "newTypeName": "નકલી લાઇફ સર્ટિફિકેટ છેતરપિંડી",
+          "whatHappened": "પટનાના એક નિવૃત્ત રેલવે કર્મચારીએ પેન્શન માટે લાઇફ સર્ટિફિકેટ સબમિટ કરવામાં મદદ માટે ફેસબુક પર મળેલા ફોન નંબર પર કૉલ કર્યો. કૉલરની સૂચના પ્રમાણે કામ કર્યા પછી તરત તેમના બૅંક ખાતામાંથી પાંચ હપ્તામાં કુલ 6,44,974 રૂપિયા ઉપડી ગયા."
+        },
+        "ml": {
+          "headline": "വ്യാജ ലൈഫ് സർട്ടിഫിക്കറ്റ് സഹായി; റിട്ടയേർഡ് റെയിൽവേ ജീവനക്കാരന്റെ ബാങ്ക് അക്കൗണ്ട് കാലിയായി",
+          "redFlags": [
+            "പെൻഷൻ, ലൈഫ് സർട്ടിഫിക്കറ്റ് സഹായം ബാങ്ക്, പെൻഷൻ ഓഫീസ് അല്ലെങ്കിൽ ഔദ്യോഗിക മാർഗങ്ങളിൽ നിന്ന് മാത്രമേ ലഭിക്കൂ",
+            "ഫേസ്ബുക്കിലോ പരസ്യത്തിലോ കണ്ട നമ്പർ ഔദ്യോഗിക ഹെൽപ്‌ലൈൻ അല്ല",
+            "സർട്ടിഫിക്കറ്റിനായി ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യാൻ അയയ്ക്കുന്ന ഏത് ലിങ്കോ APK ഫയലോ അപകട സൂചനയാണ്"
+          ],
+          "staySafe": [
+            "ലൈഫ് സർട്ടിഫിക്കറ്റ് നിങ്ങളുടെ ബാങ്ക് ശാഖ, ഔദ്യോഗിക പെൻഷൻ പോർട്ടൽ അല്ലെങ്കിൽ പരിശോധിച്ച സർക്കാർ മാർഗങ്ങൾ വഴി മാത്രം സമർപ്പിക്കുക",
+            "പെൻഷൻ രേഖകളിൽ സഹായിക്കാമെന്ന് പറഞ്ഞ് അപരിചിതർ അയയ്ക്കുന്ന APK ഫയലുകളോ ആപ്പുകളോ ഒരിക്കലും ഡൗൺലോഡ് ചെയ്യരുത്",
+            "പണം നഷ്ടപ്പെട്ടാൽ ഉടൻ 1930 (ഹെൽപ്‌ലൈൻ) വിളിച്ച് അക്കൗണ്ട് മരവിപ്പിക്കാൻ ബാങ്കിനോട് ആവശ്യപ്പെടുക",
+            "cybercrime.gov.in ൽ തട്ടിപ്പ് റിപ്പോർട്ട് ചെയ്യുക"
+          ],
+          "howItWorked": "ആ നമ്പർ ലൈഫ് സർട്ടിഫിക്കറ്റിനായുള്ള ഔദ്യോഗിക ഉദ്യോഗസ്ഥന്റേതോ അംഗീകൃത സഹായിയുടേതോ ആണെന്ന് തോന്നിച്ചു. ഇരയെ ഒരു APK ഫയൽ (ഔദ്യോഗിക ആപ്പ് സ്റ്റോറിന് പുറത്തുനിന്നുള്ള അപകടകരമായ ആപ്പ് ഫയൽ) ഡൗൺലോഡ് ചെയ്യാൻ പ്രേരിപ്പിച്ചു, ഇതുവഴി തട്ടിപ്പുകാർക്ക് അക്കൗണ്ടിൽ കടക്കാനായി.",
+          "newTypeName": "",
+          "whatHappened": "പട്ന സ്വദേശിയായ റിട്ടയേർഡ് റെയിൽവേ ജീവനക്കാരൻ, പെൻഷനായി ലൈഫ് സർട്ടിഫിക്കറ്റ് സമർപ്പിക്കാൻ സഹായം തേടി ഫേസ്ബുക്കിൽ കണ്ട ഒരു ഫോൺ നമ്പറിൽ വിളിച്ചു. വിളിച്ചയാളുടെ നിർദേശങ്ങൾ പാലിച്ചതിന് ശേഷം അഞ്ച് തവണകളായി 6,44,974 രൂപ അദ്ദേഹത്തിന്റെ അക്കൗണ്ടിൽ നിന്ന് നഷ്ടപ്പെട്ടു."
+        },
+        "or": {
+          "headline": "ନକଲି ଜୀବନ ପ୍ରମାଣପତ୍ର ସାହାଯ୍ୟକାରୀ ଅବସରପ୍ରାପ୍ତ ରେଳ କର୍ମଚାରୀଙ୍କ ବ୍ୟାଙ୍କ ଖାତା ଖାଲି କଲା",
+          "redFlags": [
+            "ପେନସନ ଓ ଜୀବନ ପ୍ରମାଣପତ୍ର ସାହାଯ୍ୟ କେବଳ ବ୍ୟାଙ୍କ, ପେନସନ ଦପ୍ତର ବା ସରକାରୀ ମାଧ୍ୟମରୁ ଆସିବା ଉଚିତ",
+            "ଫେସବୁକ୍ ବା ବିଜ୍ଞାପନରେ ମିଳିଥିବା ନମ୍ବର ସରକାରୀ ହେଲପଲାଇନ୍ ନୁହେଁ",
+            "ପ୍ରମାଣପତ୍ର ପାଇଁ ଆପ୍ ଇନଷ୍ଟଲ୍ କରିବାକୁ ପଠାଯାଇଥିବା କୌଣସି ଲିଙ୍କ୍ ବା APK ଫାଇଲ୍ ବିପଦର ସଙ୍କେତ"
+          ],
+          "staySafe": [
+            "ଆପଣଙ୍କ ଜୀବନ ପ୍ରମାଣପତ୍ର କେବଳ ବ୍ୟାଙ୍କ ଶାଖା, ସରକାରୀ ପେନସନ ପୋର୍ଟାଲ୍ ବା ଯାଞ୍ଚ ହୋଇଥିବା ସରକାରୀ ମାଧ୍ୟମରେ ଦାଖଲ କରନ୍ତୁ",
+            "ପେନସନ କାଗଜପତ୍ରରେ ସାହାଯ୍ୟ ପାଇଁ ଅପରିଚିତ ଲୋକ ପଠାଯାଇଥିବା APK ଫାଇଲ୍ ବା ଆପ୍ କେବେ ଡାଉନଲୋଡ୍ କରନ୍ତୁ ନାହିଁ",
+            "ଟଙ୍କା ହଜିଗଲେ ତୁରନ୍ତ ୧୯୩୦ (1930) କୁ କଲ୍ କରନ୍ତୁ ଏବଂ ବ୍ୟାଙ୍କକୁ ଖାତା ଫ୍ରିଜ୍ କରିବାକୁ କୁହନ୍ତୁ",
+            "cybercrime.gov.in ରେ ପ୍ରତାରଣା ରିପୋର୍ଟ କରନ୍ତୁ"
+          ],
+          "howItWorked": "ନମ୍ବରଟି ଜୀବନ ପ୍ରମାଣପତ୍ର ପାଇଁ ଅଧିକୃତ ସରକାରୀ ସାହାଯ୍ୟକାରୀଙ୍କ ପରି ମନେ ହେଉଥିଲା। ରିପୋର୍ଟ ଅନୁସାରେ ପୀଡ଼ିତଙ୍କୁ ଏକ APK ଫାଇଲ୍ (ଅଫିସିଆଲ୍ ଆପ୍ ଷ୍ଟୋର୍ ବାହାରୁ ଆସୁଥିବା ବିପଜ୍ଜନକ ଆପ୍ ଫାଇଲ୍) ଡାଉନଲୋଡ୍ କରିବାକୁ କୁହାଯାଇଥିଲା, ଯାହା ଠକମାନଙ୍କୁ ତାଙ୍କ ଖାତାରେ ପ୍ରବେଶ ଦେଲା।",
+          "newTypeName": "",
+          "whatHappened": "ପାଟନାର ଜଣେ ଅବସରପ୍ରାପ୍ତ ରେଳ କର୍ମଚାରୀ ପେନସନ ପାଇଁ ଜୀବନ ପ୍ରମାଣପତ୍ର ଦାଖଲ କରିବାରେ ସାହାଯ୍ୟ ପାଇବାକୁ ଫେସବୁକରେ ମିଳିଥିବା ଏକ ନମ୍ବରରେ କଲ୍ କରିବା ପରେ ୬,୪୪,୯୭୪ ଟଙ୍କା ହରାଇଲେ। କଲ୍ କରୁଥିବା ଲୋକଙ୍କ ନିର୍ଦ୍ଦେଶ ଅନୁସାରେ ଚାଲିବା ପରେ ପାଞ୍ଚ ଥର ଭାଗରେ ତାଙ୍କ ଖାତାରୁ ଟଙ୍କା କଟାଗଲା।"
+        },
+        "as": {
+          "headline": "নকল জীৱন প্ৰমাণপত্ৰ সহায়কে অৱসৰপ্ৰাপ্ত ৰেল কৰ্মচাৰীৰ বেংক একাউণ্ট খালী কৰিলে",
+          "redFlags": [
+            "পেঞ্চন আৰু জীৱন প্ৰমাণপত্ৰৰ সহায় কেৱল বেংক, পেঞ্চন কাৰ্যালয় বা সৰকাৰী জৰিয়তৰ পৰাহে আহিব লাগে",
+            "ফেচবুক বা বিজ্ঞাপনত পোৱা নম্বৰ সৰকাৰী হেল্পলাইন নহয়",
+            "প্ৰমাণপত্ৰৰ বাবে এপ্ ইনষ্টল কৰিবলৈ পঠোৱা যিকোনো লিংক বা APK ফাইল এটা সতৰ্কবাণী"
+          ],
+          "staySafe": [
+            "কেৱল আপোনাৰ বেংক শাখা, সৰকাৰী পেঞ্চন পৰ্টেল বা সত্যাপিত সৰকাৰী জৰিয়তৰ জৰিয়তেহে জীৱন প্ৰমাণপত্ৰ দাখিল কৰক",
+            "পেঞ্চনৰ কাগজপত্ৰত সহায় কৰাৰ দাবী কৰা অপৰিচিত ব্যক্তিৰ পঠোৱা APK ফাইল বা এপ্ কেতিয়াও ডাউনলোড নকৰিব",
+            "টকা হেৰালে তৎক্ষণাৎ ১৯৩০ নম্বৰত ফোন কৰি বেংকক একাউণ্ট ফ্ৰীজ কৰিবলৈ কওক",
+            "cybercrime.gov.in ত প্ৰতাৰণাৰ প্ৰতিবেদন দিয়ক"
+          ],
+          "howItWorked": "নম্বৰটো জীৱন প্ৰমাণপত্ৰৰ বাবে সৰকাৰী বা অনুমোদিত সহায়কৰ বুলি দেখা গৈছিল। প্ৰতিবেদন অনুসৰি পীড়িত ব্যক্তিক এটা APK ফাইল ডাউনলোড কৰিবলৈও প্ৰৱৰ্তিত কৰা হৈছিল, অৰ্থাৎ অফিচিয়েল এপ্ ষ্ট'ৰৰ বাহিৰৰ এটা বিপদজনক এপ্ ফাইল, যাৰ জৰিয়তে প্ৰতাৰকসকলে তেওঁৰ একাউণ্টত প্ৰৱেশ কৰিলে।",
+          "newTypeName": "",
+          "whatHappened": "পাটনাৰ এজন অৱসৰপ্ৰাপ্ত ৰেল কৰ্মচাৰীয়ে পেঞ্চনৰ বাবে জীৱন প্ৰমাণপত্ৰ দাখিল কৰাত সহায় পাবলৈ ফেচবুকত পোৱা এটা ফোন নম্বৰত ফোন কৰাৰ পিছত ৬,৪৪,৯৭৪ টকা হেৰুৱালে। কলকাৰীজনৰ নিৰ্দেশ অনুসৰণ কৰাৰ পিছতে পাঁচটা কিস্তিত তেওঁৰ বেংক একাউণ্টৰ পৰা টকা উঠি গ'ল।"
+        }
+      }
+    },
+    {
+      "runDate": "2026-11-30",
+      "rank": 2,
+      "title": "Student loses ₹3.5L in ‘digital arrest’ fraud",
+      "source": "The Times of India",
+      "googleUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQeWR2Tm0zQ19KeUVfVUNpREFnZEdzZFM5RmJ4aFA5ZU1RMWhOWlpNcFh1LTM1S1p1eTc3eHhhdXR5R281Q0RtbEhmRFUyTHIyV2tOeE1BSUx0bGpoblAwTTg4cVdIbmZVS21RaHhyUkRkaXNFQy1hQW0yTV9nbTd4YnlTU2JTeHlhTEZWVWZUUGJrNkJlRnFMYXVhX1JTZDIzZ3MyemxUS1ZVcHN6NUVVUzdPYzNQcXhrdkNV0gHAAUFVX3lxTE43Xy0xcmVEeUNBUnRKT2VTUDl1a1NpOFZWZjUySW9QZEdxSndLaFB4WFZsRWtDSXdEdkRXdUZfanVSNnltVTFERklheXQxMmRtWmpJLXI2MFVoVEs2azBQRHdhM0V4U3V0bkRlNkpQZjhkM3V1OVNCTlRBUjNTa1Y5Q2ROUHlaQUk0UDA4UWE3N01nM0FJMjhXemRGQXpyVm5YSnRTODFfeW5tS0FSTlg4cEQzdnA0cFJORmN6WlN0WQ?oc=5",
+      "articleUrl": "https://the420.in/cyber-fraudsters-dupe-79-year-old-delhi-resident-of-over-rs-70-lakh-in-10-hour-digital-arrest/",
+      "imageUrl": "https://the420.in/wp-content/uploads/2026/11/Bhbbbb.jpg",
+      "scamType": "digital_arrest",
+      "summary": {
+        "headline": "Elderly Delhi man loses Rs 70 lakh in a 10-hour digital arrest",
+        "redFlags": [
+          "No police or investigating agency arrests people or checks bank money over video calls",
+          "Callers demand secrecy and stay on the line for hours",
+          "Anyone asking you to transfer money for 'verification' is a scammer"
+        ],
+        "staySafe": [
+          "Hang up and do not move any money, even if the caller claims to be from the police, CBI or a court",
+          "Call 1930 right away if you have already sent money",
+          "Report the fraud at cybercrime.gov.in and tell a family member before taking any action"
+        ],
+        "howItWorked": "Scammers posing as police or investigators frightened the victim with arrest and bank scrutiny over phone or video calls. They told him his funds would be verified and returned, then moved the money into accounts they controlled.",
+        "newTypeName": "",
+        "whatHappened": "A 79-year-old Delhi resident lost over Rs 70 lakh in a single day after fraudsters kept him under constant phone or video watch. An FIR has been registered and police are searching for the accused."
+      },
+      "model": "claude-haiku-5-5",
+      "createdAt": "2026-11-30T03:04:07.210Z",
+      "publishedAt": "2026-11-29T13:30:00.000Z",
+      "translations": {
+        "hi": {
+          "headline": "दिल्ली के बुज़ुर्ग ने 10 घंटे की डिजिटल गिरफ्तारी में 70 लाख रुपये गंवाए",
+          "redFlags": [
+            "कोई भी पुलिस या जांच एजेंसी वीडियो कॉल पर लोगों को गिरफ्तार नहीं करती और न ही बैंक का पैसा जांचती है",
+            "फोन करने वाले गोपनीयता रखने को कहते हैं और घंटों लाइन पर बने रहते हैं",
+            "'सत्यापन' के लिए पैसे ट्रांसफर करने को कहने वाला हर व्यक्ति ठग है"
+          ],
+          "staySafe": [
+            "फोन काट दें और कोई पैसा न भेजें, भले ही फोन करने वाला पुलिस, सीबीआई या अदालत से होने का दावा करे",
+            "अगर पैसा पहले ही भेज चुके हैं तो तुरंत 1930 पर कॉल करें",
+            "cybercrime.gov.in पर धोखाधड़ी की शिकायत दर्ज करें और कोई भी कदम उठाने से पहले परिवार के किसी सदस्य को बताएं"
+          ],
+          "howItWorked": "पुलिस या जांच एजेंसी के अधिकारी बनकर आए ठगों ने फोन या वीडियो कॉल पर गिरफ्तारी और बैंक जांच का डर दिखाया। उन्होंने कहा कि उनका पैसा सत्यापित करके लौटा दिया जाएगा, और फिर पैसा उन खातों में डलवा लिया जो ठगों के नियंत्रण में थे।",
+          "newTypeName": "डिजिटल गिरफ्तारी घोटाला",
+          "whatHappened": "दिल्ली के 79 वर्षीय निवासी ने एक ही दिन में 70 लाख रुपये से अधिक गंवा दिए, क्योंकि धोखेबाज़ों ने उन्हें लगातार फोन या वीडियो कॉल पर बांधे रखा। इस मामले में एफआईआर दर्ज हो चुकी है और पुलिस आरोपियों की तलाश कर रही है।"
+        },
+        "bn": {
+          "headline": "দিল্লির এক বয়স্ক ব্যক্তি ১০ ঘণ্টার ডিজিটাল গ্রেফতারিতে ৭০ লাখ টাকার বেশি হারালেন",
+          "redFlags": [
+            "কোনো পুলিশ বা তদন্তকারী সংস্থা ভিডিও কলে মানুষকে গ্রেফতার বা ব্যাংকের টাকা যাচাই করে না",
+            "প্রতারকরা গোপনীয়তা রাখতে বলে এবং ঘণ্টার পর ঘণ্টা লাইনে রাখে",
+            "'যাচাইকরণের' জন্য টাকা পাঠাতে বললে সেই ব্যক্তি প্রতারক"
+          ],
+          "staySafe": [
+            "ফোন কেটে দিন এবং কোনো টাকা সরাবেন না, যদিও ফোনকারী পুলিশ, সিবিআই বা আদালতের পরিচয় দেন",
+            "ইতিমধ্যে টাকা পাঠিয়ে থাকলে এখনই ১৯৩০ নম্বরে ফোন করুন",
+            "cybercrime.gov.in-এ প্রতারণার অভিযোগ জানান এবং কোনো পদক্ষেপ নেওয়ার আগে পরিবারের একজন সদস্যকে জানান"
+          ],
+          "howItWorked": "পুলিশ বা তদন্তকারী সংস্থার পরিচয় দিয়ে প্রতারকরা ফোন বা ভিডিও কলে গ্রেফতারির ভয় ও ব্যাংক যাচাইয়ের কথা বলে ভুক্তভোগীকে আতঙ্কিত করে। তারা বলে তাঁর টাকা যাচাই করে ফেরত দেওয়া হবে, এরপর টাকা তাদের নিয়ন্ত্রণাধীন অ্যাকাউন্টে সরিয়ে নেওয়া হয়।",
+          "newTypeName": "",
+          "whatHappened": "দিল্লির ৭৯ বছর বয়সী এক বাসিন্দা এক দিনের মধ্যে ৭০ লাখ টাকারও বেশি হারান। প্রতারকরা তাঁকে ফোন বা ভিডিও কলের মাধ্যমে ক্রমাগত নজরবন্দি রাখে। ঘটনার পর এফআইআর দায়ের হয়েছে এবং পুলিশ অভিযুক্তদের খুঁজছে।"
+        },
+        "gu": {
+          "headline": "દિલ્હીના વૃદ્ધ વ્યક્તિએ 10 કલાકની ડિજિટલ ધરપકડમાં 70 લાખ રૂપિયા ગુમાવ્યા",
+          "redFlags": [
+            "કોઈ પણ પોલીસ કે તપાસ એજન્સી વિડિયો કૉલ પર લોકોની ધરપકડ કરતી નથી કે બૅંકના પૈસા તપાસતી નથી",
+            "કૉલર ગુપ્તતા માગે છે અને કલાકો સુધી લાઇન પર રાખે છે",
+            "'ચકાસણી' માટે પૈસા ટ્રાન્સફર કરવા કહેનાર કોઈ પણ વ્યક્તિ ઠગ છે"
+          ],
+          "staySafe": [
+            "ફોન કાપી નાખો અને કોઈ પણ પૈસા ખસેડશો નહીં, ભલે કૉલર પોલીસ, CBI કે કોર્ટમાંથી હોવાનો દાવો કરે",
+            "જો પૈસા મોકલાઈ ગયા હોય તો તરત 1930 પર કૉલ કરો",
+            "cybercrime.gov.in પર છેતરપિંડીની જાણ કરો અને કોઈ પણ પગલું લેતા પહેલા પરિવારના સભ્યને જણાવો"
+          ],
+          "howItWorked": "પોલીસ કે તપાસ એજન્સીના અધિકારી હોવાનો ઢોંગ કરીને ઠગોએ ફોન કે વિડિયો કૉલ પર ધરપકડ અને બૅંક તપાસનો ડર બતાવ્યો. તેમણે કહ્યું કે પૈસા ચકાસીને પાછા આપવામાં આવશે, અને પછી તે પૈસા તેમના નિયંત્રણવાળા ખાતામાં ટ્રાન્સફર કરાવી લીધા.",
+          "newTypeName": "ડિજિટલ ધરપકડ છેતરપિંડી",
+          "whatHappened": "દિલ્હીના 79 વર્ષના એક રહેવાસીએ એક જ દિવસમાં 70 લાખ રૂપિયાથી વધુ ગુમાવ્યા, કારણ કે ઠગોએ તેમને ફોન કે વિડિયો દ્વારા સતત નજર હેઠળ રાખ્યા. આ મામલે FIR નોંધાઈ છે અને પોલીસ આરોપીઓની શોધમાં છે."
+        },
+        "ml": {
+          "headline": "ഡൽഹിയിലെ വയോധികന് 10 മണിക്കൂർ 'ഡിജിറ്റൽ അറസ്റ്റിൽ' 70 ലക്ഷം രൂപ നഷ്ടം",
+          "redFlags": [
+            "ഒരു പോലീസോ അന്വേഷണ ഏജൻസിയോ വീഡിയോ കോളിലൂടെ ആരെയും അറസ്റ്റ് ചെയ്യില്ല, ബാങ്ക് പണം പരിശോധിക്കുകയുമില്ല",
+            "വിളിക്കുന്നവർ രഹസ്യം സൂക്ഷിക്കാൻ ആവശ്യപ്പെടുകയും മണിക്കൂറുകളോളം ലൈനിൽ തുടരുകയും ചെയ്യുന്നു",
+            "'പരിശോധനയ്ക്കായി' പണം അയയ്ക്കാൻ ആവശ്യപ്പെടുന്ന ആരും തട്ടിപ്പുകാരാണ്"
+          ],
+          "staySafe": [
+            "ഫോൺ വെച്ച് പണം ഒന്നും നീക്കരുത്; പോലീസ്, CBI അല്ലെങ്കിൽ കോടതി എന്ന് വിളിക്കുന്നവരായാലും",
+            "ഇതിനകം പണം അയച്ചിട്ടുണ്ടെങ്കിൽ ഉടൻ 1930 (ഹെൽപ്‌ലൈൻ) വിളിക്കുക",
+            "cybercrime.gov.in ൽ തട്ടിപ്പ് റിപ്പോർട്ട് ചെയ്യുക; എന്തെങ്കിലും നടപടി എടുക്കുന്നതിന് മുമ്പ് ഒരു കുടുംബാംഗത്തോട് പറയുക"
+          ],
+          "howItWorked": "പോലീസ് അല്ലെങ്കിൽ അന്വേഷണ ഉദ്യോഗസ്ഥർ എന്ന് നടിച്ച തട്ടിപ്പുകാർ, അറസ്റ്റും ബാങ്ക് പരിശോധനയും പറഞ്ഞ് ഫോൺ, വീഡിയോ കോളുകളിലൂടെ ഇരയെ ഭയപ്പെടുത്തി. പണം പരിശോധിച്ച് തിരികെ നൽകുമെന്ന് പറഞ്ഞ്, അത് തങ്ങളുടെ നിയന്ത്രണത്തിലുള്ള അക്കൗണ്ടുകളിലേക്ക് മാറ്റി.",
+          "newTypeName": "",
+          "whatHappened": "ഡൽഹി സ്വദേശിയായ 79 വയസ്സുള്ള ഒരാൾക്ക് ഒറ്റ ദിവസം കൊണ്ട് 70 ലക്ഷത്തിലധികം രൂപ നഷ്ടപ്പെട്ടു. തട്ടിപ്പുകാർ ഫോണിലൂടെയോ വീഡിയോയിലൂടെയോ അദ്ദേഹത്തെ തുടർച്ചയായി നിരീക്ഷിച്ചുകൊണ്ടിരുന്നു. ഇതിൽ FIR രജിസ്റ്റർ ചെയ്തിട്ടുണ്ടെന്നും പ്രതികൾക്കായി പോലീസ് തിരച്ചിൽ നടത്തുകയാണെന്നും അറിയിച്ചു."
+        },
+        "or": {
+          "headline": "ଦିଲ୍ଲୀର ବୃଦ୍ଧ ୧୦ ଘଣ୍ଟିଆ ଡିଜିଟାଲ୍ ଗିରଫରେ ୭୦ ଲକ୍ଷ ଟଙ୍କା ହରାଇଲେ",
+          "redFlags": [
+            "କୌଣସି ପୋଲିସ୍ ବା ତଦନ୍ତ ସଂସ୍ଥା ଭିଡିଓ୍ କଲ୍ ରେ ଲୋକଙ୍କୁ ଗିରଫ କରେ ନାହିଁ ବା ବ୍ୟାଙ୍କ ଟଙ୍କା ଯାଞ୍ଚ କରେ ନାହିଁ",
+            "କଲ୍ କରୁଥିବା ଲୋକ ଗୋପନୀୟତା ଦାବି କରନ୍ତି ଏବଂ ଘଣ୍ଟାଏ ଧରି ଲାଇନରେ ରଖନ୍ତି",
+            "'ଯାଞ୍ଚ' ପାଇଁ ଟଙ୍କା ପଠାଇବାକୁ କହୁଥିବା ଯେ କେହି ଠକ"
+          ],
+          "staySafe": [
+            "କଲ୍ କରୁଥିବା ଲୋକ ପୋଲିସ୍, CBI ବା ଅଦାଲତ ବୋଲି କହିଲେ ମଧ୍ୟ କଲ୍ କାଟି ଦିଅନ୍ତୁ ଏବଂ କୌଣସି ଟଙ୍କା ପଠାନ୍ତୁ ନାହିଁ",
+            "ଯଦି ଟଙ୍କା ଆଗରୁ ପଠାଯାଇଛି, ତୁରନ୍ତ ୧୯୩୦ (1930) କୁ କଲ୍ କରନ୍ତୁ",
+            "cybercrime.gov.in ରେ ପ୍ରତାରଣା ରିପୋର୍ଟ କରନ୍ତୁ ଏବଂ କୌଣସି ପଦକ୍ଷେପ ନେବା ପୂର୍ବରୁ ପରିବାର ସଦସ୍ୟଙ୍କୁ ଜଣାନ୍ତୁ"
+          ],
+          "howItWorked": "ପୋଲିସ୍ ବା ତଦନ୍ତକାରୀ ସାଜିଥିବା ଠକମାନେ ଫୋନ୍ ବା ଭିଡିଓ୍ କଲ୍ ଜରିଆରେ ଗିରଫ ଓ ବ୍ୟାଙ୍କ ଯାଞ୍ଚର ଭୟ ଦେଖାଇଲେ। ଟଙ୍କା ଯାଞ୍ଚ ହେବ ଏବଂ ଫେରସ୍ତ ମିଳିବ ବୋଲି କହି ସେମାନେ ଟଙ୍କା ନିଜ ନିୟନ୍ତ୍ରଣରେ ଥିବା ଖାତାକୁ ସ୍ଥାନାନ୍ତରିତ କଲେ।",
+          "newTypeName": "",
+          "whatHappened": "ଦିଲ୍ଲୀର ୭୯ ବର୍ଷୀୟ ଜଣେ ବାସିନ୍ଦା ଗୋଟିଏ ଦିନରେ ୭୦ ଲକ୍ଷରୁ ଅଧିକ ଟଙ୍କା ହରାଇଲେ, କାରଣ ଠକମାନେ ତାଙ୍କୁ ଫୋନ୍ ବା ଭିଡିଓ୍ ମାଧ୍ୟମରେ ନିରନ୍ତର ନଜରରେ ରଖିଥିଲେ। ଏଥି ପାଇଁ FIR ଦାଖଲ ହୋଇଛି ଏବଂ ପୋଲିସ୍ ଅଭିଯୁକ୍ତଙ୍କୁ ଖୋଜୁଛି।"
+        },
+        "as": {
+          "headline": "দিল্লীৰ বয়স্ক এজনে ১০ ঘণ্টাৰ ডিজিটেল গ্ৰেফতাৰত ৭০ লাখ টকা হেৰুৱালে",
+          "redFlags": [
+            "কোনো পুলিচ বা অনুসন্ধান সংস্থাই ভিডিঅ' কলত মানুহক গ্ৰেফতাৰ নকৰে বা বেংকৰ টকা পৰীক্ষা নকৰে",
+            "কলকাৰীসকলে গোপনীয়তা বজায় ৰাখিবলৈ দাবী কৰে আৰু ঘণ্টাৰ পিছত ঘণ্টা লাইনত ৰাখে",
+            "'যাচাইকৰণ'ৰ বাবে টকা স্থানান্তৰ কৰিবলৈ কোৱা যিকোনো ব্যক্তি প্ৰতাৰক"
+          ],
+          "staySafe": [
+            "কল কাটি দিয়ক আৰু টকা নাযাব, কলকাৰীজনে পুলিচ, CBI বা আদালতৰ লোক বুলি দাবী কৰিলেও",
+            "ইতিমধ্যে টকা পঠিয়াই থাকিলে তৎক্ষণাৎ ১৯৩০ নম্বৰত ফোন কৰক",
+            "cybercrime.gov.in ত প্ৰতাৰণাৰ প্ৰতিবেদন দিয়ক আৰু কোনো পদক্ষেপৰ আগতে পৰিয়ালৰ সদস্যক জনাওক"
+          ],
+          "howItWorked": "পুলিচ বা অনুসন্ধানকাৰী সংস্থাৰ লোক বুলি ভাওঁ দি প্ৰতাৰকসকলে ফোন বা ভিডিঅ' কলত গ্ৰেফতাৰ আৰু বেংক পৰীক্ষাৰ ভয় দেখুৱাইছিল। তেওঁলোকে কৈছিল যে টকা যাচাই কৰি ঘূৰাই দিয়া হ'ব, তাৰ পিছত টকা তেওঁলোকৰ নিয়ন্ত্ৰণৰ একাউণ্টলৈ স্থানান্তৰ কৰা হ'ল।",
+          "newTypeName": "",
+          "whatHappened": "দিল্লীৰ ৭৯ বছৰীয়া এজন বাসিন্দাই এদিনতে ৭০ লাখতকৈও অধিক টকা হেৰুৱালে, কাৰণ প্ৰতাৰকসকলে তেওঁক ফোন বা ভিডিঅ' কলৰ জৰিয়তে নিৰন্তৰ নজৰত ৰাখিছিল। এখন FIR দাখিল কৰা হৈছে আৰু পুলিচে অভিযুক্তসকলক বিচাৰি আছে।"
+        }
+      }
+    },
+    {
+      "runDate": "2026-11-30",
+      "rank": 3,
+      "title": "Rs 7 crore digital arrest fraud with SP Oswal: ED files supplementary prosecution complaint",
+      "source": "The Tribune",
+      "googleUrl": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQdEs1eG5rcFA5RE5oYU5xSlhBXzRaWXVQc3NEUXF4QndJemhUVlJIWDVRbjRVYkNtUGxud215bkw0Wkg3dWRNLVVkdkQ2X2hocWZRMjNMa1F5SW5TNkFQNHpYRkE0aFdLcHk4MXZNYUt1bWw0WjU3RXQwYUlYeTJPbGhuMnBSbHdLNWZ3SmVjQnNwZTl3dEhBeTFsbFJ5NUJfMEpMZUxZUTlvYzZDdTkzQnVicWJUd0FMNnF6MlJveTF5d2pVZ0RpT0pDOHdlM3lkdXhwRTJkOGU3SDFoRXBGWm1kOWJVTm_SAe4BQVVfeXFMTmpzcGVMaDhOSVBpX3F0NkZ6bjdMZHJSdTRSWGNIamNoclhGRUtLd25tRHpBRFN5SW1QR1pJcy04ckZ0T0c5M19sMVo4ekUwbmVxYWo0dW5TSFRhdWFGODlNZHI4Mm56Y0hPVUMyNTYtNVZiT3ptOEh4ZlNmREJib294Y1FvNDJTbWhmUV8tcGtYTXo1Q2VCZWdLMWVrQjBvOVpGWWF4c1ZLY2N5YzhSSUFqZHB1T1dOczlKUGRsTlNnNGdRRlM2TWh4TEJEa0kwMElCc0duQzBmTlJGeTh4ZzFSYXpUalNjano4YkkzUQ?oc=5",
+      "articleUrl": "https://www.tribuneindia.com/news/jalandhar/ed-files-supplementary-chargesheet-against-seven-in-rs-7-crore-digital-arrest-case/",
+      "imageUrl": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTBhODM3NDkwLWViMzQtMTFmMS05NjUxLWMxZDRhMDA2Y2M0Yi5qcGc=",
+      "scamType": "digital_arrest",
+      "summary": {
+        "headline": "Rs 7 crore digital arrest scam shows how money was laundered",
+        "redFlags": [
+          "Callers pose as CBI, police or court officials and claim your identity was used for crime",
+          "Requests to keep the call or video session secret",
+          "Offers of easy loans or jobs that need you to open or lend a bank account"
+        ],
+        "staySafe": [
+          "Never lend your bank account, SIM or documents to anyone, even for a promised job or loan.",
+          "If a caller threatens arrest, end the call and call 1930.",
+          "Report at cybercrime.gov.in."
+        ],
+        "howItWorked": "Fraudsters posing as law enforcement and judicial officials kept the victim under digital arrest. The stolen money was routed through accounts opened by vulnerable people who were promised loans or jobs, then quickly withdrawn.",
+        "newTypeName": "",
+        "whatHappened": "The Enforcement Directorate has filed a supplementary chargesheet against seven people over a Rs 7 crore digital arrest fraud on a Ludhiana industrialist. The agency says the money was split into small amounts, moved through mule accounts and withdrawn as cash."
+      },
+      "model": "claude-haiku-5-5",
+      "createdAt": "2026-11-30T12:15:06.761Z",
+      "publishedAt": "2026-11-30T09:51:19.000Z",
+      "translations": {}
+    },
+    {
+      "runDate": "2026-11-30",
+      "rank": 4,
+      "title": "Man duped of over Rs. 70 lakhs in 'digital arrest' scam in South Delhi",
+      "source": "the420.in",
+      "googleUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSEtTLWtHVEVRSU90YVY4WU8zX0dxdUI3NURrcXVlbHp2WGh2SjhVWk5UZmM0N2t5VDRXdG1wanl1SzljRTFjRjZhTXQzeWZqSC04TG5CSWlBN0w3cFBvSzEzUkU5NXlkdzh4bWQ1d3BWNmU0MDFLemxJQWxZTTU2a3dORHZWTTZsSXlGVUI2QklreUhrd3JMdVI1WHRVMkVpNEY5SnFwUS0wbEVSMXdSVDN3?oc=5",
+      "articleUrl": "https://the420.in/south-delhi-digital-arrest-fraud-scam/",
+      "imageUrl": "https://the420.in/wp-content/uploads/2026/11/n50vtg6g_digital-arrests_625x300_30_November_24-375x375-1-300x300-1.webp",
+      "scamType": "digital_arrest",
+      "summary": {
+        "headline": "Fake ED officers scare Delhi senior citizen out of ₹70 lakh",
+        "redFlags": [
+          "A caller claims you are under arrest and asks you to stay on the phone",
+          "Official-looking warrants or RBI notices sent by WhatsApp or email",
+          "Demands to move money to a 'safe' or 'verification' account"
+        ],
+        "staySafe": [
+          "Hang up. Police, ED, CBI and RBI never ask for money or bank transfers over a call.",
+          "Call 1930 right away if you have sent any money.",
+          "Report the fraud at cybercrime.gov.in."
+        ],
+        "howItWorked": "A caller claimed to be a Delhi Police headquarters officer and said the victim was about to be arrested. The fraudsters sent fake arrest warrants and an RBI-style notice, then pressed him to verify his bank account by transferring his money.",
+        "newTypeName": "",
+        "whatHappened": "A 79-year-old man from South Delhi transferred more than ₹70 lakh in a single day after callers posed as police and Enforcement Directorate officials. Police are tracing where the money went."
+      },
+      "model": "claude-haiku-5-5",
+      "createdAt": "2026-11-30T12:15:06.761Z",
+      "publishedAt": "2026-11-30T06:31:23.000Z",
+      "translations": {}
+    },
+    {
+      "runDate": "2026-11-30",
+      "rank": 5,
+      "title": "Mangaluru: Two men lose over ₹7 lakh in separate online fraud cases",
+      "source": "coastaldigest.com",
+      "googleUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMDhoTkxyZ0RQQ2dxbGVDZUFUZWN5YjZ1NHpGWnNVc1lpTDBxWm9PMDVDMFBVdW9aRWhQaWZfZDk1VmsyMk5QZW9XWUR5ejNrb01xSFBNZm9MQUpxUy1OSGc2ZXJOdDM4N0kwcDJ3Q1c1QWdzLWRlWEVvakVvbWdkUE4yS29HdGF3ejRwSmZ0QmxJNXpPcWhJTG1FYlJhNkxMcy1v?oc=5",
+      "articleUrl": "https://coastaldigest.com/mangaluru-two-men-lose-over-%E2%82%B97-lakh-in-separate-online-fraud-cases/",
+      "imageUrl": "https://coastaldigest.com/wp-content/uploads/2026/11/scamalert.jpg",
+      "scamType": "new",
+      "summary": {
+        "headline": "Fake help to file consumer complaint drains senior's bank accounts",
+        "redFlags": [
+          "Official-looking help offered by an unknown caller who found you online",
+          "A tiny fee asked through a link on WhatsApp",
+          "Requests to open links or install files to 'register' a complaint"
+        ],
+        "staySafe": [
+          "File consumer complaints only on the official government portal or in person, never through a stranger.",
+          "Do not open links sent by unknown people, even for a small payment.",
+          "If money is lost, call your bank at once to block accounts and call 1930."
+        ],
+        "howItWorked": "The fake helper claimed a Rs 5 fee was needed to register the complaint and sent a WhatsApp link to pay. The link allowed money to be taken from the victim's accounts through repeated bank transfers.",
+        "newTypeName": "Fake consumer complaint helper",
+        "whatHappened": "A 67-year-old Mangaluru man searching online for help with a consumer complaint was contacted by someone offering to file it for a small fee. He paid through a link and then about Rs 3.2 lakh was moved from his four bank accounts without his knowledge."
+      },
+      "model": "claude-haiku-5-5",
+      "createdAt": "2026-11-30T12:15:06.761Z",
+      "publishedAt": "2026-11-30T05:37:20.000Z",
+      "translations": {}
+    }
+  ]
+}

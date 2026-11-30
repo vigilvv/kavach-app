@@ -17,6 +17,8 @@ export interface NewsJobDeps {
   findThumbnail?: (pages: Array<string | null>) => Promise<string | null>;
   now?: () => Date;
   log?: (msg: string) => void;
+  /** Pick again even if today's run already happened (operator CLI: `news pick`). */
+  force?: boolean;
 }
 
 export type NewsJobOutcome =
@@ -63,7 +65,7 @@ export async function runNewsJob(deps: NewsJobDeps): Promise<NewsJobOutcome> {
   if (!deps.writer.configured) return { ran: false, reason: "not_configured" };
   const now = deps.now?.() ?? new Date();
   const runDate = istDate(now);
-  if (!(await deps.store.claimRun(runDate))) return { ran: false, reason: "already_ran" };
+  if (!deps.force && !(await deps.store.claimRun(runDate))) return { ran: false, reason: "already_ran" };
 
   let candidates: Candidate[] = [];
   let costUsd = 0;
@@ -83,10 +85,12 @@ export async function runNewsJob(deps: NewsJobDeps): Promise<NewsJobOutcome> {
     const accepted = acceptPicks(pick, fresh, deps.perDay);
     const thumb = deps.findThumbnail ?? ((pages) => findThumbnail(pages));
     const stories: NewStory[] = [];
-    for (const [rank, a] of accepted.entries()) {
+    // A forced extra pick on the same day goes after the stories already picked today.
+    const rankOffset = recent.filter((s) => s.runDate === runDate).length;
+    for (const [i, a] of accepted.entries()) {
       stories.push({
         runDate,
-        rank,
+        rank: rankOffset + i,
         title: a.candidate.title,
         source: a.source,
         googleUrl: a.candidate.googleUrl,

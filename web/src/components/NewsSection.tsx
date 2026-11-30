@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { useI18n } from "../i18n";
 import { formatNewsDate, type NewsItem, useNews } from "../lib/news";
 import { NewsDrawer } from "./NewsDrawer";
@@ -32,10 +33,10 @@ export function NewsRow({ item, onOpen, compact }: { item: NewsItem; onOpen: (i:
   );
 }
 
-/** Home: "Major scams reported this week" — 5 stories picked daily (D-48), summaries in the site language. */
+/** Home: "Major scams reported this week" — the 3 newest stories (D-48) and a link to /news; summaries in the site language. */
 export function NewsSection() {
   const { t, lang } = useI18n();
-  const data = useNews({ lang, limit: 5 });
+  const data = useNews({ lang, limit: 3 });
   const [open, setOpen] = useState<NewsItem | null>(null);
 
   if (!data || data.items.length === 0) return null;
@@ -45,7 +46,10 @@ export function NewsSection() {
       <div className="mt-6 grid grid-cols-1 gap-3">
         {data.items.map((item) => <NewsRow key={item.id} item={item} onOpen={setOpen} />)}
       </div>
-      <p className="mt-3 text-xs text-slate-400">{data.sample ? t("news.sampleNote") : t("news.aiNote")}</p>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <p className="text-xs text-slate-400">{data.sample ? t("news.sampleNote") : t("news.aiNote")}</p>
+        {!data.sample && <Link to="/news" className="inline-flex min-h-11 items-center text-sm font-medium text-kavach-red hover:underline" data-testid="news-see-all">{t("news.seeAll")}</Link>}
+      </div>
       <NewsDrawer item={open} onClose={() => setOpen(null)} />
     </section>
   );
