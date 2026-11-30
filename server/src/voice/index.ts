@@ -14,6 +14,7 @@ export function createVoiceRouter(env: Env, onEvent?: VoiceRouterOptions["onEven
     sttModel: env.ELEVENLABS_STT_MODEL,
     ttsModel: env.ELEVENLABS_TTS_MODEL,
     defaultVoiceId: env.ELEVENLABS_VOICE_ID_DEFAULT,
+    zeroRetention: env.ELEVENLABS_ZERO_RETENTION,
     voiceIds: parseVoiceIds(env.ELEVENLABS_VOICE_IDS),
   });
   // Sarvam can be appended here later as a fallback provider.

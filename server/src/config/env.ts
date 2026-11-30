@@ -61,8 +61,10 @@ const EnvSchema = z.object({
   // Voice: ElevenLabs only for the hackathon (Sarvam can be added later as a fallback).
   ELEVENLABS_API_KEY: optionalString,
   ELEVENLABS_STT_MODEL: withDefault("scribe_v3"),
-  // eleven_v3 covers all 13 languages on the standard TTS endpoint (v4 is Text-to-Dialogue only).
+  // eleven_v3 covers all 13 languages on the standard TTS endpoint; eleven_v4_turbo works there too (live, 30 Nov).
   ELEVENLABS_TTS_MODEL: withDefault("eleven_v3"),
+  // Zero Retention Mode (enable_logging=false): enterprise/trial plans only, else STT returns 403 (D-66).
+  ELEVENLABS_ZERO_RETENTION: bool(false),
   // Example voice from the ElevenLabs docs; pick Indian-language voices in your account and set these.
   ELEVENLABS_VOICE_ID_DEFAULT: withDefault("JBFqnCBsd6RMkjVDRZzb"),
   /** Per-language overrides: "hi:voiceId,ta:voiceId". */

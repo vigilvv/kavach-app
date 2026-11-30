@@ -10,7 +10,11 @@ import { type SpeakOptions, type SpeechAudio, type Transcript, VoiceError, type 
  *    language_code format is ambiguous in the docs ("eng" vs "en"); findLanguage() accepts both.
  *  - TTS: POST /v1/text-to-speech/{voice_id}/stream?output_format=…, JSON { text, model_id,
  *    language_code (ISO 639-1; ignored by multilingual_v2), voice_settings { speed } }.
- *    eleven_v3 is documented for this endpoint (5,000 chars); eleven_v4 only for Text to Dialogue.
+ *    eleven_v3 is documented for this endpoint (5,000 chars). eleven_v4_turbo also works here
+ *    with language_code "hi" (checked live 2026-11-30).
+ *  - enable_logging=false (Zero Retention Mode) is enterprise/trial only: STT answers 403
+ *    "Only users from the enterprise or trial tier can use ZRM mode." (live, 2026-11-30), so it is
+ *    sent only when `zeroRetention` is on (ELEVENLABS_ZERO_RETENTION, D-66).
  */
 export interface ElevenLabsConfig {
   apiKey?: string;
@@ -19,6 +23,8 @@ export interface ElevenLabsConfig {
   defaultVoiceId: string;
   /** Per-language voice overrides, e.g. { hi: "abc", ta: "def" }. */
   voiceIds: Partial<Record<LanguageCode, string>>;
+  /** Send enable_logging=false (Zero Retention Mode). Enterprise/trial plans only. */
+  zeroRetention?: boolean;
   baseUrl?: string;
   fetchImpl?: typeof fetch;
 }
@@ -48,6 +54,25 @@ async function errorDetail(res: Response): Promise<string> {
   }
 }
 
+/**
+ * 401/403 → VoiceError. Only a genuinely bad key is "key_not_set"; a valid key that lacks a
+ * permission or plan feature (e.g. ZRM on a non-enterprise plan) is "provider_failed" with
+ * ElevenLabs' own message, so the real reason shows in logs and provider events.
+ */
+async function authError(res: Response, what: "STT" | "TTS"): Promise<VoiceError> {
+  const raw = await errorDetail(res);
+  let detail: { status?: string; message?: string } = {};
+  try {
+    const d = (JSON.parse(raw) as { detail?: unknown }).detail;
+    if (d && typeof d === "object") detail = d as typeof detail;
+  } catch {
+    /* not JSON */
+  }
+  const badKey = res.status === 401 && (!detail.status || detail.status === "invalid_api_key");
+  if (badKey) return new VoiceError("key_not_set", "ElevenLabs rejected the API key", res.status);
+  return new VoiceError("provider_failed", `ElevenLabs ${what} ${res.status}: ${detail.message ?? raw}`, res.status);
+}
+
 export class ElevenLabsProvider implements VoiceProvider {
   readonly name = "elevenlabs" as const;
   private readonly fetch: typeof fetch;
@@ -56,6 +81,11 @@ export class ElevenLabsProvider implements VoiceProvider {
   constructor(private readonly cfg: ElevenLabsConfig) {
     this.fetch = cfg.fetchImpl ?? fetch;
     this.baseUrl = cfg.baseUrl ?? BASE_URL;
+  }
+
+  /** "?enable_logging=false" only in Zero Retention Mode. */
+  private zrm(sep: "?" | "&"): string {
+    return this.cfg.zeroRetention ? `${sep}enable_logging=false` : "";
   }
 
   get configured() {
@@ -81,7 +111,7 @@ export class ElevenLabsProvider implements VoiceProvider {
     form.set("diarize", "false");
     form.set("timestamps_granularity", "none");
     form.set("file", new Blob([new Uint8Array(audio)], { type: mimeType }), filename);
-    return this.fetch(`${this.baseUrl}/v1/speech-to-text?enable_logging=false`, {
+    return this.fetch(`${this.baseUrl}/v1/speech-to-text${this.zrm("?")}`, {
       method: "POST",
       headers: this.headers(),
       body: form,
@@ -99,7 +129,7 @@ export class ElevenLabsProvider implements VoiceProvider {
       if (wav) res = await this.postStt(wav, "audio/wav", "speech.wav", signal);
     }
 
-    if (res.status === 401 || res.status === 403) throw new VoiceError("key_not_set", "ElevenLabs rejected the API key", res.status);
+    if (res.status === 401 || res.status === 403) throw await authError(res, "STT");
     if (!res.ok) throw new VoiceError("provider_failed", `ElevenLabs STT ${res.status}: ${await errorDetail(res)}`, res.status);
 
     const body = (await res.json()) as {
@@ -129,14 +159,14 @@ export class ElevenLabsProvider implements VoiceProvider {
     if (!this.cfg.ttsModel.startsWith("eleven_multilingual_v2")) body.language_code = lang;
     if (opts.speed && opts.speed !== 1) body.voice_settings = { speed: opts.speed };
 
-    const url = `${this.baseUrl}/v1/text-to-speech/${encodeURIComponent(voiceId)}/stream?output_format=${OUTPUT_FORMAT}&enable_logging=false`;
+    const url = `${this.baseUrl}/v1/text-to-speech/${encodeURIComponent(voiceId)}/stream?output_format=${OUTPUT_FORMAT}${this.zrm("&")}`;
     const res = await this.fetch(url, {
       method: "POST",
       headers: this.headers({ "Content-Type": "application/json", Accept: "audio/mpeg" }),
       body: JSON.stringify(body),
       signal,
     });
-    if (res.status === 401 || res.status === 403) throw new VoiceError("key_not_set", "ElevenLabs rejected the API key", res.status);
+    if (res.status === 401 || res.status === 403) throw await authError(res, "TTS");
     if (!res.ok || !res.body) throw new VoiceError("provider_failed", `ElevenLabs TTS ${res.status}: ${await errorDetail(res)}`, res.status);
     return { stream: res.body, contentType: res.headers.get("content-type") ?? "audio/mpeg" };
   }

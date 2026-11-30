@@ -82,6 +82,7 @@ await run("elevenlabs", Boolean(env.ELEVENLABS_API_KEY), "elevenlabs-stt", async
     sttModel: env.ELEVENLABS_STT_MODEL,
     ttsModel: env.ELEVENLABS_TTS_MODEL,
     defaultVoiceId: env.ELEVENLABS_VOICE_ID_DEFAULT,
+    zeroRetention: env.ELEVENLABS_ZERO_RETENTION,
     voiceIds: {},
     fetchImpl: f,
   });

@@ -39,7 +39,7 @@ describe("ElevenLabs STT", () => {
     expect(t).toMatchObject({ text: "नमस्ते", language: "hi", rawLanguage: "hin", languageProbability: 0.93, durationSec: 3.2 });
 
     const { url, init } = f.calls[0]!;
-    expect(url).toBe("https://api.elevenlabs.io/v1/speech-to-text?enable_logging=false");
+    expect(url).toBe("https://api.elevenlabs.io/v1/speech-to-text"); // no ZRM by default
     expect((init.headers as Record<string, string>)["xi-api-key"]).toBe("test-key");
     const form = init.body as FormData;
     expect(form.get("model_id")).toBe("scribe_v3");
@@ -61,6 +61,23 @@ describe("ElevenLabs STT", () => {
     const p = provider(f.impl);
     await expect(p.transcribe(Buffer.from("a"), "audio/wav", signal())).rejects.toMatchObject({ code: "key_not_set" });
     await expect(p.transcribe(Buffer.from("a"), "audio/wav", signal())).rejects.toMatchObject({ code: "provider_failed", status: 500 });
+  });
+
+  it("sends enable_logging=false only in Zero Retention Mode", async () => {
+    const f = fakeFetch([json({ text: "x", language_code: "hi" })]);
+    await provider(f.impl, { zeroRetention: true }).transcribe(Buffer.from("a"), "audio/wav", signal());
+    expect(f.calls[0]!.url).toBe("https://api.elevenlabs.io/v1/speech-to-text?enable_logging=false");
+  });
+
+  it("reports a plan/permission refusal as provider_failed with ElevenLabs' message, not as a bad key", async () => {
+    const zrm = { detail: { type: "authorization_error", code: "forbidden", status: "not_allowed", message: "Only users from the enterprise or trial tier can use ZRM mode." } };
+    const perm = { detail: { type: "authentication_error", code: "unauthorized", status: "missing_permissions", message: "The API key you used is missing the permission speech_to_text to execute this operation." } };
+    const bad = { detail: { status: "invalid_api_key", message: "Invalid API key" } };
+    const f = fakeFetch([json(zrm, 403), json(perm, 401), json(bad, 401)]);
+    const p = provider(f.impl);
+    await expect(p.transcribe(Buffer.from("a"), "audio/wav", signal())).rejects.toMatchObject({ code: "provider_failed", status: 403, message: expect.stringContaining("ZRM mode") });
+    await expect(p.transcribe(Buffer.from("a"), "audio/wav", signal())).rejects.toMatchObject({ code: "provider_failed", status: 401, message: expect.stringContaining("missing the permission") });
+    await expect(p.transcribe(Buffer.from("a"), "audio/wav", signal())).rejects.toMatchObject({ code: "key_not_set" });
   });
 
   it("throws key_not_set without calling the API when no key", async () => {
@@ -88,7 +105,7 @@ describe("ElevenLabs TTS", () => {
     const p = provider(f.impl);
     const out = await p.speak("வணக்கம்", "ta", {}, signal());
     expect(out.contentType).toBe("audio/mpeg");
-    expect(f.calls[0]!.url).toBe("https://api.elevenlabs.io/v1/text-to-speech/tamil-voice/stream?output_format=mp3_44100_128&enable_logging=false");
+    expect(f.calls[0]!.url).toBe("https://api.elevenlabs.io/v1/text-to-speech/tamil-voice/stream?output_format=mp3_44100_128");
     expect(JSON.parse(String(f.calls[0]!.init.body))).toEqual({ text: "வணக்கம்", model_id: "eleven_v3", language_code: "ta" });
 
     await p.speak("नमस्ते", "hi", { speed: 0.8 }, signal());

@@ -3,7 +3,7 @@
   "source": "docs-sample",
   "note": "Shape from elevenlabs.io/docs/api-reference/speech-to-text/convert (checked 2026-11-28). Re-record with `npm run test:live -- --record`.",
   "recordedAt": null,
-  "request": { "method": "POST", "urlPattern": "^https://api\\.elevenlabs\\.io/v1/speech-to-text\\?enable_logging=false$", "authHeader": "xi-api-key", "formKeys": ["file", "model_id"] },
+  "request": { "method": "POST", "urlPattern": "^https://api\\.elevenlabs\\.io/v1/speech-to-text(\\?enable_logging=false)?$", "authHeader": "xi-api-key", "formKeys": ["file", "model_id"] },
   "response": {
     "status": 200,
     "body": {
