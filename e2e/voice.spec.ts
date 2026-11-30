@@ -34,6 +34,27 @@ test("@smoke speak with the fake mic: red → green → checking → verdict wit
   await expect(page.getByRole("button", { name: /Scam|Result/i }).first()).toBeVisible();
 });
 
+test("while checking, only the progress text shows (not the rotating 'Ask' words)", async ({ page }) => {
+  // Hold the check response so the processing state lasts long enough to look at.
+  let release = () => {};
+  const held = new Promise<void>((r) => (release = r));
+  await page.route("**/api/check", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/");
+  const button = page.getByTestId("kavach-button");
+  await expect(page.getByTestId("progress-caption")).toHaveCount(0);
+  await page.getByRole("button", { name: /start speaking/i }).click();
+  await expect(button).toHaveAttribute("data-state", "processing", { timeout: 25_000 });
+  const caption = page.getByTestId("progress-caption");
+  await expect(caption).toBeVisible();
+  await expect(caption).toHaveText(/Understanding|Checking/);
+  await expect(page.locator('[lang="hi"]', { hasText: "पूछिए" })).toHaveCount(0);
+  release();
+  await expect(page.getByTestId("result-sheet")).toBeVisible({ timeout: 25_000 });
+});
+
 test("tapping again stops the recording early", async ({ page }) => {
   await page.goto("/");
   const button = page.getByTestId("kavach-button");

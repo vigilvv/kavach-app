@@ -151,10 +151,29 @@ export function Home() {
         </motion.div>
 
         <div className="mt-10 w-full">
-          <AskCaption />
+          {/* While a check runs, show only its progress, not the rotating "Ask" words (they read like a prompt to speak). */}
+          {state === "processing" ? (
+            <div className="relative flex h-12 w-full items-center justify-center overflow-hidden text-center sm:h-14" aria-hidden="true" data-testid="progress-caption">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={statusText}
+                  initial={{ opacity: 0, y: reduce ? 0 : 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: reduce ? 0 : -10 }}
+                  transition={{ duration: 0.3 }}
+                  className="text-2xl font-semibold tracking-tight text-white sm:text-3xl"
+                >
+                  {statusText}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+          ) : (
+            <AskCaption />
+          )}
         </div>
+        {/* Keeps its height while processing (no layout jump); the text stays for screen readers. */}
         <p className="mt-2 min-h-6 text-slate-300" aria-live="polite" data-testid="status-line">
-          {statusText}
+          <span className={state === "processing" ? "sr-only" : undefined}>{statusText}</span>
         </p>
 
         <ScreenshotPicker value={shot} onChange={setShot} disabled={state !== "idle"} />
