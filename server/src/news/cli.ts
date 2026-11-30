@@ -47,8 +47,10 @@ async function main() {
         const t = (await store.translations([s.id], l.code)).get(s.id);
         if (t) translations[l.code] = t;
       }
-      const { id: _id, publishedAt, ...rest } = s;
-      out.stories.push({ ...rest, publishedAt: publishedAt.toISOString(), translations });
+      out.stories.push({
+        runDate: s.runDate, rank: s.rank, title: s.title, source: s.source, googleUrl: s.googleUrl, articleUrl: s.articleUrl,
+        imageUrl: s.imageUrl, publishedAt: s.publishedAt.toISOString(), scamType: s.scamType, summary: s.summary, model: s.model, translations,
+      });
     }
     process.stdout.write(`${JSON.stringify(out, null, 2)}\n`);
     log(`exported ${out.stories.length} stories`);

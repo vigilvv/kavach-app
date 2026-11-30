@@ -34,16 +34,19 @@ export const NEWS_SEED = seed as NewsSeed;
 export async function seedNews(data: NewsSeed = NEWS_SEED): Promise<number> {
   let added = 0;
   await db.transaction(async (tx) => {
-    for (const { translations, publishedAt, ...s } of data.stories) {
+    for (const s of data.stories) {
       const inserted = await tx
         .insert(newsStories)
-        .values({ ...s, publishedAt: new Date(publishedAt) })
+        .values({
+          runDate: s.runDate, rank: s.rank, title: s.title, source: s.source, googleUrl: s.googleUrl, articleUrl: s.articleUrl,
+          imageUrl: s.imageUrl, publishedAt: new Date(s.publishedAt), scamType: s.scamType, summary: s.summary, model: s.model,
+        })
         .onConflictDoNothing()
         .returning({ id: newsStories.id });
       if (inserted.length > 0) added++;
       const id = inserted[0]?.id ?? (await tx.select({ id: newsStories.id }).from(newsStories).where(eq(newsStories.googleUrl, s.googleUrl)))[0]?.id;
       if (id === undefined) continue;
-      const rows = Object.entries(translations).map(([lang, content]) => ({ storyId: id, lang, content, model: s.model }));
+      const rows = Object.entries(s.translations).map(([lang, content]) => ({ storyId: id, lang, content, model: s.model }));
       if (rows.length > 0) await tx.insert(newsTranslations).values(rows).onConflictDoNothing();
     }
   });

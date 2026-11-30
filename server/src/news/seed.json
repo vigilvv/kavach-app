@@ -28,7 +28,6 @@
         "whatHappened": "A 67-year-old man in Mangaluru searched online for how to file a National Consumer Forum complaint about a travel company that had not refunded his money. A caller posing as an official asked him to pay Rs 5 as a registration fee, and within a day about Rs 3.23 lakh was moved out of his four bank accounts."
       },
       "model": "claude-haiku-5-5",
-      "createdAt": "2026-11-30T03:04:07.210Z",
       "publishedAt": "2026-11-30T01:07:41.000Z",
       "translations": {
         "hi": {
@@ -162,7 +161,6 @@
         "whatHappened": "A retired railway worker in Patna lost Rs 6,44,974 after he called a phone number he found on Facebook for help submitting his life certificate for pension. Money was taken from his bank account in five instalments soon after he followed the caller's instructions."
       },
       "model": "claude-haiku-5-5",
-      "createdAt": "2026-11-30T03:04:07.210Z",
       "publishedAt": "2026-11-29T22:30:00.000Z",
       "translations": {
         "hi": {
@@ -295,7 +293,6 @@
         "whatHappened": "A 79-year-old Delhi resident lost over Rs 70 lakh in a single day after fraudsters kept him under constant phone or video watch. An FIR has been registered and police are searching for the accused."
       },
       "model": "claude-haiku-5-5",
-      "createdAt": "2026-11-30T03:04:07.210Z",
       "publishedAt": "2026-11-29T13:30:00.000Z",
       "translations": {
         "hi": {
@@ -422,7 +419,6 @@
         "whatHappened": "The Enforcement Directorate has filed a supplementary chargesheet against seven people over a Rs 7 crore digital arrest fraud on a Ludhiana industrialist. The agency says the money was split into small amounts, moved through mule accounts and withdrawn as cash."
       },
       "model": "claude-haiku-5-5",
-      "createdAt": "2026-11-30T12:15:06.761Z",
       "publishedAt": "2026-11-30T09:51:19.000Z",
       "translations": {}
     },
@@ -452,7 +448,6 @@
         "whatHappened": "A 79-year-old man from South Delhi transferred more than ₹70 lakh in a single day after callers posed as police and Enforcement Directorate officials. Police are tracing where the money went."
       },
       "model": "claude-haiku-5-5",
-      "createdAt": "2026-11-30T12:15:06.761Z",
       "publishedAt": "2026-11-30T06:31:23.000Z",
       "translations": {}
     },
@@ -482,7 +477,6 @@
         "whatHappened": "A 67-year-old Mangaluru man searching online for help with a consumer complaint was contacted by someone offering to file it for a small fee. He paid through a link and then about Rs 3.2 lakh was moved from his four bank accounts without his knowledge."
       },
       "model": "claude-haiku-5-5",
-      "createdAt": "2026-11-30T12:15:06.761Z",
       "publishedAt": "2026-11-30T05:37:20.000Z",
       "translations": {}
     }
