@@ -40,7 +40,7 @@ export function NewsSection() {
 
   if (!data || data.items.length === 0) return null;
   return (
-    <section id="news" aria-labelledby="news-title" className="mx-auto mb-20 max-w-6xl scroll-mt-20 px-4 sm:px-6">
+    <section id="news" aria-labelledby="news-title" className="mx-auto mb-20 max-w-6xl px-4 sm:px-6">
       <h2 id="news-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("news.title")}</h2>
       <div className="mt-6 grid grid-cols-1 gap-3">
         {data.items.map((item) => <NewsRow key={item.id} item={item} onOpen={setOpen} />)}
