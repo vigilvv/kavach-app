@@ -4,6 +4,7 @@ PLAN.md
 DECISIONS.md
 PLAN_STAGE_OUTPUT.md
 LEARNINGS.md
+learnings/
 node_modules/
 dist/
 .env
