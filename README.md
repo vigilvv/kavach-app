@@ -27,7 +27,7 @@ docker compose up --build
 Open **http://localhost:3000**. With no `.env` the app runs in **demo mode**:
 - The browser's own speech recognition and voices are used.
 - A built-in keyword checker answers, labelled "basic check". It never says "safe".
-- News shows labelled sample stories.
+- News shows 5 real scam stories that ship with the app, already translated into all 13 languages.
 - Every key-dependent feature says "key not set".
 
 To use the real AI and voice providers:
