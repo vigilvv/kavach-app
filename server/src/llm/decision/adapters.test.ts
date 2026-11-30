@@ -40,6 +40,18 @@ describe("Cloudflare Clef-flash judge", () => {
     expect(r.inputTokens).toBe(1200);
   });
 
+  it("sends model \"clef\" for the 27B model and prices each model separately", () => {
+    expect(new CloudflareDecisionProvider("@cf/cloudflare/clef", {}).usdPerMInput).toBe(0.24);
+    expect(new CloudflareDecisionProvider("@cf/cloudflare/clef-flash", {}).usdPerMInput).toBe(0.038);
+  });
+
+  it("names the 27B model in the request body", async () => {
+    const f = fakeFetch(answer);
+    await new CloudflareDecisionProvider("@cf/cloudflare/clef", { accountId: "a", apiToken: "t", fetchImpl: f.impl }).judge("x", JUDGE_QUESTIONS, signal());
+    expect(f.calls[0]!.url).toMatch(/\/ai\/run\/@cf\/cloudflare\/clef$/);
+    expect(JSON.parse(String(f.calls[0]!.init.body)).model).toBe("clef");
+  });
+
   it("accepts the REST { result } envelope too", async () => {
     const f = fakeFetch({ success: true, result: answer });
     const r = await new CloudflareDecisionProvider("@cf/cloudflare/clef-flash", { accountId: "a", apiToken: "t", fetchImpl: f.impl }).judge("x", JUDGE_QUESTIONS, signal());

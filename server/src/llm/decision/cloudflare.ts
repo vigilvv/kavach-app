@@ -3,16 +3,18 @@ import { DecisionError, type DecisionProvider, type JudgeQuestions, normalise, t
 
 /**
  * Cloudflare Workers AI decision model (Clef / Clef-flash).
- * Docs checked 2026-11-28 (developers.cloudflare.com/workers-ai/models/clef-flash):
- *   POST /client/v4/accounts/{account}/ai/run/@cf/cloudflare/clef-flash, Bearer token,
+ * Docs checked 2026-11-28 / 2026-11-30 (developers.cloudflare.com/workers-ai/models/clef, …/clef-flash):
+ *   POST /client/v4/accounts/{account}/ai/run/@cf/cloudflare/{clef|clef-flash}, Bearer token,
  *   body { model, state, questions: { id: { type: "choice", instructions, criteria: { option: description } } } },
  *   output { model, answers: { id: { type, choice, probabilities: { option: p }, confidence } }, usage }.
  * The REST envelope (`{ result, success }`) isn't shown in the docs; both shapes are accepted.
- * Pricing: $0.038 per M input tokens, no output charge (10,000 free neurons/day).
+ * Pricing (no output charge; 10,000 free neurons/day): clef $0.24, clef-flash $0.038 per M input tokens.
  */
+const USD_PER_M_INPUT: Record<string, number> = { clef: 0.24, "clef-flash": 0.038 };
+
 export class CloudflareDecisionProvider implements DecisionProvider {
   readonly provider = "cloudflare" as const;
-  readonly usdPerMInput = 0.038;
+  readonly usdPerMInput: number;
   private readonly fetch: typeof fetch;
 
   constructor(
@@ -20,6 +22,7 @@ export class CloudflareDecisionProvider implements DecisionProvider {
     private readonly cfg: { accountId?: string; apiToken?: string; fetchImpl?: typeof fetch; baseUrl?: string },
   ) {
     this.fetch = cfg.fetchImpl ?? fetch;
+    this.usdPerMInput = USD_PER_M_INPUT[model.split("/").pop() ?? ""] ?? USD_PER_M_INPUT.clef!;
   }
 
   get configured() {
@@ -34,7 +37,7 @@ export class CloudflareDecisionProvider implements DecisionProvider {
       method: "POST",
       headers: { Authorization: `Bearer ${this.cfg.apiToken}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: this.model.split("/").pop(), // "clef-flash"
+        model: this.model.split("/").pop(), // "clef" or "clef-flash"
         state: text,
         questions: {
           verdict: { type: "choice", instructions: q.verdict.instructions, criteria: q.verdict.options },

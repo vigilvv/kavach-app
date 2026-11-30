@@ -4,7 +4,10 @@ import type { CheckResult, Stage } from "../lib/check";
 const STAGES: Stage[] = ["transcribe", "understand", "judges", "writer", "opus", "basic_check"];
 /** 850 → "850 ms", 2300 → "2.3 s". */
 const fmt = (ms: number) => (ms < 1000 ? `${Math.max(1, Math.round(ms))} ms` : `${(ms / 1000).toFixed(1)} s`);
-const JUDGE_NAMES: Record<string, string> = { cloudflare: "Cloudflare Clef-flash", openai: "OpenAI Decisions", mock: "Mock judge" };
+const JUDGE_NAMES: Record<string, string> = { cloudflare: "Cloudflare Clef", openai: "OpenAI Decisions", mock: "Mock judge" };
+/** "Cloudflare Clef" or "Cloudflare Clef-flash", from the model id the server reports. */
+const judgeName = (provider: string, model?: string) =>
+  provider === "cloudflare" && model?.endsWith("clef-flash") ? "Cloudflare Clef-flash" : (JUDGE_NAMES[provider] ?? provider);
 
 /** "How Kavach decided": which stages ran, both judges, agreement, why it escalated, time and cost. */
 export function DecisionPanel({ trace, scamTitle }: { trace: CheckResult["trace"]; scamTitle: (id: string) => string }) {
@@ -45,7 +48,7 @@ export function DecisionPanel({ trace, scamTitle }: { trace: CheckResult["trace"
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">
             {trace.judges.map((j) => (
               <li key={j.provider + j.model} className="rounded-xl bg-black/20 p-3 text-sm">
-                <p className="font-medium text-slate-200">{JUDGE_NAMES[j.provider] ?? j.provider}</p>
+                <p className="font-medium text-slate-200">{judgeName(j.provider, j.model)}</p>
                 {j.ok ? (
                   <>
                     <p className="mt-1 text-slate-300">

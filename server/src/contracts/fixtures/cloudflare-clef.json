@@ -1,9 +1,9 @@
 {
   "provider": "cloudflare",
   "source": "docs-sample",
-  "note": "Shape from developers.cloudflare.com/workers-ai/models/clef-flash (checked 2026-11-28). Re-record with `npm run test:live -- --record` once keys are set.",
+  "note": "Shape from developers.cloudflare.com/workers-ai/models/clef-flash (checked 2026-11-28; same shape for clef, 2026-11-30). Re-record with `npm run test:live -- --record` once keys are set.",
   "recordedAt": null,
-  "request": { "method": "POST", "urlPattern": "^https://api\\.cloudflare\\.com/client/v4/accounts/[^/]+/ai/run/@cf/cloudflare/clef-flash$", "authHeader": "authorization", "bodyKeys": ["model", "questions", "state"] },
+  "request": { "method": "POST", "urlPattern": "^https://api\\.cloudflare\\.com/client/v4/accounts/[^/]+/ai/run/@cf/cloudflare/clef(-flash)?$", "authHeader": "authorization", "bodyKeys": ["model", "questions", "state"] },
   "response": {
     "status": 200,
     "body": {
@@ -11,7 +11,7 @@
       "errors": [],
       "messages": [],
       "result": {
-        "model": "clef-flash",
+        "model": "clef",
         "answers": {
           "verdict": { "type": "choice", "choice": "scam", "probabilities": { "scam": 0.91, "likely_scam": 0.06, "unclear": 0.02, "likely_safe": 0.01 }, "confidence": 0.88 },
           "scam_type": { "type": "choice", "choice": "digital_arrest", "probabilities": { "digital_arrest": 0.87, "courier_parcel": 0.1, "other": 0.03 }, "confidence": 0.81 }

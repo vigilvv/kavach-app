@@ -7,7 +7,7 @@ export type ProviderState = "ready" | "mock" | "key not set";
 const state = (env: Env, ...keys: (string | undefined)[]): ProviderState =>
   env.MOCK_PROVIDERS ? "mock" : keys.every(Boolean) ? "ready" : "key not set";
 
-/** "cloudflare:@cf/cloudflare/clef-flash" → { provider, model }. */
+/** "cloudflare:@cf/cloudflare/clef" → { provider, model }. */
 export function parseJudgeSpec(spec: string): { provider: "cloudflare" | "openai" | "mock"; model: string } {
   const i = spec.indexOf(":");
   return { provider: spec.slice(0, i) as "cloudflare" | "openai" | "mock", model: spec.slice(i + 1) };

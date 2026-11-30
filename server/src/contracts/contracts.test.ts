@@ -23,7 +23,7 @@ describe("provider contracts", () => {
   it("Cloudflare Clef-flash", async () => {
     const c = loadContract("cloudflare-clef");
     const f = replayFetch(c);
-    const r = await new CloudflareDecisionProvider("@cf/cloudflare/clef-flash", { accountId: "acct", apiToken: "tok", fetchImpl: f.impl }).judge("story", JUDGE_QUESTIONS, signal());
+    const r = await new CloudflareDecisionProvider("@cf/cloudflare/clef", { accountId: "acct", apiToken: "tok", fetchImpl: f.impl }).judge("story", JUDGE_QUESTIONS, signal());
     expect(requestProblems(c, f.seen[0]!)).toEqual([]);
     expect({ verdict: top(r.verdictProbs), scamType: top(r.scamTypeProbs), inputTokens: r.inputTokens }).toEqual(c.expect);
   });

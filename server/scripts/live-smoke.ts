@@ -64,9 +64,11 @@ async function run(name: string, hasKey: boolean, fixture: string | null, call: 
 }
 
 await run("cloudflare", Boolean(env.CLOUDFLARE_ACCOUNT_ID && env.CLOUDFLARE_API_TOKEN), "cloudflare-clef", async (f) => {
-  const judge = new CloudflareDecisionProvider("@cf/cloudflare/clef-flash", { accountId: env.CLOUDFLARE_ACCOUNT_ID, apiToken: env.CLOUDFLARE_API_TOKEN, fetchImpl: f });
+  // The configured judge-1 model if it is Cloudflare, else Clef.
+  const model = env.DECISION_PRIMARY.startsWith("cloudflare:") ? env.DECISION_PRIMARY.slice("cloudflare:".length) : "@cf/cloudflare/clef";
+  const judge = new CloudflareDecisionProvider(model, { accountId: env.CLOUDFLARE_ACCOUNT_ID, apiToken: env.CLOUDFLARE_API_TOKEN, fetchImpl: f });
   const r = await judge.judge(STORY, JUDGE_QUESTIONS, AbortSignal.timeout(20_000));
-  return `P(scam)=${r.verdictProbs.scam.toFixed(2)}, ${r.inputTokens} input tokens`;
+  return `${model}: P(scam)=${r.verdictProbs.scam.toFixed(2)}, ${r.inputTokens} input tokens`;
 });
 
 await run("openai", Boolean(env.OPENAI_API_KEY), "openai-decisions", async (f) => {

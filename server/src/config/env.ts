@@ -50,7 +50,7 @@ const EnvSchema = z.object({
   ESCALATION_MODEL: withDefault("claude-opus-5-5"),
   ESCALATION_WEB_SEARCH: bool(true),
   // Judges (decision models): "provider:model". Both must agree on SCAM for the fast path.
-  DECISION_PRIMARY: withDefault("cloudflare:@cf/cloudflare/clef-flash").pipe(z.string().regex(/^(cloudflare|openai|mock):.+$/)),
+  DECISION_PRIMARY: withDefault("cloudflare:@cf/cloudflare/clef").pipe(z.string().regex(/^(cloudflare|openai|mock):.+$/)),
   DECISION_SECOND: withDefault("openai:gpt-6-luna").pipe(z.string().regex(/^(cloudflare|openai|mock):.+$/)),
   CLOUDFLARE_ACCOUNT_ID: optionalString,
   CLOUDFLARE_API_TOKEN: optionalString,

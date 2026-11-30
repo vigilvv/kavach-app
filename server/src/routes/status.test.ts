@@ -21,7 +21,7 @@ describe("buildStatus", () => {
 
   it("defaults the judges to Clef-flash and OpenAI Decisions", () => {
     const s = buildStatus(loadEnv({}));
-    expect(s.llm.judges.map((j) => `${j.provider}:${j.model}`)).toEqual(["cloudflare:@cf/cloudflare/clef-flash", "openai:gpt-6-luna"]);
+    expect(s.llm.judges.map((j) => `${j.provider}:${j.model}`)).toEqual(["cloudflare:@cf/cloudflare/clef", "openai:gpt-6-luna"]);
     expect(s.llm.writer.model).toBe("claude-haiku-5-5");
     expect(s.llm.escalation.model).toBe("claude-opus-5-5");
   });
