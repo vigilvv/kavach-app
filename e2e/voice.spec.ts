@@ -55,6 +55,33 @@ test("while checking, only the progress text shows (not the rotating 'Ask' words
   await expect(page.getByTestId("result-sheet")).toBeVisible({ timeout: 25_000 });
 });
 
+test("the card follows the site language: switch to Hindi and back to English", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /start speaking/i }).click();
+  const sheet = page.getByTestId("result-sheet");
+  await expect(sheet).toBeVisible({ timeout: 25_000 });
+  const verdict = page.locator("#result-verdict");
+  await expect(verdict).toHaveAttribute("lang", "en");
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+
+  await page.getByRole("button", { name: /\(English\)/ }).click();
+  await page.getByRole("option", { name: /हिन्दी/ }).click();
+  const reopen = page.getByRole("button", { name: /यह स्कैम है/ });
+  await expect(reopen).toBeVisible(); // translated while the card was closed
+  await reopen.click();
+  await expect(verdict).toHaveAttribute("lang", "hi");
+  await expect(verdict).toContainText("यह स्कैम है");
+  await expect(page.getByTestId("card-translating")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+
+  await page.getByRole("button", { name: /\(Hindi\)/ }).click();
+  await page.getByRole("option", { name: /English/ }).click();
+  await page.getByRole("button", { name: /This is a scam/ }).click();
+  await expect(verdict).toHaveAttribute("lang", "en");
+  await expect(verdict).toContainText("This is a scam");
+});
+
 test("tapping again stops the recording early", async ({ page }) => {
   await page.goto("/");
   const button = page.getByTestId("kavach-button");

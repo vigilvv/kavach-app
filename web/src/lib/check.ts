@@ -1,4 +1,5 @@
 import type { LanguageCode } from "@shared/languages";
+import { useEffect, useState } from "react";
 
 export type Verdict = "scam" | "likely_scam" | "unclear" | "likely_safe";
 export type Stage = "transcribe" | "understand" | "judges" | "writer" | "opus" | "basic_check";
@@ -73,4 +74,61 @@ export async function submitCheck(req: CheckRequest): Promise<CheckOutcome> {
   } catch {
     return { kind: "error" };
   }
+}
+
+export type Card = CheckResult["reply"]["card"];
+
+/** Ask the server for this card in another site language (built-in text, or Haiku for AI-written text). */
+export async function fetchCardIn(result: CheckResult, to: LanguageCode, from: Card, signal?: AbortSignal): Promise<Card> {
+  const res = await fetch("/api/check/card", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      to,
+      verdict: result.verdict,
+      scamType: result.scamType,
+      source: result.reply.source,
+      card: { lang: from.lang, summary: from.summary, redFlags: from.redFlags, steps: from.steps },
+    }),
+    signal,
+  });
+  if (!res.ok) throw new Error(`card ${res.status}`);
+  return ((await res.json()) as { card: Card }).card;
+}
+
+/**
+ * The result card in the current site language. The card follows the site language (the spoken
+ * reply doesn't): on a switch we keep showing the current card, fetch the new one, then swap it in.
+ * Each language is fetched once per result, so switching back is instant.
+ */
+export function useCardInLanguage(result: CheckResult | null, lang: LanguageCode): { card: Card | undefined; pending: boolean; failed: boolean } {
+  const [state, setState] = useState<{ result: CheckResult | null; cards: Partial<Record<LanguageCode, Card>>; shown: LanguageCode | null; failed: LanguageCode[] }>({
+    result: null, cards: {}, shown: null, failed: [],
+  });
+  // New result: start over from the card the check returned.
+  const current = state.result === result ? state : { result, cards: result ? { [result.reply.card.lang]: result.reply.card } : {}, shown: result?.reply.card.lang ?? null, failed: [] };
+  if (current !== state) setState(current);
+
+  const want = current.cards[lang] ? lang : null;
+  useEffect(() => {
+    if (!result) return;
+    if (want) {
+      setState((s) => (s.result === result && s.shown !== want ? { ...s, shown: want } : s));
+      return;
+    }
+    const ac = new AbortController();
+    const from = current.cards[current.shown ?? result.reply.card.lang] ?? result.reply.card;
+    fetchCardIn(result, lang, from, ac.signal)
+      .then((card) => setState((s) => (s.result === result ? { ...s, cards: { ...s.cards, [lang]: card }, shown: lang } : s)))
+      .catch((e: unknown) => {
+        if (e instanceof DOMException && e.name === "AbortError") return;
+        setState((s) => (s.result === result ? { ...s, failed: [...s.failed, lang] } : s));
+      });
+    return () => ac.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- refetch only when the result or language changes
+  }, [result, lang, want]);
+
+  const card = current.shown ? current.cards[current.shown] : undefined;
+  const failed = current.failed.includes(lang);
+  return { card, pending: !!result && current.shown !== lang && !failed, failed: failed && current.shown !== lang };
 }

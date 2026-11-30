@@ -65,6 +65,8 @@
   "result.share": "WhatsApp-ত পঠিয়াওক",
   "result.shareText": "Kavach: {verdict} {title}। {summary} ধন হেৰুৱাইছে? 1930 নম্বৰত কল কৰক। অভিযোগ: cybercrime.gov.in",
   "result.close": "বন্ধ কৰক",
+  "result.translating": "এই কাৰ্ডখন অনুবাদ কৰা হৈছে…",
+  "result.notTranslated": "এই কাৰ্ডখন অনুবাদ কৰিব পৰা নগ'ল, সেয়েহে ই আপোনাৰ পৰীক্ষাৰ ভাষাতেই আছে।",
   "result.followUp": "আৰু এটা প্ৰশ্ন",
   "result.answer": "কৈ উত্তৰ দিয়ক",
   "result.noStory": "আপোনাৰ কথাত পৰীক্ষা কৰিবলগীয়া কোনো কল বা মেছেজ পোৱা নগ'ল। কি হ'ল কওক।",

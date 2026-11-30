@@ -65,6 +65,8 @@
   "result.share": "WhatsApp-এ পাঠান",
   "result.shareText": "Kavach: {verdict} {title}। {summary} টাকা গেছে? 1930-এ ফোন করুন। অভিযোগ: cybercrime.gov.in",
   "result.close": "বন্ধ করুন",
+  "result.translating": "কার্ডটি অনুবাদ করা হচ্ছে…",
+  "result.notTranslated": "কার্ডটি অনুবাদ করা যায়নি, তাই এটি আপনার যাচাইয়ের ভাষাতেই আছে।",
   "result.followUp": "আর একটি প্রশ্ন",
   "result.answer": "বলে উত্তর দিন",
   "result.noStory": "আপনার কথায় যাচাই করার মতো কোনো কল বা মেসেজ পাওয়া গেল না। কী হয়েছিল বলুন।",

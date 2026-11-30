@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { useI18n } from "../i18n";
-import type { CheckResult, Verdict } from "../lib/check";
+import type { Card, CheckResult, Verdict } from "../lib/check";
 import { DecisionPanel } from "./DecisionPanel";
 
 /** "Share on WhatsApp" is hidden for now; set true to bring it back. */
@@ -16,6 +16,10 @@ const TONE: Record<Verdict, { ring: string; bg: string; text: string; dot: strin
 
 interface Props {
   result: CheckResult | null;
+  /** The card in the current site language (useCardInLanguage), and whether a translation is on its way or failed. */
+  card: Card | undefined;
+  translating: boolean;
+  notTranslated: boolean;
   screenshotUrl?: string;
   speaking: boolean;
   onListen: (speed: number) => void;
@@ -26,7 +30,7 @@ interface Props {
 }
 
 /** The answer: verdict, red flags, steps, actions, follow-up and "How Kavach decided". Modal on desktop, bottom sheet on phones. */
-export function ResultSheet({ result, screenshotUrl, speaking, onListen, onSpeakAgain, onAnswerFollowUp, onClose, scamTitle }: Props) {
+export function ResultSheet({ result, card, translating, notTranslated, screenshotUrl, speaking, onListen, onSpeakAgain, onAnswerFollowUp, onClose, scamTitle }: Props) {
   const { t } = useI18n();
   const reduce = useReducedMotion();
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -39,7 +43,6 @@ export function ResultSheet({ result, screenshotUrl, speaking, onListen, onSpeak
     return () => window.removeEventListener("keydown", onKey);
   }, [result, onClose]);
 
-  const card = result?.reply.card;
   const tone = card ? TONE[card.verdict] : TONE.unclear;
   const shareUrl = card
     ? `https://wa.me/?text=${encodeURIComponent(t("result.shareText", { verdict: card.verdictLine, title: card.scamTitle, summary: card.summary }))}`
@@ -75,6 +78,13 @@ export function ResultSheet({ result, screenshotUrl, speaking, onListen, onSpeak
               </p>
               <p className="mt-1 text-sm text-slate-300" lang={card.lang}>{card.scamTitle}</p>
             </div>
+
+            {(translating || notTranslated) && (
+              <p role="status" className="mt-3 flex items-center gap-2 text-sm text-slate-300" data-testid="card-translating">
+                {translating && <span className="size-3 animate-spin rounded-full border-2 border-white/20 border-t-white/70" aria-hidden="true" />}
+                {t(translating ? "result.translating" : "result.notTranslated")}
+              </p>
+            )}
 
             {result.caution && (
               <p role="note" className="mt-3 rounded-xl border border-kavach-amber/30 bg-kavach-amber/10 px-3 py-2 text-sm text-amber-100">{t(`caution.${result.caution}`)}</p>

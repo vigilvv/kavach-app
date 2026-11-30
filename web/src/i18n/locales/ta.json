@@ -65,6 +65,8 @@
   "result.share": "WhatsApp-இல் பகிருங்கள்",
   "result.shareText": "Kavach: {verdict} {title}. {summary} பணம் இழந்தீர்களா? 1930-ஐ அழையுங்கள். புகார்: cybercrime.gov.in",
   "result.close": "மூடு",
+  "result.translating": "இந்த அட்டை மொழிபெயர்க்கப்படுகிறது…",
+  "result.notTranslated": "இந்த அட்டையை மொழிபெயர்க்க முடியவில்லை, அதனால் உங்கள் சரிபார்ப்பின் மொழியிலேயே உள்ளது.",
   "result.followUp": "இன்னும் ஒரு கேள்வி",
   "result.answer": "பேசிப் பதில் சொல்லுங்கள்",
   "result.noStory": "நீங்கள் சொன்னதில் சரிபார்க்க அழைப்போ செய்தியோ கிடைக்கவில்லை. என்ன நடந்தது என்று சொல்லுங்கள்.",

@@ -29,7 +29,7 @@ describe("runCheck routes", () => {
     const r = await runCheck(input(OTP_STORY), deps({ thinker }));
     expect(r).toMatchObject({ status: "ok", verdict: "scam", scamType: "otp_kyc", caution: null });
     expect(r.trace).toMatchObject({ route: "fast", agreement: true, reasons: [], writer: { action: "use" } });
-    expect(thinker.calls).toEqual({ understand: 1, write: 1, escalate: 0 });
+    expect(thinker.calls).toEqual({ understand: 1, write: 1, escalate: 0, translateCard: 0 });
     expect(r.reply.card.steps.join(" ")).toContain("1930");
     expect(r.trace.stages.map((s) => s.stage)).toEqual(["transcribe", "understand", "judges", "writer"]);
   });

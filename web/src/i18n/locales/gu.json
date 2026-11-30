@@ -65,6 +65,8 @@
   "result.share": "WhatsApp પર મોકલો",
   "result.shareText": "Kavach: {verdict} {title}. {summary} પૈસા ગયા? 1930 પર કૉલ કરો. ફરિયાદ: cybercrime.gov.in",
   "result.close": "બંધ કરો",
+  "result.translating": "આ કાર્ડનો અનુવાદ થઈ રહ્યો છે…",
+  "result.notTranslated": "આ કાર્ડનો અનુવાદ થઈ શક્યો નહીં, તેથી તે તમારી તપાસની ભાષામાં જ છે.",
   "result.followUp": "એક વધુ પ્રશ્ન",
   "result.answer": "બોલીને જવાબ આપો",
   "result.noStory": "તમારી વાતમાં તપાસવા જેવો કોઈ કૉલ કે મેસેજ મળ્યો નહીં. શું થયું તે જણાવો.",

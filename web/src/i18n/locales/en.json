@@ -65,6 +65,8 @@
   "result.share": "Share on WhatsApp",
   "result.shareText": "Kavach: {verdict} {title}. {summary} Lost money? Call 1930. Report: cybercrime.gov.in",
   "result.close": "Close",
+  "result.translating": "Translating this card…",
+  "result.notTranslated": "Couldn't translate this card, so it stays in the language of your check.",
   "result.followUp": "One more question",
   "result.answer": "Answer by voice",
   "result.noStory": "Kavach couldn't find a call or message to check in what you said. Please describe what happened.",

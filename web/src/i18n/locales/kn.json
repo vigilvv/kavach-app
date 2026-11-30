@@ -65,6 +65,8 @@
   "result.share": "WhatsApp ನಲ್ಲಿ ಹಂಚಿ",
   "result.shareText": "Kavach: {verdict} {title}. {summary} ಹಣ ಕಳೆದುಕೊಂಡಿರಾ? 1930 ಗೆ ಕರೆ ಮಾಡಿ. ದೂರು: cybercrime.gov.in",
   "result.close": "ಮುಚ್ಚಿ",
+  "result.translating": "ಈ ಕಾರ್ಡ್ ಅನುವಾದವಾಗುತ್ತಿದೆ…",
+  "result.notTranslated": "ಈ ಕಾರ್ಡ್ ಅನುವಾದಿಸಲು ಆಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಇದು ನಿಮ್ಮ ಪರಿಶೀಲನೆಯ ಭಾಷೆಯಲ್ಲೇ ಇದೆ.",
   "result.followUp": "ಇನ್ನೊಂದು ಪ್ರಶ್ನೆ",
   "result.answer": "ಮಾತನಾಡಿ ಉತ್ತರಿಸಿ",
   "result.noStory": "ನೀವು ಹೇಳಿದ್ದರಲ್ಲಿ ಪರಿಶೀಲಿಸಬೇಕಾದ ಕರೆ ಅಥವಾ ಸಂದೇಶ ಕಂಡುಬಂದಿಲ್ಲ. ಏನಾಯಿತು ಎಂದು ಹೇಳಿ.",

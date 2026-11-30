@@ -63,6 +63,8 @@ export function createApp(env: Env, deps: AppDeps = {}) {
     limit: (req) => (req.user ? env.RATE_LIMIT_USER_PER_DAY : env.RATE_LIMIT_ANON_PER_DAY),
   });
   const speakLimit = limiter.middleware({ bucket: "speak", perUser: true, window: istDayWindow, limit: () => env.RATE_LIMIT_SPEAK_PER_DAY });
+  // Re-translating an open result card: same budget as spoken replies (one per card per language).
+  const cardLimit = limiter.middleware({ bucket: "card", perUser: true, window: istDayWindow, limit: () => env.RATE_LIMIT_SPEAK_PER_DAY });
   const authLimit = limiter.middleware({ bucket: "auth", window: hourWindow, limit: () => env.RATE_LIMIT_AUTH_PER_HOUR });
   const app = express();
   app.disable("x-powered-by");
@@ -102,6 +104,7 @@ export function createApp(env: Env, deps: AppDeps = {}) {
     "/api",
     checkRouter(voice, pipeline, {
       limit: checkLimit,
+      cardLimit,
       speechTokens,
       onResult: (r, userId) => {
         checkLog.log(r, userId);

@@ -65,6 +65,8 @@
   "result.share": "WhatsApp-ൽ പങ്കിടുക",
   "result.shareText": "Kavach: {verdict} {title}. {summary} പണം നഷ്ടപ്പെട്ടോ? 1930-ൽ വിളിക്കുക. പരാതി: cybercrime.gov.in",
   "result.close": "അടയ്ക്കുക",
+  "result.translating": "ഈ കാർഡ് വിവർത്തനം ചെയ്യുന്നു…",
+  "result.notTranslated": "ഈ കാർഡ് വിവർത്തനം ചെയ്യാനായില്ല, അതിനാൽ ഇത് നിങ്ങളുടെ പരിശോധനയുടെ ഭാഷയിൽ തന്നെയാണ്.",
   "result.followUp": "ഒരു ചോദ്യം കൂടി",
   "result.answer": "സംസാരിച്ച് മറുപടി നൽകൂ",
   "result.noStory": "നിങ്ങൾ പറഞ്ഞതിൽ പരിശോധിക്കാൻ കോളോ സന്ദേശമോ കണ്ടില്ല. എന്താണ് സംഭവിച്ചതെന്ന് പറയൂ.",

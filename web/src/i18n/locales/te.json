@@ -65,6 +65,8 @@
   "result.share": "WhatsAppలో పంపండి",
   "result.shareText": "Kavach: {verdict} {title}. {summary} డబ్బు పోయిందా? 1930కి కాల్ చేయండి. ఫిర్యాదు: cybercrime.gov.in",
   "result.close": "మూసివేయండి",
+  "result.translating": "ఈ కార్డ్ అనువదిస్తోంది…",
+  "result.notTranslated": "ఈ కార్డ్‌ను అనువదించలేకపోయాం, కాబట్టి ఇది మీ తనిఖీ భాషలోనే ఉంది.",
   "result.followUp": "ఇంకో ప్రశ్న",
   "result.answer": "మాట్లాడి జవాబు ఇవ్వండి",
   "result.noStory": "మీరు చెప్పినదానిలో తనిఖీ చేయాల్సిన కాల్ లేదా మెసేజ్ కనిపించలేదు. ఏం జరిగిందో చెప్పండి.",

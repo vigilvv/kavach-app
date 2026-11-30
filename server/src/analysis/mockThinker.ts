@@ -2,7 +2,7 @@ import type { LanguageCode } from "../config/languages.js";
 import { CONTENT } from "../scams/content.js";
 import type { WriterOutput } from "../scams/replies.js";
 import { MOCK_TRANSCRIPT } from "../voice/providers/mock.js";
-import type { EscalateInput, OpusResult, ScreenshotInput, Thinker, Understanding, WriterInput } from "./claude.js";
+import type { CardText, EscalateInput, OpusResult, ScreenshotInput, Thinker, Understanding, WriterInput } from "./claude.js";
 import type { LlmUsage } from "./pricing.js";
 import { basicCheck } from "./rules.js";
 
@@ -16,7 +16,7 @@ export const MOCK_SCREENSHOT_TEXT = "Dear customer, your KYC is pending. Share t
 /** Deterministic stand-in for Haiku and Opus (MOCK_PROVIDERS=true and tests). Not a real classifier. */
 export class MockThinker implements Thinker {
   readonly configured = true;
-  calls = { understand: 0, write: 0, escalate: 0 };
+  calls = { understand: 0, write: 0, escalate: 0, translateCard: 0 };
 
   constructor(private readonly opts: { writer?: Partial<WriterOutput>; escalate?: Partial<OpusResult> | Error } = {}) {}
 
@@ -30,6 +30,12 @@ export class MockThinker implements Thinker {
       hasStory: transcript.replace(/[\s\p{P}]/gu, "").length > 3, // Unicode-aware: Hindi etc. count
       usage: usage("mock-haiku"),
     };
+  }
+
+  async translateCard(card: CardText, _from: LanguageCode, to: LanguageCode): Promise<{ card: CardText; usage: LlmUsage }> {
+    this.calls.translateCard++;
+    const tag = (x: string) => `[${to}] ${x}`;
+    return { card: { summary: tag(card.summary), redFlags: card.redFlags.map(tag), steps: card.steps.map(tag) }, usage: usage("mock-haiku") };
   }
 
   async write(input: WriterInput): Promise<{ output: WriterOutput; usage: LlmUsage }> {

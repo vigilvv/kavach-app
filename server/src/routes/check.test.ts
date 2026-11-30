@@ -80,3 +80,36 @@ describe("POST /api/check", () => {
     expect(res.body.fallback).toBe("browser");
   });
 });
+
+describe("POST /api/check/card (site language switched with a card open)", () => {
+  const card = { lang: "hi", summary: "सार", redFlags: ["संकेत 1", "संकेत 2"], steps: ["कदम 1", "1930 पर कॉल करें"] };
+  const body = { to: "en", verdict: "scam", scamType: "digital_arrest", source: "writer", card };
+
+  it("translates AI-written text with Haiku; verdict line and scam name come from built-in text", async () => {
+    const thinker = new MockThinker();
+    const a = createApp(env, { ...memoryStores(), pipeline: { thinker, judges: [], threshold: 0.85 } });
+    const res = await request(a).post("/api/check/card").send(body);
+    expect(res.status).toBe(200);
+    expect(res.body.card).toMatchObject({ lang: "en", verdict: "scam", verdictLine: "This is a scam.", scamTitle: "Digital arrest", summary: "[en] सार" });
+    expect(res.body.card.steps).toEqual(["[en] कदम 1", "[en] 1930 पर कॉल करें"]);
+    expect(thinker.calls.translateCard).toBe(1);
+  });
+
+  it("rebuilds a pre-written (basic check / fallback) card from built-in text with no AI call", async () => {
+    const thinker = new MockThinker();
+    const a = createApp(env, { ...memoryStores(), pipeline: { thinker, judges: [], threshold: 0.85 } });
+    const res = await request(a).post("/api/check/card").send({ ...body, source: "fallback", to: "ta" });
+    expect(res.status).toBe(200);
+    expect(res.body.card.lang).toBe("ta");
+    expect(res.body.card.steps.some((s: string) => s.includes("1930"))).toBe(true);
+    expect(thinker.calls.translateCard).toBe(0);
+  });
+
+  it("says 'key not set' without an AI key, and validates the body", async () => {
+    const thinker = Object.assign(new MockThinker(), { configured: false });
+    const a = createApp(env, { ...memoryStores(), pipeline: { thinker, judges: [], threshold: 0.85 } });
+    expect((await request(a).post("/api/check/card").send(body)).status).toBe(503);
+    expect((await request(a).post("/api/check/card").send({ ...body, to: "xx" })).status).toBe(400);
+    expect((await request(a).post("/api/check/card").send({ ...body, scamType: "nope" })).status).toBe(400);
+  });
+});

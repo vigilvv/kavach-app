@@ -10,7 +10,7 @@ import { ScreenshotPicker } from "../components/ScreenshotPicker";
 import { TrendingSection } from "../components/TrendingSection";
 import { useI18n } from "../i18n";
 import { BrowserRecognizer, canRecognizeInBrowser } from "../lib/browserSpeech";
-import { type CheckResult, submitCheck } from "../lib/check";
+import { type CheckResult, submitCheck, useCardInLanguage } from "../lib/check";
 import type { Screenshot } from "../lib/screenshot";
 import { type Recording, useRecorder } from "../lib/useRecorder";
 import { useStatus } from "../lib/useStatus";
@@ -29,6 +29,9 @@ export function Home() {
   const [checking, setChecking] = useState(false);
   const [progress, setProgress] = useState<Progress>("understanding");
   const [result, setResult] = useState<CheckResult | null>(null);
+  // The card follows the site language (fetched as soon as it changes, even with the card closed);
+  // the spoken reply stays in the language the user spoke.
+  const { card, pending: cardTranslating, failed: cardNotTranslated } = useCardInLanguage(result, uiLang);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   const [speaking, setSpeaking] = useState(false);
@@ -197,7 +200,7 @@ export function Home() {
           )}
           {result && !sheetOpen && !checking && (
             <motion.button key="reopen" type="button" onClick={() => setSheetOpen(true)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-6 inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 text-sm hover:bg-white/10">
-              {t("result.label")}: {result.reply.card.verdictLine}
+              {t("result.label")}: {(card ?? result.reply.card).verdictLine}
             </motion.button>
           )}
         </AnimatePresence>
@@ -210,6 +213,9 @@ export function Home() {
 
       <ResultSheet
         result={sheetOpen ? result : null}
+        card={card}
+        translating={cardTranslating}
+        notTranslated={cardNotTranslated}
         screenshotUrl={shot?.url}
         speaking={speaking}
         onListen={(speed) => result && void say(result, speed)}
@@ -222,7 +228,7 @@ export function Home() {
           stopSpeaking();
           setSheetOpen(false);
         }}
-        scamTitle={(id) => (result && id === result.scamType ? result.reply.card.scamTitle : id.replaceAll("_", " "))}
+        scamTitle={(id) => (result && id === result.scamType ? (card ?? result.reply.card).scamTitle : id.replaceAll("_", " "))}
       />
     </>
   );
