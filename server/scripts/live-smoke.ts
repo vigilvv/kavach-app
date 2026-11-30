@@ -95,7 +95,8 @@ await run("elevenlabs", Boolean(env.ELEVENLABS_API_KEY), "elevenlabs-stt", async
 await run("anthropic", Boolean(env.ANTHROPIC_API_KEY), "anthropic-understand", async (f) => {
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, fetch: f, maxRetries: 0 });
   const u = await new AnthropicThinker({ writerModel: env.WRITER_MODEL, escalationModel: env.ESCALATION_MODEL, webSearch: false, client }).understand(STORY, "en");
-  return `Haiku understood the story: hasStory=${u.hasStory}, cost $${u.usage.costUsd.toFixed(5)}`;
+  const x = u.usage;
+  return `${x.model}: hasStory=${u.hasStory}, moneyAlreadySent=${u.moneyAlreadySent}, tokens in ${x.inputTokens} / out ${x.outputTokens} / cache read ${x.cacheReadTokens} / cache write ${x.cacheWriteTokens}, cost $${x.costUsd.toFixed(5)} | english: "${u.english.slice(0, 120)}"`;
 });
 
 // Free, no key: just checks the feed still parses.
