@@ -6,7 +6,7 @@ import { NEWS_TYPE_IDS } from "../news/types.js";
 
 const Query = z.object({
   lang: z.enum(LANGUAGES.map((l) => l.code) as [LanguageCode, ...LanguageCode[]]).default("en"),
-  limit: z.coerce.number().int().min(1).max(20).default(5),
+  limit: z.coerce.number().int().min(1).max(50).default(5),
   /** Related news for a result card: stories of this type first. */
   type: z.enum(NEWS_TYPE_IDS).optional(),
 });

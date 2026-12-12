@@ -124,7 +124,7 @@ export interface NewsBackfillDeps {
   writer: NewsWriter;
   /** How far back to look, in days. */
   days: number;
-  /** Stories to pick in all, spread over `batches` equal date windows (newest window first). */
+  /** Stories to pick in all, spread over `batches` equal date windows (oldest window first). */
   total: number;
   batches?: number;
   fetchCandidates?: (query: string, maxAgeHours: number) => Promise<Candidate[]>;
@@ -151,7 +151,8 @@ export async function runNewsBackfill(deps: NewsBackfillDeps) {
   let picked = 0;
   let costUsd = 0;
   let searches = 0;
-  for (let b = 0; b < batches && picked < deps.total; b++) {
+  // Oldest window first, so a small top-up reaches the start of the period.
+  for (let b = batches - 1; b >= 0 && picked < deps.total; b--) {
     const before = istDate(new Date(now.getTime() + 86_400_000 - b * step));
     const after = istDate(new Date(now.getTime() - (b + 1) * step));
     const candidates = await fetchFor(buildRangeQuery(after, before), maxAgeHours);

@@ -231,8 +231,8 @@ describe("news start date and backfill (D-85)", () => {
     };
     const out = await runNewsBackfill({ store, writer, days: 28, total: 10, fetchCandidates, findThumbnail: async () => null, now: () => FIXTURE_NOW, log: () => {} });
     expect(queries).toHaveLength(4);
-    expect(queries[0]).toMatch(/after:2026-11-21 before:2026-11-29$/);
-    expect(queries[3]).toMatch(/after:2026-10-31 before:2026-11-08$/);
+    expect(queries[0]).toMatch(/after:2026-10-31 before:2026-11-08$/); // oldest window first
+    expect(queries[3]).toMatch(/after:2026-11-21 before:2026-11-29$/);
     expect(out.picked).toBe(10);
     expect(writer.calls.pick).toBe(4);
     expect(new Set(store.stories.map((s) => s.googleUrl)).size).toBe(10); // no repeats across weeks

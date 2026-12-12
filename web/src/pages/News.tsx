@@ -5,7 +5,7 @@ import { useI18n } from "../i18n";
 import { type NewsItem, useNews } from "../lib/news";
 
 /** API maximum (server/src/routes/news.ts). */
-const ALL_NEWS = 20;
+const ALL_NEWS = 50;
 
 /** /news: every stored scam story, newest first, with AI summaries in the site language. */
 export function News() {

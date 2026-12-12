@@ -34,7 +34,7 @@ async function main() {
     console.error(JSON.stringify(await runNewsJob({ store, writer, perDay, force: true, log })));
   } else if (cmd === "backfill") {
     if (!writer.configured) throw new Error("live news is off (needs ANTHROPIC_API_KEY, NEWS_ENABLED=true, MOCK_PROVIDERS=false)");
-    const [, , days = "30", count = "20"] = process.argv.slice(2);
+    const [, days = "30", count = "20"] = process.argv.slice(2); // [cmd, days, count]
     console.error(JSON.stringify(await runNewsBackfill({ store, writer, days: Number(days), total: Number(count), log })));
   } else if (cmd === "translate") {
     if (!writer.configured) throw new Error("live news is off (needs ANTHROPIC_API_KEY, NEWS_ENABLED=true, MOCK_PROVIDERS=false)");
