@@ -126,7 +126,7 @@ export function createApp(env: Env, deps: AppDeps = {}) {
   app.use("/api", authRouter(users, sessions, checkLog, authLimit));
   app.use("/api", ai);
   app.use("/api", trendsRouter());
-  app.use("/api", insightsRouter(deps.insights ?? queryInsights, deps.insights ? 0 : 15_000));
+  app.use("/api", insightsRouter(deps.insights ?? ((range) => queryInsights(range, { mock: env.MOCK_PROVIDERS })), deps.insights ? 0 : 15_000));
   if (deps.news) app.use("/api", newsRouter(deps.news));
   app.use("/api", (_req, res) => {
     res.status(404).json({ error: "not found" });

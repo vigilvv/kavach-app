@@ -1,7 +1,7 @@
 import type { LanguageCode } from "@shared/languages";
 
 export type InsightRange = "day" | "week" | "month";
-export type Route = "fast" | "opus" | "basic";
+export type Route = "fast" | "opus";
 
 export interface Insights {
   range: InsightRange;

@@ -32,8 +32,8 @@ describe("buildInsights", () => {
   });
 
   it("lists every route in a fixed order with shares, zeros included", () => {
-    expect(out.routes.map((r) => [r.route, r.count, r.share])).toEqual([["fast", 7, 0.7], ["opus", 3, 0.3], ["basic", 0, 0]]);
-    expect(out.routes[2]!.avgLatencyMs).toBeNull();
+    expect(out.routes.map((r) => [r.route, r.count, r.share])).toEqual([["fast", 7, 0.7], ["opus", 3, 0.3]]);
+    expect(out.routes.some((r) => (r.route as string) === "basic")).toBe(false); // no-AI checks are never listed (D-86)
   });
 
   it("lists every verdict in a fixed order", () => {

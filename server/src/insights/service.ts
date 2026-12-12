@@ -5,14 +5,15 @@ import { contentFor } from "../scams/content.js";
 import { SCAM_TYPES, type ScamTypeId } from "../scams/taxonomy.js";
 
 /**
- * Public, read-only metrics for /insights. Counts only real checks (demo seed
- * rows are excluded: their latency and cost are made up) and only anonymous
- * aggregates: no text, no users, no IPs.
+ * Public, read-only metrics for /insights. Counts only real AI checks: demo seed rows
+ * (made-up latency and cost) and no-AI basic checks are excluded, and so is mock-provider
+ * test data unless the server itself runs with mock providers (D-86). Anonymous
+ * aggregates only: no text, no users, no IPs.
  */
 export const INSIGHT_RANGES = ["day", "week", "month"] as const;
 export type InsightRange = (typeof INSIGHT_RANGES)[number];
 
-export const ROUTES = ["fast", "opus", "basic"] as const;
+export const ROUTES = ["fast", "opus"] as const;
 export type Route = (typeof ROUTES)[number];
 const VERDICTS = ["scam", "likely_scam", "unclear", "likely_safe"] as const;
 
@@ -123,9 +124,12 @@ const since = (range: InsightRange) =>
 /** Old rows (before the route column) get their route from the stages that ran. */
 const ROUTE_EXPR = sql`coalesce(route, CASE WHEN 'opus' = ANY(tiers_used) THEN 'opus' WHEN 'basic_check' = ANY(tiers_used) THEN 'basic' ELSE 'fast' END)`;
 
-export async function queryInsights(range: InsightRange): Promise<InsightRows> {
+export async function queryInsights(range: InsightRange, opts: { mock?: boolean } = {}): Promise<InsightRows> {
   const from = since(range);
-  const where = sql`NOT is_seed AND created_at >= ${from}`;
+  // Real AI checks cost something; mock runs cost ₹0 and use the "mock" voice provider.
+  const realOnly = opts.mock ? sql`` : sql` AND cost_inr > 0 AND coalesce(voice_provider, '') <> 'mock'`;
+  const where = sql`NOT is_seed AND created_at >= ${from} AND ${ROUTE_EXPR} <> 'basic'${realOnly}`;
+  const eventsWhere = opts.mock ? sql`created_at >= ${from}` : sql`created_at >= ${from} AND provider <> 'mock'`;
   const unit = range === "day" ? "hour" : "day";
   const step = range === "day" ? sql`interval '1 hour'` : sql`interval '1 day'`;
   const fmt = range === "day" ? "YYYY-MM-DD\"T\"HH24:00" : "YYYY-MM-DD";
@@ -145,7 +149,7 @@ export async function queryInsights(range: InsightRange): Promise<InsightRows> {
       FROM generate_series(date_trunc('day', now() AT TIME ZONE ${TZ}) - make_interval(days => ${DAYS[range]}), date_trunc(${unit}, now() AT TIME ZONE ${TZ}), ${step}) AS b(t)
       LEFT JOIN (SELECT date_trunc(${unit}, created_at AT TIME ZONE ${TZ}) AS t, count(*) AS n FROM checks WHERE ${where} GROUP BY 1) x ON x.t = b.t
       ORDER BY b.t`),
-    db.execute(sql`SELECT kind, provider, outcome, count(*)::int AS n, avg(latency_ms)::float8 AS avg_latency FROM provider_events WHERE created_at >= ${from} GROUP BY 1, 2, 3`),
+    db.execute(sql`SELECT kind, provider, outcome, count(*)::int AS n, avg(latency_ms)::float8 AS avg_latency FROM provider_events WHERE ${eventsWhere} GROUP BY 1, 2, 3`),
   ]);
 
   return {

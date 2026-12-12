@@ -134,13 +134,14 @@ describe("rate limits in Postgres", () => {
 
 describe("insights and trends SQL", () => {
   it("insights count only real checks, with routes, verdicts and an hourly series", async () => {
-    const day = await queryInsights("day");
-    const real = await count(sql`SELECT count(*) AS n FROM checks WHERE NOT is_seed AND created_at >= (date_trunc('day', now() AT TIME ZONE 'Asia/Kolkata') AT TIME ZONE 'Asia/Kolkata')`);
+    // This suite runs with mock providers, so its checks count only in mock mode; basic checks never do.
+    const day = await queryInsights("day", { mock: true });
+    const real = await count(sql`SELECT count(*) AS n FROM checks WHERE NOT is_seed AND coalesce(route, '') <> 'basic' AND created_at >= (date_trunc('day', now() AT TIME ZONE 'Asia/Kolkata') AT TIME ZONE 'Asia/Kolkata')`);
     expect(day.totals.checks).toBe(real);
     expect(day.routes.reduce((s, r) => s + r.n, 0)).toBe(real);
     expect(day.series.reduce((s, b) => s + b.n, 0)).toBe(real);
     expect(day.series[0]!.t).toMatch(/T00:00$/);
-    const month = await queryInsights("month");
+    const month = await queryInsights("month", { mock: true });
     expect(month.series).toHaveLength(30);
     const res = await request(app()).get("/api/insights?range=week&lang=hi");
     expect(res.status).toBe(200);
@@ -165,6 +166,23 @@ describe("insights and trends SQL", () => {
     expect(after.totals.live_sample).toBe(18);
     expect(await count(sql`SELECT count(*) AS n FROM provider_events WHERE is_live_sample`)).toBe(LIVE_SAMPLE.providerEvents.length);
     expect(await count(sql`SELECT count(*) AS n FROM checks WHERE is_live_sample AND (redacted_text IS NOT NULL OR user_id IS NOT NULL)`)).toBe(0);
+  });
+
+  it("insights count only real AI checks: no basic checks, and mock data only in mock mode (D-86)", async () => {
+    const before = await queryInsights("day");
+    const beforeMock = await queryInsights("day", { mock: true });
+    await db.execute(sql`INSERT INTO checks (scam_type, verdict, language, route, latency_ms, cost_inr, voice_provider) VALUES
+      ('digital_arrest', 'likely_scam', 'en', 'basic', 20, 0, 'browser'),
+      ('digital_arrest', 'scam', 'en', 'fast', 900, 0, 'mock'),
+      ('otp_kyc', 'scam', 'hi', 'fast', 9000, 0.08, 'elevenlabs')`);
+    await db.execute(sql`INSERT INTO provider_events (kind, provider, outcome, latency_ms) VALUES ('llm', 'mock', 'ok', 5)`);
+    const after = await queryInsights("day");
+    expect(after.totals.checks - before.totals.checks).toBe(1); // only the real AI check
+    expect(after.routes.some((r) => r.route === "basic")).toBe(false);
+    expect(after.providers.some((p) => p.provider === "mock")).toBe(false);
+    const afterMock = await queryInsights("day", { mock: true });
+    expect(afterMock.totals.checks - beforeMock.totals.checks).toBe(2); // + the mock check, still no basic
+    expect(afterMock.providers.some((p) => p.provider === "mock")).toBe(true);
   });
 
   it("demo seed fills a year once; insights ignore it, trends include it", async () => {

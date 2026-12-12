@@ -193,7 +193,6 @@
   "insights.routes": "ପ୍ରତି ଯାଞ୍ଚର ଉତ୍ତର କିପରି ମିଳିଲା",
   "insights.route.fast": "ଶୀଘ୍ର ଉତ୍ତର (ଦୁଇ ଯାଞ୍ଚ + Haiku)",
   "insights.route.opus": "ବିଶେଷଜ୍ଞ ଯାଞ୍ଚ (Claude Sonnet)",
-  "insights.route.basic": "ମୌଳିକ ଯାଞ୍ଚ (AI ଉପଲବ୍ଧ ନାହିଁ)",
   "insights.routeStats": "ହାରାହାରି {seconds} ସେ · ପ୍ରତିଟି {cost}",
   "insights.verdicts": "ଫଳାଫଳ",
   "insights.verdict.scam": "ଠକେଇ",
