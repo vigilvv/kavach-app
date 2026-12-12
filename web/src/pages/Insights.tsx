@@ -7,7 +7,7 @@ import { useStatus } from "../lib/useStatus";
 
 const RANGES: InsightRange[] = ["day", "week", "month"];
 const KIND_KEY: Record<string, MessageKey> = { stt: "insights.kind.stt", tts: "insights.kind.tts", llm: "insights.kind.llm" };
-const PROVIDER_NAMES: Record<string, string> = { elevenlabs: "ElevenLabs", cloudflare: "Cloudflare Clef", openai: "OpenAI Decisions", anthropic: "Anthropic", mock: "Mock", browser: "Browser" };
+const PROVIDER_NAMES: Record<string, string> = { elevenlabs: "ElevenLabs", cloudflare: "Cloudflare Clef", openai: "OpenAI Decisions", anthropic: "Anthropic", mock: "Mock", browser: "Browser", whatsapp: "WhatsApp" };
 
 /** /insights: public, anonymous metrics of real checks (demo seed data excluded). */
 export function Insights() {

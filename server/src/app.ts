@@ -25,6 +25,8 @@ import { insightsRouter } from "./routes/insights.js";
 import { type InsightRange, type InsightRows, queryInsights } from "./insights/service.js";
 import { voiceRouter } from "./routes/voice.js";
 import { createVoiceRouter, type VoiceRouter } from "./voice/index.js";
+import type { WhatsAppClient } from "./whatsapp/client.js";
+import { createWhatsAppBot, type WhatsAppBot } from "./whatsapp/router.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const WEB_DIST = process.env.WEB_DIST ?? path.resolve(here, "../../web/dist");
@@ -44,6 +46,12 @@ export interface AppDeps {
   insights?: (range: InsightRange) => Promise<InsightRows>;
   /** JWT / token secret (defaults to JWT_SECRET or a random one per boot). */
   secret?: string;
+  /** WhatsApp sender (tests pass a fake; default: Meta Graph API). */
+  whatsapp?: WhatsAppClient;
+  /** WhatsApp voice-note encoder (tests skip ffmpeg). */
+  toVoiceNote?: (audio: Buffer) => Promise<Buffer>;
+  /** Receives the bot, so tests can wait for its replies. */
+  onWhatsAppBot?: (bot: WhatsAppBot) => void;
 }
 
 export function createApp(env: Env, deps: AppDeps = {}) {
@@ -56,7 +64,8 @@ export function createApp(env: Env, deps: AppDeps = {}) {
   const checkLog = deps.checkLog ?? new PgCheckLog();
   // Tests with in-memory stores don't write provider events to Postgres.
   const onProviderEvent = deps.onProviderEvent ?? (deps.checkLog ? () => {} : logProviderEvent);
-  const limiter = new RateLimiter(deps.limits ?? new PgRateLimitStore(), secret);
+  const limitStore = deps.limits ?? new PgRateLimitStore();
+  const limiter = new RateLimiter(limitStore, secret);
   const checkLimit = limiter.middleware({
     bucket: "check",
     perUser: true,
@@ -89,6 +98,24 @@ export function createApp(env: Env, deps: AppDeps = {}) {
       crossOriginEmbedderPolicy: false,
     }),
   );
+  // WhatsApp webhook: before the JSON parser, because Meta's signature covers the raw body.
+  // Uses the full providers: Meta's test number only delivers to the numbers listed in Meta (plus the optional allowlist).
+  const whatsapp = createWhatsAppBot(env, {
+    pipeline,
+    limits: limitStore,
+    voice,
+    secret,
+    client: deps.whatsapp,
+    toVoiceNote: deps.toVoiceNote,
+    onResult: (res) => {
+      checkLog.log(res);
+      if (res.status === "ok") llmEventsFromTrace(res.trace, env.MOCK_PROVIDERS).forEach(onProviderEvent);
+      deps.onCheck?.(res);
+    },
+  });
+  deps.onWhatsAppBot?.(whatsapp);
+  app.use("/api/whatsapp", whatsapp.router);
+
   app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());
   app.use(sessions.attach());

@@ -83,6 +83,17 @@ const EnvSchema = z.object({
   NEWS_MODEL: withDefault("claude-haiku-5-5"),
   NEWS_WEB_SEARCH_TOOL: withDefault("web_search_20250305").pipe(z.enum(["web_search_20250305", "web_search_20260209"])),
 
+  // WhatsApp bot (Meta Cloud API): on only when the first four are set.
+  WHATSAPP_PHONE_NUMBER_ID: optionalString,
+  WHATSAPP_ACCESS_TOKEN: optionalString,
+  WHATSAPP_APP_SECRET: optionalString,
+  WHATSAPP_VERIFY_TOKEN: optionalString,
+  /** Not used by the code; kept with the others for Meta API calls by hand. */
+  WHATSAPP_BUSINESS_ACCOUNT_ID: optionalString,
+  /** Optional allowlist: "919800000000,919811111111". Unset = anyone (still rate limited). */
+  WHATSAPP_ALLOWED_NUMBERS: optionalString,
+  RATE_LIMIT_WHATSAPP_PER_DAY: int(20),
+
   // Per India day; 0 turns a limit off. Checks: per IP when anonymous, per account when logged in.
   RATE_LIMIT_ANON_PER_DAY: int(3), // D-74: 3 free checks a day without login
   RATE_LIMIT_USER_PER_DAY: int(20), // D-74: 20 a day when logged in

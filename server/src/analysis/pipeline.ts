@@ -38,6 +38,11 @@ export interface CheckInput {
   transcript: { text: string; language: LanguageCode | null; provider: string | null; latencyMs?: number };
   screenshot?: ScreenshotInput;
   uiLang: LanguageCode;
+  /**
+   * Screenshot with no words (WhatsApp): picks the card and spoken language from the text read
+   * off the screenshot. Unset (website): languages come from speech and the UI.
+   */
+  languageOfScreenshot?: (screenshotText: string) => LanguageCode;
 }
 
 export type Caution = "basic_check" | "opus_unavailable" | "no_ai_writer";
@@ -71,8 +76,8 @@ export async function runCheck(input: CheckInput, deps: PipelineDeps): Promise<C
   const started = performance.now();
   const stages: StageTrace[] = [];
   const costs: Array<{ label: string; usd: number }> = [];
-  const spokenLang = input.transcript.language ?? input.uiLang;
-  const ctxBase = { cardLang: input.uiLang, spokenLang };
+  let spokenLang = input.transcript.language ?? input.uiLang;
+  let cardLang = input.uiLang;
   const time = async <T>(fn: () => Promise<T>) => {
     const t0 = performance.now();
     const value = await fn();
@@ -109,7 +114,9 @@ export async function runCheck(input: CheckInput, deps: PipelineDeps): Promise<C
   const shot = redact(understanding.screenshotText);
   const english = redact(understanding.english);
   redactions += redactedCount(shot) + redactedCount(english);
-  const native = shot.text ? `${spoken.text}\n[Screenshot] ${shot.text}` : spoken.text;
+  const native = shot.text ? (spoken.text ? `${spoken.text}\n[Screenshot] ${shot.text}` : `[Screenshot] ${shot.text}`) : spoken.text;
+  if (input.languageOfScreenshot && !spoken.text.trim() && shot.text.trim()) spokenLang = cardLang = input.languageOfScreenshot(shot.text);
+  const ctxBase = { cardLang, spokenLang };
 
   const baseTrace = () => ({ redactions, voiceProvider: input.transcript.provider });
   const finish = (r: Omit<CheckResult, "transcript" | "trace">, t: Pick<DecisionTrace, "judges" | "agreement" | "route" | "reasons" | "writer">): CheckResult => {

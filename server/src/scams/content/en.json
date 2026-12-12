@@ -115,5 +115,18 @@
       "redFlags": ["Pressure to act fast", "Request for money, OTP or personal details", "Contact from someone you don't know"],
       "steps": ["Stop and talk to someone you trust before you act.", "Don't share OTP, PIN or bank details."]
     }
+  },
+  "whatsapp": {
+    "welcome": "Hi, I'm Kavach. Forward or type the message, call or offer you're unsure about, and I'll tell you if it looks like a scam. You can also send a voice note in your language, or a screenshot.",
+    "textOnly": "I can check typed messages, voice notes and screenshots. Please send one of those.",
+    "imageFailed": "I couldn't open that picture. Please send it again as a photo, or send a voice note.",
+    "notHeard": "Couldn't hear clearly. Move somewhere quieter and try again.",
+    "voiceDown": "I couldn't listen to your voice note right now. Please try again in a minute, or type the message.",
+    "youSaid": "You said",
+    "limit": "You've used today's checks. Please try again tomorrow. If you've lost money, call 1930 now.",
+    "basicCheck": "Basic check only: Kavach's AI couldn't be reached, so this is based on keywords. Please be careful.",
+    "redFlags": "Warning signs",
+    "steps": "What to do now",
+    "footer": "Kavach is still in development. Don't rely on it alone: if in doubt, call 1930."
   }
 }
