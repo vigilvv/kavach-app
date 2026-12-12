@@ -16,8 +16,20 @@ export function hasFfmpeg(): Promise<boolean> {
  * Used as a retry when a provider rejects the original format.
  */
 export function toWav16kMono(input: Buffer, timeoutMs = 15_000): Promise<Buffer> {
+  return ffmpeg(input, ["-ac", "1", "-ar", "16000", "-f", "wav"], timeoutMs);
+}
+
+/**
+ * Re-encode spoken audio (ElevenLabs MP3) to a WhatsApp voice note: OGG/Opus, mono.
+ * 24 kbit/s keeps about 2.5 minutes under Meta's 512 KB play-button limit.
+ */
+export function toVoiceNote(input: Buffer, timeoutMs = 15_000): Promise<Buffer> {
+  return ffmpeg(input, ["-ac", "1", "-ar", "48000", "-c:a", "libopus", "-b:a", "24k", "-application", "voip", "-f", "ogg"], timeoutMs);
+}
+
+function ffmpeg(input: Buffer, outArgs: string[], timeoutMs: number): Promise<Buffer> {
   return new Promise((resolve, reject) => {
-    const p = spawn("ffmpeg", ["-hide_banner", "-loglevel", "error", "-i", "pipe:0", "-ac", "1", "-ar", "16000", "-f", "wav", "pipe:1"]);
+    const p = spawn("ffmpeg", ["-hide_banner", "-loglevel", "error", "-i", "pipe:0", ...outArgs, "pipe:1"]);
     const out: Buffer[] = [];
     let err = "";
     const timer = setTimeout(() => {

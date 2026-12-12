@@ -10,7 +10,7 @@ import { CONTENT } from "../scams/content.js";
 import { memoryStores } from "../testing/memory.js";
 import { MockVoiceProvider } from "../voice/providers/mock.js";
 import { VoiceRouter } from "../voice/router.js";
-import { GraphWhatsAppClient, validSignature, type WhatsAppClient } from "./client.js";
+import { GraphWhatsAppClient, validSignature, type WhatsAppClient, WhatsAppError } from "./client.js";
 import { guessLanguage } from "./format.js";
 import type { WhatsAppBot } from "./router.js";
 
@@ -21,9 +21,23 @@ const keys = { MOCK_PROVIDERS: "true", WHATSAPP_PHONE_NUMBER_ID: "123", WHATSAPP
 
 class FakeWhatsApp implements WhatsAppClient {
   sent: Array<{ to: string; body: string }> = [];
+  voices: Array<{ to: string; ogg: Buffer }> = [];
   typing: string[] = [];
+  /** media id → bytes; a missing id fails like an expired media URL. */
+  media = new Map<string, Buffer>([
+    ["note-story", Buffer.alloc(5_000, 1)], // the mock speech-to-text hears a Hindi "digital arrest" story
+    ["note-silent", Buffer.alloc(100)], // too short: heard as silence
+  ]);
   async sendText(to: string, body: string) {
     this.sent.push({ to, body });
+  }
+  async sendVoice(to: string, ogg: Buffer) {
+    this.voices.push({ to, ogg });
+  }
+  async downloadMedia(id: string) {
+    const data = this.media.get(id);
+    if (!data) throw new WhatsAppError(404, null);
+    return { data, mimeType: "audio/ogg; codecs=opus" };
   }
   async markReadTyping(id: string) {
     this.typing.push(id);
@@ -39,6 +53,7 @@ function setup(extra: Record<string, string> = {}) {
     voice: new VoiceRouter({ providers: [new MockVoiceProvider()] }),
     pipeline: { thinker: new MockThinker(), judges: [new MockDecisionProvider("a"), new MockDecisionProvider("b")], threshold: 0.85 },
     whatsapp: wa,
+    toVoiceNote: async (a) => Buffer.concat([Buffer.from("OggS"), a]),
     onWhatsAppBot: (b) => (bot = b),
     onCheck: (r) => checks.push(r),
   });
@@ -126,9 +141,65 @@ describe("WhatsApp messages", () => {
     expect(wa.sent.map((s) => s.body)).toEqual([CONTENT.en.whatsapp.welcome, CONTENT.hi.whatsapp.welcome]);
   });
 
-  it("voice notes and images get the 'text only for now' line", async () => {
+  const voiceNote = (id: string) => ({ type: "audio", audio: { id, mime_type: "audio/ogg; codecs=opus", voice: true } });
+
+  it("a voice note is heard, checked, and answered with the card plus a voice note in the language spoken", async () => {
     const { wa, checks, send } = setup();
-    await send({ type: "audio", audio: { id: "media1", mime_type: "audio/ogg; codecs=opus" } });
+    await send(voiceNote("note-story"));
+    expect(checks).toHaveLength(1);
+    expect(checks[0]!.verdict).toBe("scam");
+    expect(checks[0]!.reply.card.lang).toBe("hi");
+    expect(checks[0]!.reply.spoken.lang).toBe("hi");
+    expect(wa.sent).toHaveLength(1);
+    expect(wa.sent[0]!.body.startsWith(`🎙️ *${CONTENT.hi.whatsapp.youSaid}:* _मुझे एक कॉल आया`)).toBe(true);
+    expect(wa.sent[0]!.body).toContain(CONTENT.hi.whatsapp.footer);
+    expect(wa.voices).toHaveLength(1);
+    expect(wa.voices[0]!.to).toBe(USER);
+    expect(wa.voices[0]!.ogg.subarray(0, 4).toString()).toBe("OggS");
+  });
+
+  it("a typed message gets no voice note back", async () => {
+    const { wa, text } = setup();
+    await text("Your electricity will be cut tonight, call this number");
+    expect(wa.sent).toHaveLength(1);
+    expect(wa.voices).toHaveLength(0);
+  });
+
+  it("a silent voice note gets 'couldn't hear', with no check", async () => {
+    const { wa, checks, send } = setup();
+    await send(voiceNote("note-silent"));
+    expect(checks).toHaveLength(0);
+    expect(wa.sent[0]!.body).toBe(CONTENT.en.whatsapp.notHeard);
+  });
+
+  it("a voice note that can't be fetched gets 'try again or type'", async () => {
+    const { wa, checks, send } = setup();
+    await send(voiceNote("expired"));
+    expect(checks).toHaveLength(0);
+    expect(wa.sent[0]!.body).toBe(CONTENT.en.whatsapp.voiceDown);
+  });
+
+  it("if the voice reply fails, the card still arrives", async () => {
+    const { wa, checks, send } = setup();
+    wa.sendVoice = async () => {
+      throw new WhatsAppError(400, 131053);
+    };
+    await send(voiceNote("note-story"));
+    expect(checks).toHaveLength(1);
+    expect(wa.sent).toHaveLength(1);
+  });
+
+  it("the daily limit also covers voice notes, before speech-to-text", async () => {
+    const { wa, checks, send } = setup({ RATE_LIMIT_WHATSAPP_PER_DAY: "1" });
+    await send(voiceNote("note-story"));
+    await send(voiceNote("note-story"));
+    expect(checks).toHaveLength(1);
+    expect(wa.sent.at(-1)!.body).toBe(CONTENT.hi.whatsapp.limit);
+  });
+
+  it("images get the 'voice note or text' line", async () => {
+    const { wa, checks, send } = setup();
+    await send({ type: "image", image: { id: "img1", mime_type: "image/jpeg" } });
     expect(checks).toHaveLength(0);
     expect(wa.sent[0]!.body).toBe(CONTENT.en.whatsapp.textOnly);
   });
@@ -215,6 +286,36 @@ describe("GraphWhatsAppClient", () => {
     expect((calls[0]!.init.headers as Record<string, string>).Authorization).toBe("Bearer tok");
     expect(JSON.parse(calls[0]!.init.body as string)).toEqual({ messaging_product: "whatsapp", recipient_type: "individual", to: USER, type: "text", text: { preview_url: false, body: "hello" } });
     expect(JSON.parse(calls[1]!.init.body as string)).toEqual({ messaging_product: "whatsapp", status: "read", message_id: "wamid.1", typing_indicator: { type: "text" } });
+  });
+
+  it("uploads a voice note and sends it as a voice message", async () => {
+    const calls: Array<{ url: string; init: RequestInit }> = [];
+    const fake = (async (url: string, init: RequestInit) => {
+      calls.push({ url, init });
+      return new Response(JSON.stringify(url.endsWith("/media") ? { id: "media-9" } : { messages: [{ id: "wamid.x" }] }), { status: 200 });
+    }) as unknown as typeof fetch;
+    await new GraphWhatsAppClient("555", "tok", fake).sendVoice(USER, Buffer.from("OggS..."));
+    expect(calls[0]!.url).toBe("https://graph.facebook.com/v23.0/555/media");
+    const form = calls[0]!.init.body as FormData;
+    expect(form.get("messaging_product")).toBe("whatsapp");
+    expect(form.get("type")).toBe("audio/ogg");
+    expect((form.get("file") as Blob).type).toBe("audio/ogg");
+    expect(JSON.parse(calls[1]!.init.body as string)).toEqual({ messaging_product: "whatsapp", recipient_type: "individual", to: USER, type: "audio", audio: { id: "media-9", voice: true } });
+  });
+
+  it("downloads media in two steps, with the token both times", async () => {
+    const calls: Array<{ url: string; auth: string }> = [];
+    const fake = (async (url: string, init: RequestInit) => {
+      calls.push({ url, auth: (init.headers as Record<string, string>).Authorization! });
+      if (url.includes("graph.facebook.com")) return new Response(JSON.stringify({ url: "https://lookaside.fbsbx.com/x", mime_type: "audio/ogg; codecs=opus", file_size: 3 }), { status: 200 });
+      return new Response(new Uint8Array([1, 2, 3]), { status: 200 });
+    }) as unknown as typeof fetch;
+    const got = await new GraphWhatsAppClient("555", "tok", fake).downloadMedia("m1", 1000);
+    expect(calls.map((c) => c.url)).toEqual(["https://graph.facebook.com/v23.0/m1", "https://lookaside.fbsbx.com/x"]);
+    expect(calls.every((c) => c.auth === "Bearer tok")).toBe(true);
+    expect([...got.data]).toEqual([1, 2, 3]);
+    expect(got.mimeType).toBe("audio/ogg; codecs=opus");
+    await expect(new GraphWhatsAppClient("555", "tok", fake).downloadMedia("m1", 2)).rejects.toThrow("413");
   });
 
   it("throws with Meta's error code only", async () => {

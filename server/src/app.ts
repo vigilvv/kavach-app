@@ -48,6 +48,8 @@ export interface AppDeps {
   secret?: string;
   /** WhatsApp sender (tests pass a fake; default: Meta Graph API). */
   whatsapp?: WhatsAppClient;
+  /** WhatsApp voice-note encoder (tests skip ffmpeg). */
+  toVoiceNote?: (audio: Buffer) => Promise<Buffer>;
   /** Receives the bot, so tests can wait for its replies. */
   onWhatsAppBot?: (bot: WhatsAppBot) => void;
 }
@@ -101,8 +103,10 @@ export function createApp(env: Env, deps: AppDeps = {}) {
   const whatsapp = createWhatsAppBot(env, {
     pipeline,
     limits: limitStore,
+    voice,
     secret,
     client: deps.whatsapp,
+    toVoiceNote: deps.toVoiceNote,
     onResult: (res) => {
       checkLog.log(res);
       if (res.status === "ok") llmEventsFromTrace(res.trace, env.MOCK_PROVIDERS).forEach(onProviderEvent);

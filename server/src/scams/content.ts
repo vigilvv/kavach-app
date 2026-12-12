@@ -33,7 +33,7 @@ export interface ScamContent {
   whatsapp: WhatsAppText;
 }
 
-export const WHATSAPP_KEYS = ["welcome", "textOnly", "limit", "basicCheck", "redFlags", "steps", "footer"] as const;
+export const WHATSAPP_KEYS = ["welcome", "textOnly", "notHeard", "voiceDown", "youSaid", "limit", "basicCheck", "redFlags", "steps", "footer"] as const;
 export type WhatsAppText = Record<(typeof WHATSAPP_KEYS)[number], string>;
 
 /**

@@ -4,8 +4,11 @@ import { type CheckResult, type PipelineDeps, runCheck } from "../analysis/pipel
 import type { Env } from "../config/env.js";
 import type { LanguageCode } from "../config/languages.js";
 import { istDayWindow, type RateLimitStore } from "../limits/rateLimit.js";
-import { MIN_HEARD_CHARS } from "../routes/voice.js";
+import { MAX_AUDIO_BYTES, MIN_HEARD_CHARS } from "../routes/voice.js";
 import { contentFor } from "../scams/content.js";
+import { toVoiceNote } from "../voice/audio.js";
+import type { VoiceRouter } from "../voice/router.js";
+import { VoiceError } from "../voice/types.js";
 import { GraphWhatsAppClient, validSignature, type WhatsAppClient, WhatsAppError } from "./client.js";
 import { formatReply, guessLanguage } from "./format.js";
 
@@ -21,6 +24,7 @@ export interface IncomingMessage {
   id: string;
   type: string;
   text?: { body?: string };
+  audio?: { id?: string; mime_type?: string; voice?: boolean };
 }
 
 interface WebhookBody {
@@ -31,6 +35,10 @@ interface WebhookBody {
 export interface WhatsAppDeps {
   pipeline: PipelineDeps;
   limits: RateLimitStore;
+  /** Voice notes: speech-to-text in, spoken reply out (same providers as the website). */
+  voice: VoiceRouter;
+  /** MP3 → OGG/Opus mono voice note. Default: ffmpeg. */
+  toVoiceNote?: (audio: Buffer) => Promise<Buffer>;
   /** Keys the hash that stands in for phone numbers (rate limits, memory). */
   secret: string;
   /** Default: the Graph API client built from the env. */
@@ -75,6 +83,7 @@ export function createWhatsAppBot(env: Env, deps: WhatsAppDeps): WhatsAppBot {
   const appSecret = env.WHATSAPP_APP_SECRET!;
   const client = deps.client ?? new GraphWhatsAppClient(env.WHATSAPP_PHONE_NUMBER_ID!, env.WHATSAPP_ACCESS_TOKEN!);
   const now = deps.now ?? (() => new Date());
+  const encodeVoiceNote = deps.toVoiceNote ?? ((a: Buffer) => toVoiceNote(a));
   const allowed = env.WHATSAPP_ALLOWED_NUMBERS ? new Set(env.WHATSAPP_ALLOWED_NUMBERS.split(",").map((n) => n.replace(/\D/g, "")).filter(Boolean)) : null;
   const hashKey = crypto.createHash("sha256").update(`wa:${deps.secret}`).digest();
   const who = (from: string) => crypto.createHmac("sha256", hashKey).update(from).digest("base64url").slice(0, 22);
@@ -131,12 +140,53 @@ export function createWhatsAppBot(env: Env, deps: WhatsAppDeps): WhatsAppBot {
     const mem = memory.get(key);
     const reply = (text: string) => client.sendText(msg.from!, text);
 
-    if (msg.type !== "text") {
+    const typing = () => client.markReadTyping(msg.id).catch(() => {}); // nice to have only
+    const overLimit = async () => {
+      const limit = env.RATE_LIMIT_WHATSAPP_PER_DAY;
+      if (limit <= 0) return false;
+      const count = await deps.limits.hit(`whatsapp:${key}`, istDayWindow(now()).start).catch(() => 0); // store down: let it through
+      return count > limit;
+    };
+
+    let text: string;
+    let lang: LanguageCode;
+    let voiceIn: { provider: string; latencyMs: number } | null = null;
+    let counted = false;
+
+    if (msg.type === "audio" && msg.audio?.id) {
+      // Voice note: the limit counts before any paid call (speech-to-text costs too).
+      const before = mem?.lang ?? "en";
+      if (await overLimit()) {
+        await reply(contentFor(before).whatsapp.limit);
+        return;
+      }
+      counted = true;
+      await typing();
+      let heard;
+      try {
+        const audio = await client.downloadMedia(msg.audio.id, MAX_AUDIO_BYTES); // memory only, never stored
+        heard = await deps.voice.transcribe(audio.data, audio.mimeType);
+      } catch (err) {
+        console.warn("[whatsapp] voice note not transcribed:", err instanceof WhatsAppError || err instanceof VoiceError ? err.message : "error");
+        await reply(contentFor(before).whatsapp.voiceDown);
+        return;
+      }
+      text = heard.result.text.trim().slice(0, MAX_TEXT_IN);
+      lang = heard.result.language ?? guessLanguage(text);
+      if (lettersIn(text) < MIN_HEARD_CHARS) {
+        memory.set(key, { lang, at: t });
+        await reply(contentFor(lang).whatsapp.notHeard);
+        return;
+      }
+      voiceIn = { provider: heard.provider, latencyMs: heard.latencyMs };
+    } else if (msg.type === "text") {
+      text = (msg.text?.body ?? "").trim().slice(0, MAX_TEXT_IN);
+      lang = guessLanguage(text);
+    } else {
       await reply(contentFor(mem?.lang ?? "en").whatsapp.textOnly);
       return;
     }
-    const text = (msg.text?.body ?? "").trim().slice(0, MAX_TEXT_IN);
-    const lang = guessLanguage(text);
+
     const letters = lettersIn(text);
     if (letters < MIN_HEARD_CHARS || (!mem?.context && letters < MIN_STORY_LETTERS)) {
       memory.set(key, { lang, at: t });
@@ -144,18 +194,17 @@ export function createWhatsAppBot(env: Env, deps: WhatsAppDeps): WhatsAppBot {
       return;
     }
 
-    const limit = env.RATE_LIMIT_WHATSAPP_PER_DAY;
-    if (limit > 0) {
-      const count = await deps.limits.hit(`whatsapp:${key}`, istDayWindow(now()).start).catch(() => 0); // store down: let it through
-      if (count > limit) {
-        await reply(contentFor(lang).whatsapp.limit);
-        return;
-      }
+    if (!counted && (await overLimit())) {
+      await reply(contentFor(lang).whatsapp.limit);
+      return;
     }
 
-    await client.markReadTyping(msg.id).catch(() => {}); // nice to have only
+    await typing();
     const story = mem?.context ? `${mem.context}\n${text}` : text;
-    const result = await runCheck({ transcript: { text: story, language: lang, provider: "whatsapp" }, uiLang: lang }, deps.pipeline);
+    const result = await runCheck(
+      { transcript: { text: story, language: lang, provider: voiceIn?.provider ?? "whatsapp", latencyMs: voiceIn?.latencyMs }, uiLang: lang },
+      deps.pipeline,
+    );
     deps.onResult?.(result);
     if (result.status === "no_story") {
       memory.set(key, { lang, at: t });
@@ -164,8 +213,27 @@ export function createWhatsAppBot(env: Env, deps: WhatsAppDeps): WhatsAppBot {
     }
     // Keep the redacted story only while Kavach waits for the answer to its question.
     memory.set(key, { lang, at: t, context: result.followUpQuestion ? result.transcript.native : undefined });
-    await reply(formatReply(result));
-    console.info(`[whatsapp] answered: ${result.verdict} via ${result.trace.route}, ${result.trace.totalLatencyMs} ms`);
+
+    // Voice in → the spoken reply also goes back as a voice note (in the language spoken). Start it now, send it after the card.
+    const spoken = voiceIn ? speakReply(result).catch((err: unknown) => (console.warn("[whatsapp] voice reply not made:", err instanceof Error ? err.message : "error"), null)) : null;
+    await reply(formatReply(result, voiceIn ? { heard: text } : undefined));
+    let voiceOut = false;
+    const ogg = spoken ? await spoken : null;
+    if (ogg) {
+      voiceOut = await client
+        .sendVoice(msg.from, ogg)
+        .then(() => true)
+        .catch((err: unknown) => (console.warn("[whatsapp] voice reply not sent:", err instanceof Error ? err.message : "error"), false));
+    }
+    console.info(`[whatsapp] answered: ${result.verdict} via ${result.trace.route}, ${result.trace.totalLatencyMs} ms${voiceIn ? `, voice in${voiceOut ? " + voice out" : ""}` : ""}`);
+  }
+
+  async function speakReply(result: CheckResult): Promise<Buffer | null> {
+    const { text, lang } = result.reply.spoken;
+    if (!text.trim() || !deps.voice.canSpeak(lang)) return null;
+    const { result: audio } = await deps.voice.speak(text, lang);
+    const mp3 = Buffer.from(await new Response(audio.stream).arrayBuffer());
+    return encodeVoiceNote(mp3);
   }
 
   return { router, idle };

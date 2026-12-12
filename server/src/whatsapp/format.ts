@@ -41,11 +41,21 @@ export function guessLanguage(text: string): LanguageCode {
 
 const MARK: Record<Verdict, string> = { scam: "🔴", likely_scam: "🟠", unclear: "🟡", likely_safe: "🟢" };
 
-/** The result card as one WhatsApp message (WhatsApp formatting: *bold*, _italic_). */
-export function formatReply(r: CheckResult): string {
+/** Longest "You said" echo of a voice note (the full text was already checked). */
+const MAX_HEARD = 400;
+
+/**
+ * The result card as one WhatsApp message (WhatsApp formatting: *bold*, _italic_).
+ * For a voice note, `heard` (what speech-to-text heard) is echoed first, so the user can spot a mishearing.
+ */
+export function formatReply(r: CheckResult, opts: { heard?: string } = {}): string {
   const card = r.reply.card;
   const t = contentFor(card.lang).whatsapp;
   const out: string[] = [];
+  if (opts.heard) {
+    const h = opts.heard.length > MAX_HEARD ? `${opts.heard.slice(0, MAX_HEARD)}…` : opts.heard;
+    out.push(`🎙️ *${t.youSaid}:* _${h.replace(/[_*]/g, "")}_`, "");
+  }
   if (r.trace.route === "basic") out.push(`ℹ️ ${t.basicCheck}`, "");
   out.push(`${MARK[r.verdict]} *${card.verdictLine}*`, `_${card.scamTitle}_`, "", card.summary);
   if (card.redFlags.length) out.push("", `⚠️ *${t.redFlags}*`, ...card.redFlags.map((f) => `• ${f}`));
