@@ -78,6 +78,8 @@ const EnvSchema = z.object({
   NEWS_ENABLED: bool(true),
   /** Stories the daily job picks; 0 = daily job off (only the stories already stored / shipped in news/seed.json). */
   NEWS_PER_DAY: int(3).pipe(z.number().int().min(0).max(10)),
+  /** First IST day (YYYY-MM-DD) the daily pick runs; unset = from the first boot (D-85). */
+  NEWS_START_DATE: optionalString.pipe(z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional()),
   NEWS_MODEL: withDefault("claude-haiku-5-5"),
   NEWS_WEB_SEARCH_TOOL: withDefault("web_search_20250305").pipe(z.enum(["web_search_20250305", "web_search_20260209"])),
 

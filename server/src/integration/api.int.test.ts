@@ -147,18 +147,22 @@ describe("insights and trends SQL", () => {
     expect(res.body.series).toHaveLength(7);
   });
 
-  it("live-run sample loads once, flagged, and insights count it (D-73)", async () => {
-    expect(LIVE_SAMPLE.checks.length).toBe(6);
+  it("live-test sample loads once, flagged, insights count it, and a newer sample adds only the missing rows (D-73, D-85)", async () => {
+    expect(LIVE_SAMPLE.checks.length).toBe(18);
     expect(LIVE_SAMPLE.checks.every((c) => c.costInr > 0 && c.latencyMs > 1000)).toBe(true); // real runs, not mock
-    // Same rows, dated now so they fall inside today's window.
-    const now = new Date().toISOString();
-    const data = { checks: LIVE_SAMPLE.checks.map((c) => ({ ...c, createdAt: now })), providerEvents: LIVE_SAMPLE.providerEvents.map((e) => ({ ...e, createdAt: now })) };
+    expect(new Set(LIVE_SAMPLE.checks.map((c) => c.createdAt)).size).toBe(18); // timestamps are the match key
+    // Same rows, dated within today (distinct seconds) so they fall inside today's window.
+    const base = Date.now() - 60_000;
+    const at = (i: number) => new Date(base + i * 1000).toISOString();
+    const data = { checks: LIVE_SAMPLE.checks.map((c, i) => ({ ...c, createdAt: at(i) })), providerEvents: LIVE_SAMPLE.providerEvents.map((e, i) => ({ ...e, createdAt: at(i) })) };
     const before = await queryInsights("day");
-    expect(await seedLiveSample(data)).toBe(6);
-    expect(await seedLiveSample(data)).toBe(0); // runs once
+    // An older server had only the first 6; the newer sample adds the other 12, then nothing.
+    expect(await seedLiveSample({ checks: data.checks.slice(0, 6), providerEvents: data.providerEvents.slice(0, 27) })).toBe(6);
+    expect(await seedLiveSample(data)).toBe(12);
+    expect(await seedLiveSample(data)).toBe(0);
     const after = await queryInsights("day");
-    expect(after.totals.checks - before.totals.checks).toBe(6);
-    expect(after.totals.live_sample).toBe(6);
+    expect(after.totals.checks - before.totals.checks).toBe(18);
+    expect(after.totals.live_sample).toBe(18);
     expect(await count(sql`SELECT count(*) AS n FROM provider_events WHERE is_live_sample`)).toBe(LIVE_SAMPLE.providerEvents.length);
     expect(await count(sql`SELECT count(*) AS n FROM checks WHERE is_live_sample AND (redacted_text IS NOT NULL OR user_id IS NOT NULL)`)).toBe(0);
   });

@@ -1,6 +1,7 @@
 /**
  * Operator commands for the news stories (run inside the app container, which has the env):
  *   docker compose exec app node server/dist/news/cli.js pick [count]   pick more stories now (spends Anthropic credits)
+ *   docker compose exec app node server/dist/news/cli.js backfill [days] [count]   stories from the past days, 4 weekly batches (spends credits)
  *   docker compose exec app node server/dist/news/cli.js translate      translate every story into all 13 languages (spends credits)
  *   docker compose exec -T app node server/dist/news/cli.js export > server/src/news/seed.json
  */
@@ -9,7 +10,7 @@ import { LANGUAGES } from "../config/languages.js";
 import { pool } from "../db/client.js";
 import { AnthropicNewsWriter } from "./claudeNews.js";
 import { newsIsLive } from "./index.js";
-import { runNewsJob } from "./job.js";
+import { runNewsBackfill, runNewsJob } from "./job.js";
 import type { NewsSeed } from "./seed.js";
 import { NewsService } from "./service.js";
 import { PgNewsStore } from "./store.js";
@@ -31,6 +32,10 @@ async function main() {
     if (!writer.configured) throw new Error("live news is off (needs ANTHROPIC_API_KEY, NEWS_ENABLED=true, MOCK_PROVIDERS=false)");
     const perDay = Number(arg ?? (env.NEWS_PER_DAY || 3));
     console.error(JSON.stringify(await runNewsJob({ store, writer, perDay, force: true, log })));
+  } else if (cmd === "backfill") {
+    if (!writer.configured) throw new Error("live news is off (needs ANTHROPIC_API_KEY, NEWS_ENABLED=true, MOCK_PROVIDERS=false)");
+    const [, , days = "30", count = "20"] = process.argv.slice(2);
+    console.error(JSON.stringify(await runNewsBackfill({ store, writer, days: Number(days), total: Number(count), log })));
   } else if (cmd === "translate") {
     if (!writer.configured) throw new Error("live news is off (needs ANTHROPIC_API_KEY, NEWS_ENABLED=true, MOCK_PROVIDERS=false)");
     const service = new NewsService({ store, writer });
@@ -55,7 +60,7 @@ async function main() {
     process.stdout.write(`${JSON.stringify(out, null, 2)}\n`);
     log(`exported ${out.stories.length} stories`);
   } else {
-    throw new Error("usage: cli.js pick [count] | translate | export");
+    throw new Error("usage: cli.js pick [count] | backfill [days] [count] | translate | export");
   }
 }
 

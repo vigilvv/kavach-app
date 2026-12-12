@@ -21,7 +21,7 @@ async function main() {
 
   if (env.SEED_LIVE_SAMPLE) {
     const n = await seedLiveSample().catch((err: unknown) => (console.warn("[seed] live sample failed:", err instanceof Error ? err.message : err), 0));
-    if (n) console.log(`[seed] loaded ${n} real checks from the 30 Nov live test run into /insights`);
+    if (n) console.log(`[seed] loaded ${n} real checks from our live tests into /insights`);
   }
 
   if (env.SEED_NEWS) {

@@ -1,5 +1,5 @@
 {
- "note": "Real, anonymous checks from the Kavach live test run on 30 Nov 2026 (real providers, from a laptop in India). No text, no user. Loaded once on first boot (D-73).",
+ "note": "Real, anonymous checks from the Kavach live tests on 30 Nov and 12 Dec 2026 (real providers, from a laptop in India). No text, no user. Missing rows are added on boot (D-73, D-85).",
  "checks": [
   {
    "scamType": "otp_kyc",
@@ -96,6 +96,198 @@
    "costInr": 0.8952,
    "voiceProvider": "elevenlabs",
    "createdAt": "2026-11-30T05:43:43.673Z"
+  },
+  {
+   "scamType": "otp_kyc",
+   "verdict": "scam",
+   "language": "hi",
+   "tiersUsed": [
+    "transcribe",
+    "understand",
+    "judges",
+    "writer"
+   ],
+   "route": "fast",
+   "latencyMs": 10705,
+   "costInr": 0.0716,
+   "voiceProvider": "elevenlabs",
+   "createdAt": "2026-11-30T13:20:54.974Z"
+  },
+  {
+   "scamType": "digital_arrest",
+   "verdict": "scam",
+   "language": "hi",
+   "tiersUsed": [
+    "transcribe",
+    "understand",
+    "judges",
+    "opus"
+   ],
+   "route": "opus",
+   "latencyMs": 12795,
+   "costInr": 2.1501,
+   "voiceProvider": "elevenlabs",
+   "createdAt": "2026-11-30T14:09:18.248Z"
+  },
+  {
+   "scamType": "digital_arrest",
+   "verdict": "scam",
+   "language": "kn",
+   "tiersUsed": [
+    "transcribe",
+    "understand",
+    "judges",
+    "opus"
+   ],
+   "route": "opus",
+   "latencyMs": 17241,
+   "costInr": 3.2702,
+   "voiceProvider": "elevenlabs",
+   "createdAt": "2026-11-30T14:27:28.253Z"
+  },
+  {
+   "scamType": "otp_kyc",
+   "verdict": "scam",
+   "language": "ml",
+   "tiersUsed": [
+    "transcribe",
+    "understand",
+    "judges",
+    "writer"
+   ],
+   "route": "fast",
+   "latencyMs": 10278,
+   "costInr": 0.0977,
+   "voiceProvider": "elevenlabs",
+   "createdAt": "2026-11-30T14:47:20.404Z"
+  },
+  {
+   "scamType": "digital_arrest",
+   "verdict": "scam",
+   "language": "ml",
+   "tiersUsed": [
+    "transcribe",
+    "understand",
+    "judges",
+    "opus"
+   ],
+   "route": "opus",
+   "latencyMs": 12889,
+   "costInr": 2.6589,
+   "voiceProvider": "elevenlabs",
+   "createdAt": "2026-11-30T14:49:26.869Z"
+  },
+  {
+   "scamType": "otp_kyc",
+   "verdict": "scam",
+   "language": "hi",
+   "tiersUsed": [
+    "transcribe",
+    "understand",
+    "judges",
+    "writer"
+   ],
+   "route": "fast",
+   "latencyMs": 9765,
+   "costInr": 0.0771,
+   "voiceProvider": "elevenlabs",
+   "createdAt": "2026-11-30T15:00:38.524Z"
+  },
+  {
+   "scamType": "otp_kyc",
+   "verdict": "scam",
+   "language": "hi",
+   "tiersUsed": [
+    "transcribe",
+    "understand",
+    "judges",
+    "writer"
+   ],
+   "route": "fast",
+   "latencyMs": 8662,
+   "costInr": 0.0797,
+   "voiceProvider": "elevenlabs",
+   "createdAt": "2026-11-30T15:11:58.264Z"
+  },
+  {
+   "scamType": "digital_arrest",
+   "verdict": "scam",
+   "language": "hi",
+   "tiersUsed": [
+    "transcribe",
+    "understand",
+    "judges",
+    "opus"
+   ],
+   "route": "opus",
+   "latencyMs": 14883,
+   "costInr": 2.0523,
+   "voiceProvider": "elevenlabs",
+   "createdAt": "2026-12-12T05:45:59.732Z"
+  },
+  {
+   "scamType": "otp_kyc",
+   "verdict": "scam",
+   "language": "en",
+   "tiersUsed": [
+    "transcribe",
+    "understand",
+    "judges",
+    "opus"
+   ],
+   "route": "opus",
+   "latencyMs": 8749,
+   "costInr": 0.5184,
+   "voiceProvider": "elevenlabs",
+   "createdAt": "2026-12-12T05:50:36.987Z"
+  },
+  {
+   "scamType": "courier_parcel",
+   "verdict": "likely_scam",
+   "language": "hi",
+   "tiersUsed": [
+    "transcribe",
+    "understand",
+    "judges",
+    "opus"
+   ],
+   "route": "opus",
+   "latencyMs": 11853,
+   "costInr": 0.628,
+   "voiceProvider": "elevenlabs",
+   "createdAt": "2026-12-12T05:53:07.305Z"
+  },
+  {
+   "scamType": "utility_bill",
+   "verdict": "unclear",
+   "language": "en",
+   "tiersUsed": [
+    "transcribe",
+    "understand",
+    "judges",
+    "opus"
+   ],
+   "route": "opus",
+   "latencyMs": 9369,
+   "costInr": 0.5965,
+   "voiceProvider": "elevenlabs",
+   "createdAt": "2026-12-12T05:54:02.402Z"
+  },
+  {
+   "scamType": "other",
+   "verdict": "unclear",
+   "language": "hi",
+   "tiersUsed": [
+    "transcribe",
+    "understand",
+    "judges",
+    "opus"
+   ],
+   "route": "opus",
+   "latencyMs": 9509,
+   "costInr": 0.6892,
+   "voiceProvider": "elevenlabs",
+   "createdAt": "2026-12-12T05:55:04.318Z"
   }
  ],
  "providerEvents": [
@@ -287,6 +479,524 @@
    "outcome": "ok",
    "latencyMs": 7075,
    "createdAt": "2026-11-30T05:43:43.771Z"
+  },
+  {
+   "kind": "stt",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 1477,
+   "createdAt": "2026-11-30T13:20:45.797Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "openai",
+   "outcome": "ok",
+   "latencyMs": 3616,
+   "createdAt": "2026-11-30T13:20:55.438Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "cloudflare",
+   "outcome": "ok",
+   "latencyMs": 1268,
+   "createdAt": "2026-11-30T13:20:55.451Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 2089,
+   "createdAt": "2026-11-30T13:20:55.456Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 3505,
+   "createdAt": "2026-11-30T13:20:55.461Z"
+  },
+  {
+   "kind": "tts",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 1221,
+   "createdAt": "2026-11-30T13:20:56.734Z"
+  },
+  {
+   "kind": "tts",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 581,
+   "createdAt": "2026-11-30T13:21:15.638Z"
+  },
+  {
+   "kind": "tts",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 625,
+   "createdAt": "2026-11-30T13:21:38.374Z"
+  },
+  {
+   "kind": "stt",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 1606,
+   "createdAt": "2026-11-30T14:09:07.122Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "openai",
+   "outcome": "ok",
+   "latencyMs": 1759,
+   "createdAt": "2026-11-30T14:09:18.436Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 7309,
+   "createdAt": "2026-11-30T14:09:18.444Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 2042,
+   "createdAt": "2026-11-30T14:09:18.449Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "cloudflare",
+   "outcome": "ok",
+   "latencyMs": 1826,
+   "createdAt": "2026-11-30T14:09:18.452Z"
+  },
+  {
+   "kind": "tts",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 1074,
+   "createdAt": "2026-11-30T14:09:19.575Z"
+  },
+  {
+   "kind": "stt",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 1776,
+   "createdAt": "2026-11-30T14:27:12.653Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "openai",
+   "outcome": "ok",
+   "latencyMs": 1521,
+   "createdAt": "2026-11-30T14:27:28.279Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 11796,
+   "createdAt": "2026-11-30T14:27:28.286Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "cloudflare",
+   "outcome": "ok",
+   "latencyMs": 561,
+   "createdAt": "2026-11-30T14:27:28.303Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 2129,
+   "createdAt": "2026-11-30T14:27:28.312Z"
+  },
+  {
+   "kind": "tts",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 1036,
+   "createdAt": "2026-11-30T14:27:29.472Z"
+  },
+  {
+   "kind": "stt",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 1254,
+   "createdAt": "2026-11-30T14:47:11.390Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "cloudflare",
+   "outcome": "ok",
+   "latencyMs": 1981,
+   "createdAt": "2026-11-30T14:47:20.737Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 4925,
+   "createdAt": "2026-11-30T14:47:20.766Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 1915,
+   "createdAt": "2026-11-30T14:47:20.772Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "openai",
+   "outcome": "ok",
+   "latencyMs": 2176,
+   "createdAt": "2026-11-30T14:47:20.780Z"
+  },
+  {
+   "kind": "tts",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 963,
+   "createdAt": "2026-11-30T14:47:21.778Z"
+  },
+  {
+   "kind": "stt",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 1194,
+   "createdAt": "2026-11-30T14:49:15.175Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "openai",
+   "outcome": "ok",
+   "latencyMs": 467,
+   "createdAt": "2026-11-30T14:49:27.007Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "cloudflare",
+   "outcome": "ok",
+   "latencyMs": 1025,
+   "createdAt": "2026-11-30T14:49:27.012Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 1765,
+   "createdAt": "2026-11-30T14:49:27.021Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 8904,
+   "createdAt": "2026-11-30T14:49:27.025Z"
+  },
+  {
+   "kind": "tts",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 822,
+   "createdAt": "2026-11-30T14:49:28.125Z"
+  },
+  {
+   "kind": "stt",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 971,
+   "createdAt": "2026-11-30T15:00:29.741Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 3668,
+   "createdAt": "2026-11-30T15:00:38.709Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 3995,
+   "createdAt": "2026-11-30T15:00:38.712Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "openai",
+   "outcome": "ok",
+   "latencyMs": 492,
+   "createdAt": "2026-11-30T15:00:38.725Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "cloudflare",
+   "outcome": "ok",
+   "latencyMs": 1129,
+   "createdAt": "2026-11-30T15:00:38.740Z"
+  },
+  {
+   "kind": "tts",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 791,
+   "createdAt": "2026-11-30T15:00:39.540Z"
+  },
+  {
+   "kind": "stt",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 1152,
+   "createdAt": "2026-11-30T15:11:50.809Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "openai",
+   "outcome": "ok",
+   "latencyMs": 1157,
+   "createdAt": "2026-11-30T15:11:58.463Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 2112,
+   "createdAt": "2026-11-30T15:11:58.477Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "cloudflare",
+   "outcome": "ok",
+   "latencyMs": 501,
+   "createdAt": "2026-11-30T15:11:58.478Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 4228,
+   "createdAt": "2026-11-30T15:11:58.480Z"
+  },
+  {
+   "kind": "tts",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 656,
+   "createdAt": "2026-11-30T15:11:59.201Z"
+  },
+  {
+   "kind": "stt",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 2648,
+   "createdAt": "2026-12-12T05:45:47.728Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 6578,
+   "createdAt": "2026-12-12T05:46:01.311Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 2395,
+   "createdAt": "2026-12-12T05:46:01.483Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "cloudflare",
+   "outcome": "ok",
+   "latencyMs": 693,
+   "createdAt": "2026-12-12T05:46:01.490Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "openai",
+   "outcome": "ok",
+   "latencyMs": 3195,
+   "createdAt": "2026-12-12T05:46:01.506Z"
+  },
+  {
+   "kind": "tts",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 2983,
+   "createdAt": "2026-12-12T05:46:03.674Z"
+  },
+  {
+   "kind": "stt",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 1536,
+   "createdAt": "2026-12-12T05:50:30.006Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "openai",
+   "outcome": "ok",
+   "latencyMs": 270,
+   "createdAt": "2026-12-12T05:50:37.114Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 2119,
+   "createdAt": "2026-12-12T05:50:37.181Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "cloudflare",
+   "outcome": "ok",
+   "latencyMs": 503,
+   "createdAt": "2026-12-12T05:50:37.183Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 4531,
+   "createdAt": "2026-12-12T05:50:37.190Z"
+  },
+  {
+   "kind": "tts",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 429,
+   "createdAt": "2026-12-12T05:50:37.736Z"
+  },
+  {
+   "kind": "stt",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 1342,
+   "createdAt": "2026-12-12T05:52:56.933Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 1862,
+   "createdAt": "2026-12-12T05:53:07.388Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "cloudflare",
+   "outcome": "ok",
+   "latencyMs": 802,
+   "createdAt": "2026-12-12T05:53:07.394Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "openai",
+   "outcome": "ok",
+   "latencyMs": 592,
+   "createdAt": "2026-12-12T05:53:07.394Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 7846,
+   "createdAt": "2026-12-12T05:53:07.407Z"
+  },
+  {
+   "kind": "tts",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 370,
+   "createdAt": "2026-12-12T05:53:07.788Z"
+  },
+  {
+   "kind": "stt",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 1156,
+   "createdAt": "2026-12-12T05:53:54.341Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "cloudflare",
+   "outcome": "ok",
+   "latencyMs": 551,
+   "createdAt": "2026-12-12T05:54:02.512Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 6154,
+   "createdAt": "2026-12-12T05:54:02.519Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "openai",
+   "outcome": "ok",
+   "latencyMs": 159,
+   "createdAt": "2026-12-12T05:54:02.520Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 1505,
+   "createdAt": "2026-12-12T05:54:02.528Z"
+  },
+  {
+   "kind": "tts",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 291,
+   "createdAt": "2026-12-12T05:54:02.828Z"
+  },
+  {
+   "kind": "stt",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 964,
+   "createdAt": "2026-12-12T05:54:55.779Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 2044,
+   "createdAt": "2026-12-12T05:55:04.395Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "openai",
+   "outcome": "ok",
+   "latencyMs": 188,
+   "createdAt": "2026-12-12T05:55:04.401Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "cloudflare",
+   "outcome": "ok",
+   "latencyMs": 312,
+   "createdAt": "2026-12-12T05:55:04.409Z"
+  },
+  {
+   "kind": "llm",
+   "provider": "anthropic",
+   "outcome": "ok",
+   "latencyMs": 6187,
+   "createdAt": "2026-12-12T05:55:04.416Z"
+  },
+  {
+   "kind": "tts",
+   "provider": "elevenlabs",
+   "outcome": "ok",
+   "latencyMs": 359,
+   "createdAt": "2026-12-12T05:55:04.782Z"
   }
  ]
 }

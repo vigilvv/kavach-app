@@ -13,7 +13,7 @@ const PROVIDER_NAMES: Record<string, string> = { elevenlabs: "ElevenLabs", cloud
 export function Insights() {
   const { t, lang } = useI18n();
   const { status } = useStatus();
-  const [range, setRange] = useState<InsightRange>("day");
+  const [range, setRange] = useState<InsightRange>("month");
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState(false);
 

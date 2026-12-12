@@ -7,8 +7,8 @@ import { describe, expect, it } from "vitest";
 import { createApp } from "../app.js";
 import { loadEnv } from "../config/env.js";
 import { searchResultUrls } from "./claudeNews.js";
-import { buildNewsQuery, MAX_PHRASES, parseCandidates } from "./googleNews.js";
-import { acceptPicks, istDate, runNewsJob } from "./job.js";
+import { buildNewsQuery, buildRangeQuery, MAX_PHRASES, parseCandidates } from "./googleNews.js";
+import { acceptPicks, istDate, runNewsBackfill, runNewsJob } from "./job.js";
 import { MockNewsWriter } from "./mockNews.js";
 import { NewsService, sampleCards } from "./service.js";
 import { MemoryNewsStore } from "./store.js";
@@ -197,6 +197,47 @@ describe("daily news job", () => {
   it("does nothing without a configured writer", async () => {
     const writer = Object.assign(new MockNewsWriter(), { configured: false }) as MockNewsWriter;
     expect(await runNewsJob(jobDeps(undefined, writer))).toEqual({ ran: false, reason: "not_configured" });
+  });
+});
+
+describe("news start date and backfill (D-85)", () => {
+  it("NEWS_START_DATE: the daily pick waits until that IST day", async () => {
+    const deps = { ...jobDeps(), startDate: "2026-11-29" };
+    expect(await runNewsJob(deps)).toEqual({ ran: false, reason: "not_started" });
+    expect(deps.writer.calls.pick).toBe(0);
+    deps.now = () => new Date("2026-11-28T18:31:00Z"); // 29 Nov in India
+    expect(await runNewsJob(deps)).toMatchObject({ ran: true, status: "done", picked: 3 });
+  });
+
+  it("a date-range query keeps the phrases and uses after/before", () => {
+    const q = buildRangeQuery("2026-11-12", "2026-11-19");
+    expect(q).toMatch(/"digital arrest"/);
+    expect(q.endsWith("after:2026-11-12 before:2026-11-19")).toBe(true);
+    expect(q).not.toMatch(/when:/);
+  });
+
+  it("picks the total over weekly windows, files stories under their publish day, skips repeats, records no daily run", async () => {
+    const store = new MemoryNewsStore();
+    const writer = new MockNewsWriter();
+    const queries: string[] = [];
+    const fetchCandidates = async (q: string) => {
+      queries.push(q);
+      const w = queries.length - 1;
+      // 6 headlines a week, the first repeated from the week before.
+      return Array.from({ length: 6 }, (_, i) => {
+        const id = w > 0 && i === 0 ? (w - 1) * 6 + 1 : w * 6 + i;
+        return { ...candidate(id), publishedAt: new Date(FIXTURE_NOW.getTime() - (w * 7 + 1) * 86_400_000 - i * 3_600_000) };
+      });
+    };
+    const out = await runNewsBackfill({ store, writer, days: 28, total: 10, fetchCandidates, findThumbnail: async () => null, now: () => FIXTURE_NOW, log: () => {} });
+    expect(queries).toHaveLength(4);
+    expect(queries[0]).toMatch(/after:2026-11-21 before:2026-11-29$/);
+    expect(queries[3]).toMatch(/after:2026-10-31 before:2026-11-08$/);
+    expect(out.picked).toBe(10);
+    expect(writer.calls.pick).toBe(4);
+    expect(new Set(store.stories.map((s) => s.googleUrl)).size).toBe(10); // no repeats across weeks
+    expect(store.stories.every((s) => s.runDate === istDate(s.publishedAt))).toBe(true);
+    expect(await store.claimRun(istDate(FIXTURE_NOW))).toBe(true); // backfill didn't use up today's daily run
   });
 });
 

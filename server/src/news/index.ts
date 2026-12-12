@@ -17,7 +17,7 @@ export function createNews(env: Env) {
     model: env.NEWS_MODEL,
     webSearchTool: env.NEWS_WEB_SEARCH_TOOL,
   });
-  const job: NewsJobDeps = { store, writer, perDay: env.NEWS_PER_DAY };
+  const job: NewsJobDeps = { store, writer, perDay: env.NEWS_PER_DAY, startDate: env.NEWS_START_DATE };
   return {
     service: new NewsService({ store, writer }),
     // NEWS_PER_DAY=0: no daily pick; stored stories are still shown and translated on demand.

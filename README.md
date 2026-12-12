@@ -224,6 +224,7 @@ For the full list with comments, see [`.env.example`](.env.example).
 |---|---|---|
 | `NEWS_ENABLED` | Daily scam news from Google News RSS | `true` |
 | `NEWS_PER_DAY` | Stories picked each day (0–10). `0` turns the daily pick off and shows only the shipped stories | `3` (`.env.example`: `0`) |
+| `NEWS_START_DATE` | First India day (`YYYY-MM-DD`) the daily pick runs; earlier days are skipped | none (from the first start) |
 | `NEWS_MODEL` | Picks and summarises the stories | `claude-haiku-5-5` |
 
 **Limits and demo data**

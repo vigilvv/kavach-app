@@ -1,5 +1,5 @@
 import { isTrustedName, publisherFromUrl } from "./publishers.js";
-import { dedupeKey, fetchCandidates } from "./googleNews.js";
+import { buildRangeQuery, dedupeKey, fetchCandidates } from "./googleNews.js";
 import type { NewsStore, NewStory } from "./store.js";
 import { findThumbnail } from "./thumbnail.js";
 import type { Candidate, NewsWriter, PickResult } from "./types.js";
@@ -19,10 +19,12 @@ export interface NewsJobDeps {
   log?: (msg: string) => void;
   /** Pick again even if today's run already happened (operator CLI: `news pick`). */
   force?: boolean;
+  /** First IST day (YYYY-MM-DD) the daily pick may run (NEWS_START_DATE); earlier days are skipped. */
+  startDate?: string;
 }
 
 export type NewsJobOutcome =
-  | { ran: false; reason: "already_ran" | "not_configured" }
+  | { ran: false; reason: "already_ran" | "not_configured" | "not_started" }
   | { ran: true; status: "done" | "failed"; picked: number; candidates: number; costUsd: number; detail?: string };
 
 /** Pure: keep valid, distinct picks, at most `perDay`; accept an article URL only if web search returned it. */
@@ -65,6 +67,7 @@ export async function runNewsJob(deps: NewsJobDeps): Promise<NewsJobOutcome> {
   if (!deps.writer.configured) return { ran: false, reason: "not_configured" };
   const now = deps.now?.() ?? new Date();
   const runDate = istDate(now);
+  if (!deps.force && deps.startDate && runDate < deps.startDate) return { ran: false, reason: "not_started" };
   if (!deps.force && !(await deps.store.claimRun(runDate))) return { ran: false, reason: "already_ran" };
 
   let candidates: Candidate[] = [];
@@ -114,6 +117,78 @@ export async function runNewsJob(deps: NewsJobDeps): Promise<NewsJobOutcome> {
     log(`${runDate}: failed (${detail})`);
     return { ran: true, status: "failed", picked: 0, candidates: candidates.length, costUsd, detail };
   }
+}
+
+export interface NewsBackfillDeps {
+  store: NewsStore;
+  writer: NewsWriter;
+  /** How far back to look, in days. */
+  days: number;
+  /** Stories to pick in all, spread over `batches` equal date windows (newest window first). */
+  total: number;
+  batches?: number;
+  fetchCandidates?: (query: string, maxAgeHours: number) => Promise<Candidate[]>;
+  findThumbnail?: (pages: Array<string | null>) => Promise<string | null>;
+  now?: () => Date;
+  log?: (msg: string) => void;
+}
+
+/**
+ * One-off backfill (D-85): the same pick as the daily job, run over past date windows so a quiet
+ * install gets a month of stories. Each story is filed under the IST day it was published.
+ * Operator-only (`news backfill`); spends Anthropic credits. Records no daily run.
+ */
+export async function runNewsBackfill(deps: NewsBackfillDeps) {
+  const log = deps.log ?? ((m) => console.log(`[news] ${m}`));
+  if (!deps.writer.configured) throw new Error("live news is off");
+  const now = deps.now?.() ?? new Date();
+  const batches = Math.max(1, deps.batches ?? 4);
+  const perBatch = Math.ceil(deps.total / batches);
+  const step = Math.ceil(deps.days / batches) * 86_400_000;
+  const maxAgeHours = (deps.days + 2) * 24;
+  const fetchFor = deps.fetchCandidates ?? ((q: string, h: number) => fetchCandidates(25, fetch, q, h));
+  const thumb = deps.findThumbnail ?? ((pages) => findThumbnail(pages));
+  let picked = 0;
+  let costUsd = 0;
+  let searches = 0;
+  for (let b = 0; b < batches && picked < deps.total; b++) {
+    const before = istDate(new Date(now.getTime() + 86_400_000 - b * step));
+    const after = istDate(new Date(now.getTime() - (b + 1) * step));
+    const candidates = await fetchFor(buildRangeQuery(after, before), maxAgeHours);
+    const recent = await deps.store.recent(new Date(now.getTime() - (deps.days + 7) * 86_400_000), 500);
+    const seen = new Set(recent.flatMap((s) => [s.googleUrl, dedupeKey(s.title)]));
+    const fresh = candidates.filter((c) => !seen.has(c.googleUrl) && !seen.has(dedupeKey(c.title)));
+    if (fresh.length === 0) {
+      log(`${after}..${before}: no new headlines`);
+      continue;
+    }
+    const covered = [...new Set(recent.flatMap((s) => [s.title, s.summary.headline]))];
+    const want = Math.min(perBatch, deps.total - picked);
+    const pick = await deps.writer.pick(fresh, covered, want);
+    costUsd += pick.usage.costUsd;
+    searches += pick.usage.webSearches;
+    const accepted = acceptPicks(pick, fresh, want);
+    const stories: NewStory[] = [];
+    for (const [i, a] of accepted.entries()) {
+      stories.push({
+        runDate: istDate(a.candidate.publishedAt),
+        rank: i,
+        title: a.candidate.title,
+        source: a.source,
+        googleUrl: a.candidate.googleUrl,
+        articleUrl: a.articleUrl,
+        imageUrl: await thumb([a.articleUrl, a.candidate.googleUrl]),
+        publishedAt: a.candidate.publishedAt,
+        scamType: a.p.scamType,
+        summary: a.p.text,
+        model: deps.writer.model,
+      });
+    }
+    const n = await deps.store.insertStories(stories);
+    picked += n;
+    log(`${after}..${before}: ${n} stories from ${fresh.length} headlines ($${pick.usage.costUsd.toFixed(4)}, ${pick.usage.webSearches} searches)`);
+  }
+  return { picked, costUsd, searches };
 }
 
 /** Run now, then check every hour (the store makes extra checks no-ops). */

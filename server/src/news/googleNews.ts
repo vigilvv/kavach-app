@@ -29,6 +29,11 @@ export function buildNewsQuery(window = "1d"): string {
   return `${PHRASES.map((p) => `"${p}"`).join(" OR ")} when:${window}`;
 }
 
+/** A past date range (YYYY-MM-DD, `before` exclusive) for the one-off backfill. Checked 2026-12-12: works with the 10 phrases. */
+export function buildRangeQuery(after: string, before: string): string {
+  return `${PHRASES.map((p) => `"${p}"`).join(" OR ")} after:${after} before:${before}`;
+}
+
 export function googleNewsUrl(query: string): string {
   const q = new URLSearchParams({ q: query, hl: "en-IN", gl: "IN", ceid: "IN:en" });
   return `https://news.google.com/rss/search?${q}`;
@@ -47,7 +52,7 @@ function splitTitle(raw: string, source: string | null): string {
 export const dedupeKey = (title: string) => title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim().split(" ").slice(0, 8).join(" ");
 
 /** Pure: RSS XML → candidates in Google's order, duplicates removed. */
-export async function parseCandidates(xml: string, max: number, now = new Date()): Promise<Candidate[]> {
+export async function parseCandidates(xml: string, max: number, now = new Date(), maxAgeHours = MAX_AGE_HOURS): Promise<Candidate[]> {
   const feed = await parser.parseString(xml);
   const seen = new Set<string>();
   const out: Candidate[] = [];
@@ -59,18 +64,18 @@ export async function parseCandidates(xml: string, max: number, now = new Date()
     if (!key || seen.has(key)) continue;
     seen.add(key);
     const date = new Date(it.isoDate ?? it.pubDate ?? "");
-    if (Number.isNaN(date.getTime()) || now.getTime() - date.getTime() > MAX_AGE_HOURS * 3_600_000) continue;
+    if (Number.isNaN(date.getTime()) || now.getTime() - date.getTime() > maxAgeHours * 3_600_000) continue;
     out.push({ title, source, googleUrl: it.link, publishedAt: date });
     if (out.length >= max) break;
   }
   return out;
 }
 
-export async function fetchCandidates(max = 15, fetchImpl: typeof fetch = fetch): Promise<Candidate[]> {
-  const res = await fetchImpl(googleNewsUrl(buildNewsQuery()), {
+export async function fetchCandidates(max = 15, fetchImpl: typeof fetch = fetch, query = buildNewsQuery(), maxAgeHours = MAX_AGE_HOURS): Promise<Candidate[]> {
+  const res = await fetchImpl(googleNewsUrl(query), {
     headers: { "User-Agent": "Mozilla/5.0 (compatible; KavachNews/0.1)" },
     signal: AbortSignal.timeout(15_000),
   });
   if (!res.ok) throw new Error(`Google News RSS returned ${res.status}`);
-  return parseCandidates(await res.text(), max);
+  return parseCandidates(await res.text(), max, new Date(), maxAgeHours);
 }
