@@ -14,6 +14,7 @@ describe("buildStatus", () => {
   it("reports 'key not set' and demo mode when no keys are configured", () => {
     const s = buildStatus(loadEnv({}));
     expect(s.demoMode).toBe(true);
+    expect(s.locked).toBe(false); // no keys is not the live demo guard: the mic still uses browser speech
     expect(s.voice.elevenlabs).toBe("key not set");
     expect(s.llm.writer.state).toBe("key not set");
     expect(s.llm.judges.map((j) => j.state)).toEqual(["key not set", "key not set"]);

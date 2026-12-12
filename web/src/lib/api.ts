@@ -4,6 +4,8 @@ export interface Status {
   name: string;
   mock: boolean;
   demoMode: boolean;
+  /** Live demo guard on and this visitor isn't the full-access login (D-82, D-84). */
+  locked: boolean;
   voice: { elevenlabs: ProviderState; sttModel: string; ttsModel: string; ready: boolean };
   llm: {
     judges: Array<{ provider: string; model: string; state: ProviderState }>;

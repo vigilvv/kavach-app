@@ -37,6 +37,7 @@
   "voice.slower": "Slower",
   "voice.fallbackNotice": "The voice service isn't available right now. Tap the button and speak again; your browser will listen instead.",
   "voice.unsupported": "Voice input isn't available in this browser. Please try Chrome or Edge.",
+  "voice.locked": "Please log in with the details you were given to try Kavach.",
   "voice.error": "Something went wrong. Please try again.",
   "shot.upload": "Upload screenshot",
   "shot.hint": "A WhatsApp chat, SMS or photo of a notice. Crop out bank and personal details first.",

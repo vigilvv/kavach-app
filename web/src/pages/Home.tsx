@@ -17,7 +17,7 @@ import { useStatus } from "../lib/useStatus";
 import { speak, stopSpeaking } from "../lib/voice";
 
 const MIN_BROWSER_CHARS = 4;
-type Notice = "offline" | "fallback" | "unsupported" | "error" | "noSpeech" | "noStory" | "limitAnon" | "limitUser" | null;
+type Notice = "offline" | "fallback" | "unsupported" | "error" | "noSpeech" | "noStory" | "limitAnon" | "limitUser" | "locked" | null;
 type Progress = "understanding" | "checking";
 
 export function Home() {
@@ -120,6 +120,8 @@ export function Home() {
     setNotice(null);
     setSheetOpen(false);
     if (!navigator.onLine) return setNotice("offline");
+    // Live site, not the full-access login (D-84): ask them to log in instead of recording.
+    if (status?.locked) return setNotice("locked");
     browserMode.current = !useServerVoice;
     if (browserMode.current) {
       if (!canRecognizeInBrowser()) return setNotice("unsupported");
@@ -138,7 +140,7 @@ export function Home() {
   const statusText =
     rec.state === "requesting" ? t("status.requesting") : checking ? t(progress === "understanding" ? "progress.understanding" : "progress.checking") : t(state === "listening" ? "status.listening" : state === "speaking" ? "status.speaking" : "status.idle");
 
-  const NOTICE_KEY = { offline: "pwa.offlineCheck", fallback: "voice.fallbackNotice", unsupported: "voice.unsupported", error: "voice.error", noSpeech: "rec.noSpeech", noStory: "result.noStory", limitAnon: "limit.anon", limitUser: "limit.user" } as const;
+  const NOTICE_KEY = { offline: "pwa.offlineCheck", fallback: "voice.fallbackNotice", unsupported: "voice.unsupported", error: "voice.error", noSpeech: "rec.noSpeech", noStory: "result.noStory", limitAnon: "limit.anon", limitUser: "limit.user", locked: "voice.locked" } as const;
 
   return (
     <>
@@ -213,7 +215,7 @@ export function Home() {
           {notice && !rec.error && (
             <motion.p key={notice} role="alert" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-6 max-w-md rounded-xl border border-kavach-amber/30 bg-kavach-amber/10 px-4 py-3 text-sm text-amber-100">
               {t(NOTICE_KEY[notice], { limit: dailyLimit })}
-              {notice === "limitAnon" && (
+              {(notice === "limitAnon" || notice === "locked") && (
                 <>
                   {" "}
                   <Link to="/login" className="font-semibold underline underline-offset-4">{t("limit.login")}</Link>

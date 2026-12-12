@@ -11,7 +11,7 @@ Kavach answers out loud in the language you spoke and shows a card with the warn
 
 Built for the **Wispr Flow × Scaler "India Runs on Voice"** hackathon. Built hands-free with Wispr Flow.
 
-- **Live demo:** https://merakavach.in. Open to everyone in demo mode (browser speech and the basic check). The full AI and voice run behind a private login that we show in the live demo, so strangers can't spend the API credits.
+- **Live demo:** https://merakavach.in. Anyone can browse it; voice checks need a private login that we share with judges, so strangers can't spend the API credits. Without it, the mic asks you to log in. To try everything with no login, run it locally (below).
 - **Tests:** 325 automated tests run on every push ([latest CI runs](https://github.com/vigilvv/kavach-app/actions/workflows/ci.yml); e.g. [this green run on `main`](https://github.com/vigilvv/kavach-app/actions/runs/46375670795)). See [Tests and CI](#tests-and-ci).
 
 ---

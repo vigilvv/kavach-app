@@ -107,3 +107,22 @@ test("a wrong file type is refused", async ({ page }) => {
   await page.locator('input[type="file"]').setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("hello") });
   await expect(page.getByText("Please choose a PNG, JPEG or WebP image.")).toBeVisible();
 });
+
+test("live site, not the full-access login: the mic asks to log in and records nothing (D-84)", async ({ page }) => {
+  await page.route("**/api/status", async (route) => {
+    const res = await route.fetch();
+    const s = await res.json();
+    await route.fulfill({ response: res, json: { ...s, locked: true, demoMode: true, voice: { ...s.voice, ready: false } } });
+  });
+  let checks = 0;
+  await page.route("**/api/check", (route) => (checks++, route.abort()));
+  await page.goto("/");
+  const button = page.getByTestId("kavach-button");
+  await expect(button).toHaveAttribute("data-state", "idle");
+  await page.getByRole("button", { name: /start speaking/i }).click();
+  const alert = page.getByRole("alert").filter({ hasText: "log in with the details you were given" });
+  await expect(alert).toBeVisible();
+  await expect(alert.getByRole("link", { name: "Log in" })).toHaveAttribute("href", "/login");
+  await expect(button).toHaveAttribute("data-state", "idle");
+  expect(checks).toBe(0);
+});

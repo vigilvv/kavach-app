@@ -59,7 +59,7 @@ describe("live demo guard (FULL_ACCESS_REQUIRES_LOGIN)", () => {
   it("anonymous visitors see demo mode and get only the basic check, with no provider calls", async () => {
     const { app, thinker } = await setup();
     const s = await request(app).get("/api/status");
-    expect(s.body).toMatchObject({ demoMode: true, voice: { ready: false, elevenlabs: "key not set" }, llm: { ready: false } });
+    expect(s.body).toMatchObject({ locked: true, demoMode: true, voice: { ready: false, elevenlabs: "key not set" }, llm: { ready: false } });
     expect(JSON.stringify(s.body)).not.toContain("secret");
 
     const res = await textCheck(request(app));
@@ -78,7 +78,7 @@ describe("live demo guard (FULL_ACCESS_REQUIRES_LOGIN)", () => {
     const { app, thinker } = await setup();
     const agent = request.agent(app);
     expect((await agent.post("/api/auth/register").send({ username: "stranger", password: "some-pass-1" })).status).toBe(201);
-    expect((await agent.get("/api/status")).body.demoMode).toBe(true);
+    expect((await agent.get("/api/status")).body).toMatchObject({ locked: true, demoMode: true });
     expect((await textCheck(agent)).body.trace.route).toBe("basic");
     expect(thinker.calls.understand + thinker.calls.write + thinker.calls.escalate).toBe(0);
   });
@@ -87,19 +87,19 @@ describe("live demo guard (FULL_ACCESS_REQUIRES_LOGIN)", () => {
     const { app, thinker } = await setup();
     const agent = request.agent(app);
     expect((await agent.post("/api/auth/login").send({ username: "owner", password: "owner-pass-1" })).status).toBe(200);
-    expect((await agent.get("/api/status")).body).toMatchObject({ demoMode: false, voice: { ready: true }, llm: { ready: true } });
+    expect((await agent.get("/api/status")).body).toMatchObject({ locked: false, demoMode: false, voice: { ready: true }, llm: { ready: true } });
     const res = await textCheck(agent);
     expect(res.status).toBe(200);
     expect(res.body.trace.route).not.toBe("basic");
     expect(thinker.calls.understand + thinker.calls.write + thinker.calls.escalate).toBeGreaterThan(0);
 
     await agent.post("/api/auth/logout");
-    expect((await agent.get("/api/status")).body.demoMode).toBe(true);
+    expect((await agent.get("/api/status")).body).toMatchObject({ locked: true, demoMode: true });
   });
 
   it("is off by default: everyone gets the configured providers", async () => {
     const { app } = await setup({ ...keys, RATE_LIMIT_ANON_PER_DAY: "0" });
-    expect((await request(app).get("/api/status")).body.demoMode).toBe(false);
+    expect((await request(app).get("/api/status")).body).toMatchObject({ locked: false, demoMode: false });
     expect((await textCheck(request(app))).body.trace.route).not.toBe("basic");
   });
 });

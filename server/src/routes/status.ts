@@ -55,6 +55,8 @@ export function buildStatus(realEnv: Env, locked = false) {
   return {
     name: "kavach",
     mock: env.MOCK_PROVIDERS,
+    // Live demo guard is keeping this visitor out of the real providers: the mic asks them to log in (D-84).
+    locked,
     // Demo mode: browser speech and/or the basic check take over where keys are missing.
     demoMode: !voiceReady || !llmReady,
     voice: { ...voice, ready: voiceReady },
