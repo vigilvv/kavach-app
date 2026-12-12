@@ -54,10 +54,15 @@ async function evaluate(m: "pipeline" | "haiku-alone"): Promise<EvalOutcome[]> {
       const started = performance.now();
       try {
         const r = await runCheck({ transcript: { text: it.text, language: findLanguage(it.lang)?.code ?? null, provider: null }, uiLang: "en" }, deps);
-        out.push({ id: it.id, group: it.variant ?? it.lang, label: it.label, expectedType: it.type, tricky: it.tricky, verdict: r.verdict, scamType: r.scamType, route: r.trace.route, latencyMs: r.trace.totalLatencyMs, costInr: r.trace.costInr });
+        out.push({ id: it.id, group: it.variant ?? it.lang, label: it.label, expectedType: it.type, tricky: it.tricky, verdict: r.verdict, scamType: r.scamType, route: r.trace.route, latencyMs: r.trace.totalLatencyMs, costInr: r.trace.costInr,
+          judges: r.trace.judges.map((j) => ({ provider: j.provider, verdict: j.verdict ?? null, pScam: j.pScam ?? null, scamType: j.scamType ?? null, ...(j.error ? { error: j.error } : {}) })),
+          english: r.transcript.english,
+          reply: { spoken: r.reply.spoken.text, redFlags: r.reply.card.redFlags },
+        });
       } catch (err) {
-        console.error(`  ${it.id}: ${err instanceof Error ? err.message : err}`);
-        out.push({ id: it.id, group: it.variant ?? it.lang, label: it.label, expectedType: it.type, tricky: it.tricky, verdict: "error", scamType: null, route: "error", latencyMs: Math.round(performance.now() - started), costInr: 0 });
+        const message = err instanceof Error ? err.message : String(err);
+        console.error(`  ${it.id}: ${message}`);
+        out.push({ id: it.id, group: it.variant ?? it.lang, label: it.label, expectedType: it.type, tricky: it.tricky, verdict: "error", scamType: null, route: "error", latencyMs: Math.round(performance.now() - started), costInr: 0, error: message });
       }
     }
   }
@@ -75,7 +80,7 @@ for (const m of modes) {
   console.log(`\n▶ ${names[m]}`);
   const o = await evaluate(m);
   outcomes[m] = o;
-  runs.push({ name: names[m], summary: summarize(o) });
+  runs.push({ name: names[m], summary: summarize(o), singleCall: m === "haiku-alone" });
 }
 
 const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);

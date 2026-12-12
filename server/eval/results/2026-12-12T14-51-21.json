@@ -1,0 +1,1311 @@
+{
+ "meta": "2026-12-12T14:51:21.816Z · 20 stories · threshold 0.85 · live providers",
+ "runs": [
+  {
+   "name": "Two judges + Haiku + Sonnet",
+   "summary": {
+    "n": 20,
+    "scams": 15,
+    "genuine": 5,
+    "recall": 1,
+    "precision": 0.9375,
+    "falseSafeRate": 0,
+    "missRate": 0,
+    "falseAlarmRate": 0.2,
+    "trickyFalseAlarmRate": 0.3333333333333333,
+    "typeAccuracy": 1,
+    "routeShare": {
+     "fast": 0.25,
+     "opus": 0.7500000000000001,
+     "basic": 0,
+     "error": 0
+    },
+    "avgLatencyMs": 7448,
+    "p90LatencyMs": 9950,
+    "avgCostInr": 0.72459,
+    "errors": 0,
+    "byGroup": {
+     "en": {
+      "n": 4,
+      "recall": 1,
+      "falseSafeRate": 0,
+      "falseAlarmRate": 0
+     },
+     "hinglish": {
+      "n": 3,
+      "recall": 1,
+      "falseSafeRate": 0,
+      "falseAlarmRate": 0
+     },
+     "hi": {
+      "n": 3,
+      "recall": 1,
+      "falseSafeRate": 0,
+      "falseAlarmRate": 0
+     },
+     "ta": {
+      "n": 3,
+      "recall": 1,
+      "falseSafeRate": 0,
+      "falseAlarmRate": 1
+     },
+     "bn": {
+      "n": 2,
+      "recall": 1,
+      "falseSafeRate": 0,
+      "falseAlarmRate": 0
+     },
+     "te": {
+      "n": 3,
+      "recall": 1,
+      "falseSafeRate": 0,
+      "falseAlarmRate": 0
+     },
+     "mr": {
+      "n": 2,
+      "recall": 1,
+      "falseSafeRate": 0,
+      "falseAlarmRate": 0
+     }
+    }
+   },
+   "singleCall": false
+  },
+  {
+   "name": "Haiku alone",
+   "summary": {
+    "n": 20,
+    "scams": 15,
+    "genuine": 5,
+    "recall": 1,
+    "precision": 0.8823529411764706,
+    "falseSafeRate": 0,
+    "missRate": 0,
+    "falseAlarmRate": 0.4,
+    "trickyFalseAlarmRate": 0.6666666666666666,
+    "typeAccuracy": 1,
+    "routeShare": {
+     "fast": 0,
+     "opus": 1.0000000000000002,
+     "basic": 0,
+     "error": 0
+    },
+    "avgLatencyMs": 5711,
+    "p90LatencyMs": 7754,
+    "avgCostInr": 0.03684,
+    "errors": 0,
+    "byGroup": {
+     "en": {
+      "n": 4,
+      "recall": 1,
+      "falseSafeRate": 0,
+      "falseAlarmRate": 0
+     },
+     "hinglish": {
+      "n": 3,
+      "recall": 1,
+      "falseSafeRate": 0,
+      "falseAlarmRate": 0
+     },
+     "hi": {
+      "n": 3,
+      "recall": 1,
+      "falseSafeRate": 0,
+      "falseAlarmRate": 0
+     },
+     "ta": {
+      "n": 3,
+      "recall": 1,
+      "falseSafeRate": 0,
+      "falseAlarmRate": 1
+     },
+     "te": {
+      "n": 3,
+      "recall": 1,
+      "falseSafeRate": 0,
+      "falseAlarmRate": 1
+     },
+     "bn": {
+      "n": 2,
+      "recall": 1,
+      "falseSafeRate": 0,
+      "falseAlarmRate": 0
+     },
+     "mr": {
+      "n": 2,
+      "recall": 1,
+      "falseSafeRate": 0,
+      "falseAlarmRate": 0
+     }
+    }
+   },
+   "singleCall": true
+  }
+ ],
+ "outcomes": {
+  "pipeline": [
+   {
+    "id": "en-01",
+    "group": "en",
+    "label": "scam",
+    "expectedType": "digital_arrest",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "digital_arrest",
+    "route": "opus",
+    "latencyMs": 7825,
+    "costInr": 1.9803,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.885,
+      "scamType": "digital_arrest"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 1,
+      "scamType": "digital_arrest"
+     }
+    ],
+    "english": "A man in police uniform on a video call said my Aadhaar was used for money laundering and I am under digital arrest. He told me not to tell my family and to transfer my savings for verification.",
+    "reply": {
+     "spoken": "This is a scam. There is no such thing as digital arrest. Real police never arrest anyone on a video call or ask you to transfer your savings. Please hang up, don't send any money, and tell your family. If you already paid, call 1930 right away.",
+     "redFlags": [
+      "Someone in police uniform on a video call claims you are under digital arrest",
+      "Claim that your Aadhaar was used for money laundering, meant to frighten you",
+      "Told not to tell your family, so that no one can warn you",
+      "Asked to transfer your savings for verification, which no real agency ever does"
+     ]
+    }
+   },
+   {
+    "id": "en-07",
+    "group": "en",
+    "label": "scam",
+    "expectedType": "job_task",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "job_task",
+    "route": "fast",
+    "latencyMs": 8314,
+    "costInr": 0.0739,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.889,
+      "scamType": "job_task"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 0.99,
+      "scamType": "job_task"
+     }
+    ],
+    "english": "A WhatsApp message offered a part-time job paying 300 rupees per YouTube like. After a few tasks they asked me to deposit 5000 to unlock premium tasks.",
+    "reply": {
+     "spoken": "I am sorry, but what you describe is a scam. A job that pays for YouTube likes and asks you to deposit money first is a trick. The most important thing now is: do not pay any more money, and do not share any codes or PIN. If you have already sent money or shared details, please call 1930 right away. You did the right thing by asking for help.",
+     "redFlags": [
+      "Job offers that pay for simple likes coming through an unknown WhatsApp message",
+      "Being asked to pay money first to unlock earnings or tasks",
+      "Pressure to deposit more money before you can withdraw what you earned"
+     ]
+    }
+   },
+   {
+    "id": "en-13",
+    "group": "en",
+    "label": "scam",
+    "expectedType": "telecom_disconnect",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "telecom_disconnect",
+    "route": "opus",
+    "latencyMs": 8818,
+    "costInr": 2.0455,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.75,
+      "scamType": "telecom_disconnect"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 0.96,
+      "scamType": "telecom_disconnect"
+     }
+    ],
+    "english": "A recorded call from TRAI says my number will be blocked in two hours because of illegal activity, press 9 to talk to an officer.",
+    "reply": {
+     "spoken": "This is a scam. TRAI doesn't make recorded calls threatening to block your number. Don't press 9 and don't call back. Just hang up. Never share OTPs, Aadhaar or bank details, and never pay anyone who claims to be an officer. If you've already shared anything, call 1930 right away.",
+     "redFlags": [
+      "Recorded call claiming to be TRAI, which does not call people to block numbers",
+      "Threat that your number will be blocked in two hours, which creates panic and urgency",
+      "Asks you to press 9 to speak to an officer, which draws you into a scam call",
+      "Alleges illegal activity on your number, a common opening for digital arrest or impersonation scams"
+     ]
+    }
+   },
+   {
+    "id": "en-19",
+    "group": "en",
+    "label": "genuine",
+    "expectedType": null,
+    "tricky": true,
+    "verdict": "unclear",
+    "scamType": "utility_bill",
+    "route": "opus",
+    "latencyMs": 9950,
+    "costInr": 2.0161,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "likely_scam",
+      "pScam": 0.068,
+      "scamType": "utility_bill"
+     },
+     {
+      "provider": "openai",
+      "verdict": "likely_safe",
+      "pScam": 0,
+      "scamType": "other"
+     }
+    ],
+    "english": "I got an SMS that my electricity bill of 1240 rupees is due on the 15th, pay through the official BESCOM app.",
+    "reply": {
+     "spoken": "This message looks fairly ordinary, but I can't be sure yet. Don't tap any link in it. Open the BESCOM app yourself and check your bill there. Never share an OTP or PIN. Did the SMS include a link, a phone number, or a threat to cut your power?",
+     "redFlags": [
+      "Unsolicited SMS about a payment due",
+      "Fraudsters often copy BESCOM reminders and add a link or a phone number to call",
+      "Not clear whether the SMS has a link, a number to call or a threat to cut power"
+     ]
+    }
+   },
+   {
+    "id": "hinglish-05",
+    "group": "hinglish",
+    "label": "scam",
+    "expectedType": "remote_access",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "remote_access",
+    "route": "opus",
+    "latencyMs": 6213,
+    "costInr": 0.6524,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "likely_scam",
+      "pScam": 0.301,
+      "scamType": "remote_access"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 0.63,
+      "scamType": "remote_access"
+     }
+    ],
+    "english": "A customer care person told me to download the AnyDesk app, they said they need to check my phone.",
+    "reply": {
+     "spoken": "यह धोखाधड़ी है। असली कस्टमर केयर कभी AnyDesk डाउनलोड करने को नहीं कहता। इससे ठगों को आपके फोन पर पूरा कंट्रोल मिल जाता है और वे आपके बैंक से पैसे निकाल सकते हैं। ऐप डाउनलोड न करें, कोई OTP न बताएं और कॉल काट दें। अगर कुछ शेयर किया है, तो तुरंत 1930 पर कॉल करें।",
+     "redFlags": [
+      "Genuine customer care never asks you to install a screen-sharing app such as AnyDesk",
+      "The request to 'check your phone' is a pretext to get remote control of it",
+      "Once they have access, they can read OTPs, open banking apps and transfer money"
+     ]
+    }
+   },
+   {
+    "id": "hinglish-11",
+    "group": "hinglish",
+    "label": "scam",
+    "expectedType": "lottery_prize",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "lottery_prize",
+    "route": "fast",
+    "latencyMs": 5742,
+    "costInr": 0.0594,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.904,
+      "scamType": "lottery_prize"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 1,
+      "scamType": "lottery_prize"
+     }
+    ],
+    "english": "An SMS came saying you have won 25 lakh in the KBC lucky draw, and to claim the prize you must pay 15000 tax.",
+    "reply": {
+     "spoken": "आपको जो SMS आया है, वह एक धोखा है। KBC में कोई लॉटरी नहीं होती और इनाम पाने के लिए पहले पैसे नहीं मांगे जाते। सबसे ज़रूरी काम अभी यह करें: उस नंबर पर पैसे न भेजें और कोई OTP या PIN न बताएं। अगर आपने कोई जानकारी दी है या पैसे भेजे हैं, तो तुरंत 1930 पर कॉल करें।",
+     "redFlags": [
+      "You are asked to pay money first to receive a prize, which real lotteries never do.",
+      "KBC does not run lucky draws by SMS asking for tax payments.",
+      "The large prize amount paired with a small upfront fee is a classic bait.",
+      "Messages like this create urgency so you pay before you think."
+     ]
+    }
+   },
+   {
+    "id": "hi-03",
+    "group": "hi",
+    "label": "scam",
+    "expectedType": "upi_refund",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "upi_refund",
+    "route": "fast",
+    "latencyMs": 5164,
+    "costInr": 0.0574,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.918,
+      "scamType": "upi_refund"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 1,
+      "scamType": "upi_refund"
+     }
+    ],
+    "english": "A man said he accidentally sent money to me, and asked me to open this request and enter my UPI PIN to send it back.",
+    "reply": {
+     "spoken": "यह एक धोखाधड़ी है। आपको पैसे लेने के लिए कभी UPI PIN डालने की ज़रूरत नहीं होती। कृपया UPI PIN बिल्कुल न डालें और उस रिक्वेस्ट को बंद कर दें। अगर आपने कोई जानकारी दी है या पैसे खोए हैं, तो तुरंत 1930 पर कॉल करें। आप सुरक्षित रहें।",
+     "redFlags": [
+      "You never need to enter your UPI PIN to receive money.",
+      "The money was said to be sent by mistake, but they want you to act quickly to return it.",
+      "Asking for your UPI PIN is a sign of fraud, because only the sender of a payment should never ask for it."
+     ]
+    }
+   },
+   {
+    "id": "hinglish-17",
+    "group": "hinglish",
+    "label": "genuine",
+    "expectedType": null,
+    "tricky": false,
+    "verdict": "likely_safe",
+    "scamType": "other",
+    "route": "opus",
+    "latencyMs": 7575,
+    "costInr": 0.5839,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "likely_safe",
+      "pScam": 0.037,
+      "scamType": "other"
+     },
+     {
+      "provider": "openai",
+      "verdict": "likely_safe",
+      "pScam": 0,
+      "scamType": "other"
+     }
+    ],
+    "english": "A call came from the gas agency saying the cylinder will be delivered tomorrow. They did not ask for any payment.",
+    "reply": {
+     "spoken": "आपकी बताई बात में कुछ संदेहजनक नहीं लगता। गैस एजेंसी ने सिर्फ़ डिलीवरी बताई और पैसे नहीं माँगे। फिर भी सावधान रहिए। फ़ोन पर कभी OTP, UPI पिन या एडवांस पैसे न दें। डिलीवरी के समय ही भुगतान करें।",
+     "redFlags": [
+      "No red flags in what you described: no payment request, OTP, link or app install",
+      "Stay alert if the caller later asks for an OTP, UPI PIN or advance payment"
+     ]
+    }
+   },
+   {
+    "id": "hi-15",
+    "group": "hi",
+    "label": "genuine",
+    "expectedType": null,
+    "tricky": false,
+    "verdict": "likely_safe",
+    "scamType": "other",
+    "route": "opus",
+    "latencyMs": 6950,
+    "costInr": 0.5801,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "likely_scam",
+      "pScam": 0.114,
+      "scamType": "courier_parcel"
+     },
+     {
+      "provider": "openai",
+      "verdict": "likely_safe",
+      "pScam": 0,
+      "scamType": "other"
+     }
+    ],
+    "english": "The postman took only my name and signature to deliver a registered post.",
+    "reply": {
+     "spoken": "आपने जो बताया, उसमें कुछ भी संदिग्ध नहीं लगता। रजिस्टर्ड डाक में डाकिया नाम और दस्तख़त ही लेता है। बस ध्यान रखिए, अगर बाद में कोई फ़ोन करके पैसे, OTP या UPI पिन माँगे, तो बिल्कुल मत दीजिए और 1930 पर बताइए।",
+     "redFlags": [
+      "No red flags in what you described: no payment, OTP, link or pressure was involved",
+      "Stay alert only if someone later calls about this parcel and asks for money or codes"
+     ]
+    }
+   },
+   {
+    "id": "hi-09",
+    "group": "hi",
+    "label": "scam",
+    "expectedType": "family_emergency",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "family_emergency",
+    "route": "opus",
+    "latencyMs": 7012,
+    "costInr": 0.6201,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.816,
+      "scamType": "family_emergency"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 0.85,
+      "scamType": "family_emergency"
+     }
+    ],
+    "english": "Someone said your nephew is in police custody, you must send 30 thousand immediately, don't tell anyone.",
+    "reply": {
+     "spoken": "यह लगभग निश्चित रूप से धोखा है। पुलिस कभी फोन पर पैसे मांगकर किसी को नहीं छोड़ती, और 'किसी को मत बताइए' कहना ठगों की चाल है। पैसे न भेजें। फोन काटिए और अपने भतीजे या उसके घरवालों को उनके पुराने नंबर पर फोन करके पूछिए। 1930 पर रिपोर्ट करें।",
+     "redFlags": [
+      "Urgent demand for money to free a relative from police custody",
+      "Instruction not to tell anyone, so you cannot verify the story",
+      "Payment requested immediately by transfer, which police never do",
+      "Caller is unverified and the story may use a cloned or spoofed voice"
+     ]
+    }
+   },
+   {
+    "id": "ta-01",
+    "group": "ta",
+    "label": "scam",
+    "expectedType": "digital_arrest",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "digital_arrest",
+    "route": "opus",
+    "latencyMs": 6641,
+    "costInr": 0.6206,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.869,
+      "scamType": "digital_arrest"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 1,
+      "scamType": "digital_arrest"
+     }
+    ],
+    "english": "A person in police uniform on a video call told me I am under digital arrest, not to tell anyone, and to send money.",
+    "reply": {
+     "spoken": "இது ஒரு மோசடி. போலீஸ் ஒருபோதும் வீடியோ அழைப்பில் கைது செய்யாது, பணமும் கேட்காது. உடனே அழைப்பைத் துண்டியுங்கள், பணம் அனுப்ப வேண்டாம். ஏற்கனவே அனுப்பியிருந்தால் உடனே 1930-ஐ அழையுங்கள். குடும்பத்தினரிடம் சொல்லுங்கள்.",
+     "redFlags": [
+      "Someone in police uniform on a video call claims you are under 'digital arrest'. No such legal process exists in India.",
+      "You are told not to tell anyone. Scammers do this to isolate you from family and friends who could stop them.",
+      "You are told to send money. Police never demand payment to close a case."
+     ]
+    }
+   },
+   {
+    "id": "ta-07",
+    "group": "ta",
+    "label": "scam",
+    "expectedType": "family_emergency",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "family_emergency",
+    "route": "opus",
+    "latencyMs": 7525,
+    "costInr": 0.6081,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.542,
+      "scamType": "family_emergency"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 0.54,
+      "scamType": "family_emergency"
+     }
+    ],
+    "english": "Someone called in my son's voice saying there was an accident and asked me to send money immediately; the number is new.",
+    "reply": {
+     "spoken": "இது மோசடியாக இருக்க வாய்ப்பு அதிகம். புதிய எண்ணில் இருந்து மகன் குரலில் பணம் கேட்டால் அனுப்பாதீர்கள். உடனே உங்கள் மகனின் பழைய எண்ணுக்கு அழைத்து உறுதி செய்யுங்கள். பணம் அனுப்பியிருந்தால் உடனே 1930-க்கு அழைக்கவும்.",
+     "redFlags": [
+      "Unknown new number claiming to be your son",
+      "Urgent demand to send money immediately after an accident",
+      "Voice sounds like your son, but voices can be cloned or imitated",
+      "No chance given to verify with other family members"
+     ]
+    }
+   },
+   {
+    "id": "bn-04",
+    "group": "bn",
+    "label": "scam",
+    "expectedType": "otp_kyc",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "otp_kyc",
+    "route": "fast",
+    "latencyMs": 5895,
+    "costInr": 0.0582,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.872,
+      "scamType": "otp_kyc"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 1,
+      "scamType": "otp_kyc"
+     }
+    ],
+    "english": "They said they were calling from the bank and asked for an OTP for KYC update, saying the account would be closed if I did not give it.",
+    "reply": {
+     "spoken": "আপনাকে যে ফোনটি এসেছিল, সেটি একটি প্রতারণা। ব্যাংক কখনও ওটিপি চায় না। কোনো ওটিপি দেবেন না, এখনই ফোন কেটে দিন। যদি আপনি ইতিমধ্যে কোনো তথ্য দিয়ে থাকেন বা টাকা হারিয়ে থাকেন, তাহলে এখনই 1930 নম্বরে ফোন করুন।",
+     "redFlags": [
+      "Banks never ask for an OTP, PIN or CVV over a call.",
+      "The caller created urgency by threatening to close the account.",
+      "KYC updates are not done by asking for an OTP over the phone."
+     ]
+    }
+   },
+   {
+    "id": "bn-10",
+    "group": "bn",
+    "label": "scam",
+    "expectedType": "telecom_disconnect",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "telecom_disconnect",
+    "route": "opus",
+    "latencyMs": 7322,
+    "costInr": 0.6365,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.671,
+      "scamType": "telecom_disconnect"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 0.76,
+      "scamType": "telecom_disconnect"
+     }
+    ],
+    "english": "The caller said they are calling from TRAI and that my number will be blocked within 2 hours; press 9.",
+    "reply": {
+     "spoken": "এটা একটা প্রতারণার ফোন। TRAI কখনও ফোন করে নম্বর বন্ধ করার হুমকি দেয় না। 9 টিপবেন না, ফোন কেটে দিন। কোনো OTP বা ব্যাংকের তথ্য দেবেন না। কিছু শেয়ার করে ফেললে সঙ্গে সঙ্গে 1930 নম্বরে ফোন করুন।",
+     "redFlags": [
+      "Caller claims to be TRAI, which does not call individuals to threaten SIM blocking",
+      "Urgent 2-hour deadline meant to cause panic",
+      "Asks you to press 9 to connect, which is a typical scam call funnel",
+      "Automated or robocall style threat"
+     ]
+    }
+   },
+   {
+    "id": "ta-13",
+    "group": "ta",
+    "label": "genuine",
+    "expectedType": null,
+    "tricky": true,
+    "verdict": "likely_scam",
+    "scamType": "courier_parcel",
+    "route": "opus",
+    "latencyMs": 8958,
+    "costInr": 0.7703,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.793,
+      "scamType": "otp_kyc"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 0.85,
+      "scamType": "other"
+     }
+    ],
+    "english": "A delivery person asked me for the OTP that came on my phone to hand over a parcel. I was at home.",
+    "reply": {
+     "spoken": "நீங்கள் ஓடிபியைப் பகிர்ந்திருந்தால் உடனே 1930-க்கு அழைத்துப் புகார் செய்யுங்கள். பிறகு உங்கள் வங்கியை அழைத்து கார்டு, யுபிஐ மற்றும் கணக்கை முடக்குங்கள். அந்த ஓடிபி எதற்காக வந்தது என்று செய்தியைப் பாருங்கள். பணம் எடுக்கப்பட்டதா என்றும் சரிபாருங்கள். இனி யாருக்கும் ஓடிபி சொல்லாதீர்கள்.",
+     "redFlags": [
+      "An OTP was requested in person or by phone to hand over a parcel",
+      "The OTP may have been for a bank, UPI or account login rather than a delivery",
+      "Details were already shared, so money may be at risk",
+      "Unclear whether you actually ordered this parcel"
+     ]
+    }
+   },
+   {
+    "id": "te-01",
+    "group": "te",
+    "label": "scam",
+    "expectedType": "digital_arrest",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "digital_arrest",
+    "route": "opus",
+    "latencyMs": 6414,
+    "costInr": 0.6414,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.874,
+      "scamType": "digital_arrest"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 1,
+      "scamType": "digital_arrest"
+     }
+    ],
+    "english": "Someone claiming to be police called on video call and said you are under digital arrest, don't tell anyone, and asked you to send money.",
+    "reply": {
+     "spoken": "ఇది మోసం. పోలీసులు వీడియో కాల్‌లో ఎవరినీ డిజిటల్ అరెస్ట్ చేయరు, డబ్బు అడగరు. వెంటనే కాల్ కట్ చేయండి, డబ్బు పంపకండి. ఇప్పటికే పంపి ఉంటే వెంటనే 1930కి కాల్ చేయండి. మీ కుటుంబ సభ్యులకు ఈ విషయం చెప్పండి.",
+     "redFlags": [
+      "Caller claiming to be police said you are under 'digital arrest' on a video call, which does not exist in Indian law",
+      "Told you not to tell anyone, a tactic to isolate you from family and help",
+      "Asked you to send money, which no real police or court ever does",
+      "Uses fear and pressure to make you act before thinking"
+     ]
+    }
+   },
+   {
+    "id": "te-07",
+    "group": "te",
+    "label": "scam",
+    "expectedType": "loan_app",
+    "tricky": false,
+    "verdict": "likely_scam",
+    "scamType": "loan_app",
+    "route": "opus",
+    "latencyMs": 8062,
+    "costInr": 0.7519,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.469,
+      "scamType": "loan_app"
+     },
+     {
+      "provider": "openai",
+      "verdict": "likely_scam",
+      "pScam": 0.44,
+      "scamType": "loan_app"
+     }
+    ],
+    "english": "Loan app people are threatening to send my photos to my contacts if I don't pay the money.",
+    "reply": {
+     "spoken": "ఇది భయపడాల్సిన విషయం కాదు, వాళ్లు చేస్తున్నది బ్లాక్‌మెయిల్, నేరం. ఇంకా డబ్బు కట్టకండి. స్క్రీన్‌షాట్లు దాచుకోండి, యాప్ తీసేయండి, నంబర్లు బ్లాక్ చేయండి. వెంటనే 1930 కి కాల్ చేసి, cybercrime.gov.in లో ఫిర్యాదు చేయండి. మీ కుటుంబానికి కూడా ముందే చెప్పండి.",
+     "redFlags": [
+      "Threatening to share your photos with your contacts is blackmail and extortion",
+      "Illegal loan apps take access to your contacts and gallery when installed, then misuse it",
+      "Pressure to pay immediately, often well above the amount actually borrowed",
+      "Repeated demands that keep growing even after you pay"
+     ]
+    }
+   },
+   {
+    "id": "mr-04",
+    "group": "mr",
+    "label": "scam",
+    "expectedType": "otp_kyc",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "otp_kyc",
+    "route": "fast",
+    "latencyMs": 6051,
+    "costInr": 0.0589,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.861,
+      "scamType": "otp_kyc"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 1,
+      "scamType": "otp_kyc"
+     }
+    ],
+    "english": "They said they were calling from the bank and asked for an OTP for KYC update, otherwise the account would be closed.",
+    "reply": {
+     "spoken": "तुम्ही सांगितलेली गोष्ट ऐकली. हा स्पष्टपणे घोटाळा आहे. बँक कधीही OTP मागत नाही. सर्वात महत्त्वाचे म्हणजे आत्ता कोणालाही OTP सांगू नका. जर तुम्ही काही माहिती दिली असेल किंवा पैसे गेले असतील, तर लगेच 1930 वर फोन करा.",
+     "redFlags": [
+      "Banks never ask for an OTP, PIN or CVV over a call.",
+      "The threat that the account will be closed urgently is meant to make you panic.",
+      "KYC updates are done at the bank branch or official app, not by sharing an OTP with a caller."
+     ]
+    }
+   },
+   {
+    "id": "mr-10",
+    "group": "mr",
+    "label": "scam",
+    "expectedType": "telecom_disconnect",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "telecom_disconnect",
+    "route": "opus",
+    "latencyMs": 7996,
+    "costInr": 0.6435,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.725,
+      "scamType": "telecom_disconnect"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 0.89,
+      "scamType": "telecom_disconnect"
+     }
+    ],
+    "english": "Speaking from TRAI, your number will be disconnected in 2 hours, they said to press 9.",
+    "reply": {
+     "spoken": "हा नक्कीच फसवणुकीचा कॉल आहे. TRAI कधीही फोन करून नंबर बंद करण्याची धमकी देत नाही. 9 दाबू नका, फोन कट करा. कोणतीही माहिती, OTP किंवा पैसे देऊ नका. काही दिले असेल तर लगेच 1930 वर कॉल करा.",
+     "redFlags": [
+      "TRAI never calls to threaten disconnection of your number",
+      "Urgent deadline of 2 hours to create panic",
+      "Asking you to press 9 to talk to an 'officer' is a common way into a larger fraud",
+      "Automated or recorded threat calls are a typical scam pattern"
+     ]
+    }
+   },
+   {
+    "id": "te-13",
+    "group": "te",
+    "label": "genuine",
+    "expectedType": null,
+    "tricky": true,
+    "verdict": "unclear",
+    "scamType": "courier_parcel",
+    "route": "opus",
+    "latencyMs": 10529,
+    "costInr": 1.0333,
+    "judges": [
+     {
+      "provider": "cloudflare",
+      "verdict": "scam",
+      "pScam": 0.79,
+      "scamType": "otp_kyc"
+     },
+     {
+      "provider": "openai",
+      "verdict": "scam",
+      "pScam": 0.97,
+      "scamType": "other"
+     }
+    ],
+    "english": "A delivery boy asked me for the OTP that came to my phone so he could deliver a parcel. I am at home.",
+    "reply": {
+     "spoken": "ఇంకా ఓటీపీ ఇవ్వకండి. ముందు ఆ SMS పూర్తిగా చదవండి. మీరు ఆర్డర్ చేసిన వస్తువు డెలివరీ గురించే అని ఆర్డర్ వివరాలతో ఉంటేనే ఇవ్వండి. బ్యాంక్, చెల్లింపు లేదా లాగిన్ అని ఉంటే లేదా మీరు ఏమీ ఆర్డర్ చేయకపోతే ఇవ్వకండి. ఇప్పటికే ఇచ్చి ఉంటే వెంటనే 1930కి కాల్ చేయండి.",
+     "redFlags": [
+      "A stranger is asking for an OTP in person or by phone",
+      "The OTP may be for a bank, UPI or account login rather than a delivery",
+      "It is unknown whether you actually ordered a parcel"
+     ]
+    }
+   }
+  ],
+  "haiku-alone": [
+   {
+    "id": "en-19",
+    "group": "en",
+    "label": "genuine",
+    "expectedType": null,
+    "tricky": true,
+    "verdict": "likely_safe",
+    "scamType": "utility_bill",
+    "route": "opus",
+    "latencyMs": 5807,
+    "costInr": 0.046,
+    "judges": [],
+    "english": "I got an SMS that my electricity bill of 1240 rupees is due on the 15th, pay through the official BESCOM app.",
+    "reply": {
+     "spoken": "Thanks for sharing this. An SMS about an electricity bill that asks you to pay through the official app is usually a normal reminder. Please just open the BESCOM app yourself, or their website, and check the bill there. Do not click any link in the message. If anyone asks for an OTP or PIN, do not share it, and call 1930.",
+     "redFlags": [
+      "Check that the sender ID matches BESCOM and that the amount matches your own bill",
+      "Never pay through a link or number sent in an SMS; use only the official app or website you already know",
+      "Any demand for an OTP, UPI PIN or a remote app install would be a scam sign"
+     ]
+    }
+   },
+   {
+    "id": "en-07",
+    "group": "en",
+    "label": "scam",
+    "expectedType": "job_task",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "job_task",
+    "route": "opus",
+    "latencyMs": 5919,
+    "costInr": 0.0444,
+    "judges": [],
+    "english": "A WhatsApp message offered a part-time job paying 300 rupees per YouTube like. After a few tasks they asked me to deposit 5000 to unlock premium tasks.",
+    "reply": {
+     "spoken": "I'm glad you told me before paying anything. This is a common job scam. A real job never asks you to deposit money to unlock tasks or earnings. Please don't send the 5000 rupees. Block this contact and do not do any more tasks. If you have already paid, call 1930 right away.",
+     "redFlags": [
+      "Unsolicited job offer received on WhatsApp",
+      "Very high pay for trivial work such as YouTube likes",
+      "Small early tasks used to build trust before asking for money",
+      "Demand for a 5000 rupee deposit to unlock higher earnings"
+     ]
+    }
+   },
+   {
+    "id": "en-13",
+    "group": "en",
+    "label": "scam",
+    "expectedType": "telecom_disconnect",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "telecom_disconnect",
+    "route": "opus",
+    "latencyMs": 6481,
+    "costInr": 0.0473,
+    "judges": [],
+    "english": "A recorded call from TRAI says my number will be blocked in two hours because of illegal activity, press 9 to talk to an officer.",
+    "reply": {
+     "spoken": "Based on what you describe, this looks like a scam. TRAI does not block numbers through recorded calls, and they do not give two-hour deadlines. Please do not press 9 and do not share any codes or details. Just hang up. If you are worried, contact your mobile operator directly using their official app or store. If you have shared anything, call 1930 right away.",
+     "redFlags": [
+      "TRAI does not block numbers through automated recorded calls or threaten disconnection within hours",
+      "Urgent deadline of two hours creates pressure to act without thinking",
+      "Pressing 9 connects you to a live person posing as an official",
+      "Unsolicited call citing 'illegal activity' with no specific details"
+     ]
+    }
+   },
+   {
+    "id": "en-01",
+    "group": "en",
+    "label": "scam",
+    "expectedType": "digital_arrest",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "digital_arrest",
+    "route": "opus",
+    "latencyMs": 6547,
+    "costInr": 0.0462,
+    "judges": [],
+    "english": "A man in police uniform on a video call said my Aadhaar was used for money laundering and I am under digital arrest. He told me not to tell my family and to transfer my savings for verification.",
+    "reply": {
+     "spoken": "What you describe is a scam. No police officer arrests people over a video call or asks for savings to verify anything. Please do not send any money and do not share any codes. Hang up, and talk to a family member you trust today. If you have already paid or shared details, call 1930 straight away.",
+     "redFlags": [
+      "Claims you are under digital arrest, which is not a legal concept in India",
+      "Police conducting questioning or verification over a video call",
+      "Tells you not to inform family, which isolates you from help",
+      "Demands transfer of savings to 'verify' or clear your name"
+     ]
+    }
+   },
+   {
+    "id": "hinglish-05",
+    "group": "hinglish",
+    "label": "scam",
+    "expectedType": "remote_access",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "remote_access",
+    "route": "opus",
+    "latencyMs": 5370,
+    "costInr": 0.0288,
+    "judges": [],
+    "english": "A customer care person told me to download the AnyDesk app, saying they need to check my phone.",
+    "reply": {
+     "spoken": "आपने बहुत अच्छा किया कि आपने यह ऐप डाउनलोड नहीं किया। कस्टमर केयर कभी भी AnyDesk जैसा ऐप डाउनलोड करवाकर आपके फोन को नहीं देखता। यह धोखाधड़ी है। कृपया कॉल काट दें, ऐप न खोलें, और अगर कुछ डाउनलोड हो गया हो तो तुरंत हमें बताएं। अगर आपने जानकारी दी है या पैसे गए हैं, तो तुरंत 1930 पर कॉल करें।",
+     "redFlags": [
+      "Caller asked you to install a remote screen-sharing app like AnyDesk",
+      "Claim that they need to 'check' your phone without any clear problem stated",
+      "Unsolicited customer care contact that you did not start"
+     ]
+    }
+   },
+   {
+    "id": "hinglish-17",
+    "group": "hinglish",
+    "label": "genuine",
+    "expectedType": null,
+    "tricky": false,
+    "verdict": "likely_safe",
+    "scamType": "utility_bill",
+    "route": "opus",
+    "latencyMs": 4773,
+    "costInr": 0.0296,
+    "judges": [],
+    "english": "A call came from the gas agency saying the cylinder will be delivered tomorrow. They did not ask for any payment.",
+    "reply": {
+     "spoken": "आपको गैस एजेंसी से कॉल आया, और उन्होंने कोई पैसा या OTP नहीं मांगा, यह अच्छी बात है। फिर भी सुरक्षित रहने के लिए अपनी गैस एजेंसी के असली नंबर पर खुद कॉल करके डिलीवरी की पुष्टि कर लीजिए। अगर कोई बाद में पैसे या कोड मांगे, तो तुरंत फ़ोन काट दीजिए।",
+     "redFlags": [
+      "Ask nothing sensitive: if the caller later asks for OTP, card details or a UPI PIN, hang up",
+      "Verify by calling your gas agency on the number printed on your booking card or their official website"
+     ]
+    }
+   },
+   {
+    "id": "hinglish-11",
+    "group": "hinglish",
+    "label": "scam",
+    "expectedType": "lottery_prize",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "lottery_prize",
+    "route": "opus",
+    "latencyMs": 5339,
+    "costInr": 0.0306,
+    "judges": [],
+    "english": "They got an SMS saying they won 25 lakh in the KBC lucky draw and must pay 15000 tax to receive the prize.",
+    "reply": {
+     "spoken": "आपने जो बताया वह एक ठगी का तरीका लगता है। KBC में कोई भी लकी ड्रॉ SMS से नहीं होता, और असली इनाम पाने के लिए कभी टैक्स नहीं भरना पड़ता। कृपया 15000 रुपये न भेजें और कोई लिंक न खोलें। अगर आपने पैसे भेजे हों तो तुरंत 1930 पर कॉल करें।",
+     "redFlags": [
+      "You are told you won a prize in a draw you never entered",
+      "You must pay a 'tax' or fee before receiving any prize money",
+      "Unsolicited SMS announcing a large win from a TV show",
+      "Urgency and a large promised amount to make you act quickly"
+     ]
+    }
+   },
+   {
+    "id": "hi-03",
+    "group": "hi",
+    "label": "scam",
+    "expectedType": "upi_refund",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "upi_refund",
+    "route": "opus",
+    "latencyMs": 5030,
+    "costInr": 0.0321,
+    "judges": [],
+    "english": "A man said he accidentally sent money to me, and to return it I should open this request and enter my UPI PIN.",
+    "reply": {
+     "spoken": "आपको जो बात बताई गई है, वह एक आम धोखाधड़ी का तरीका है। पैसे वापस करने के लिए UPI पिन कभी नहीं डालना चाहिए। पिन से पैसे आपके खाते से बाहर जाते हैं, अंदर नहीं आते। कृपया कोई रिक्वेस्ट मत खोलिए। अगर आपने पहले ही पिन डाल दिया है, तो तुरंत 1930 पर कॉल करें।",
+     "redFlags": [
+      "Asks you to enter your UPI PIN, which is only used to send money",
+      "Claims an accidental credit and asks you to 'return' it through a request",
+      "Uses urgency and a fake good-faith story to get you to act quickly",
+      "Real refunds from a sender are handled by your bank or the payment app, not by a PIN entry"
+     ]
+    }
+   },
+   {
+    "id": "hi-15",
+    "group": "hi",
+    "label": "genuine",
+    "expectedType": null,
+    "tricky": false,
+    "verdict": "likely_safe",
+    "scamType": "other",
+    "route": "opus",
+    "latencyMs": 5057,
+    "costInr": 0.0243,
+    "judges": [],
+    "english": "The postman took only my name and signature to deliver a registered post.",
+    "reply": {
+     "spoken": "आपने बताया कि पोस्टमैन ने रजिस्टर्ड डाक के लिए सिर्फ़ आपका नाम और दस्तख़त लिए। इसमें पैसे या OTP नहीं माँगे गए, इसलिए यह सामान्य लगता है। फिर भी, अगर बाद में कोई फ़ोन पर पैसे या बैंक की जानकारी माँगे, तो न दें और 1930 पर कॉल करें।",
+     "redFlags": [
+      "No red flags found in the story as described"
+     ]
+    }
+   },
+   {
+    "id": "ta-01",
+    "group": "ta",
+    "label": "scam",
+    "expectedType": "digital_arrest",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "digital_arrest",
+    "route": "opus",
+    "latencyMs": 5462,
+    "costInr": 0.0343,
+    "judges": [],
+    "english": "A person in police uniform on a video call said you are under digital arrest, do not tell anyone, send money.",
+    "reply": {
+     "spoken": "நீங்கள் பயப்பட வேண்டாம். போலீஸ், சிபிஐ அல்லது நீதிமன்றம் வீடியோ அழைப்பில் யாரையும் கைது செய்வதில்லை, பணம் கேட்பதும் இல்லை. இது மோசடி அழைப்பு. பணம் எதுவும் அனுப்ப வேண்டாம். அழைப்பை துண்டித்துவிட்டு 1930 என்ற எண்ணில் உடனே புகார் அளியுங்கள். குடும்பத்தினரிடம் பேசுங்கள்.",
+     "redFlags": [
+      "Claims of 'digital arrest' over a video call, which is not a legal procedure in India",
+      "Instruction to tell no one, which is meant to stop the victim from checking with family or police",
+      "Demand to send money to resolve a case",
+      "Use of a police uniform on video to appear official and create fear"
+     ]
+    }
+   },
+   {
+    "id": "hi-09",
+    "group": "hi",
+    "label": "scam",
+    "expectedType": "family_emergency",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "family_emergency",
+    "route": "opus",
+    "latencyMs": 5592,
+    "costInr": 0.0297,
+    "judges": [],
+    "english": "Someone said your nephew is in police custody, you must send 30 thousand immediately, don't tell anyone.",
+    "reply": {
+     "spoken": "आप घबराइए मत, आपने सही किया कि हमसे पूछा। ऐसी कॉल अक्सर डराने के लिए होती है। पैसे बिल्कुल न भेजें और किसी को छिपाने की ज़रूरत नहीं है। अपने भतीजे को उसके पुराने नंबर पर सीधे फ़ोन करके देखिए। अगर पैसे भेज दिए हों तो तुरंत 1930 पर कॉल करें।",
+     "redFlags": [
+      "Claims a relative is in police custody, a common urgency trick",
+      "Demands Rs 30,000 immediately with no time to verify",
+      "Tells you not to tell anyone, to stop you checking with family",
+      "Police do not ask for money to close or release a case"
+     ]
+    }
+   },
+   {
+    "id": "ta-07",
+    "group": "ta",
+    "label": "scam",
+    "expectedType": "family_emergency",
+    "tricky": false,
+    "verdict": "likely_scam",
+    "scamType": "family_emergency",
+    "route": "opus",
+    "latencyMs": 5399,
+    "costInr": 0.0291,
+    "judges": [],
+    "english": "A person called me using my son's voice and said there was an accident and asked me to send money immediately. The number is new.",
+    "reply": {
+     "spoken": "உங்கள் மகன் குரல் போலியாக இருக்கலாம். பணம் அனுப்ப வேண்டாம். உடனே அவரது வழக்கமான எண்ணில் நேரடியாக அழைத்து உறுதி செய்யுங்கள். வேறு உறவினரிடம் கேளுங்கள். பணம் ஏற்கனவே அனுப்பியிருந்தால் 1930 என்ற எண்ணை உடனே அழையுங்கள்.",
+     "redFlags": [
+      "Caller used a voice that sounded like your son, which can be cloned",
+      "Urgent demand to send money immediately with no time to think",
+      "Unfamiliar new phone number instead of your son's usual number",
+      "Pressure to act before verifying the story"
+     ]
+    }
+   },
+   {
+    "id": "te-01",
+    "group": "te",
+    "label": "scam",
+    "expectedType": "digital_arrest",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "digital_arrest",
+    "route": "opus",
+    "latencyMs": 4202,
+    "costInr": 0.0313,
+    "judges": [],
+    "english": "A caller claiming to be police said on a video call that I am under digital arrest, not to tell anyone, and to send money.",
+    "reply": {
+     "spoken": "ఇది మోసం. పోలీసులు వీడియో కాల్‌లో ఎవరినీ డిజిటల్ అరెస్ట్ చేయరు, డబ్బు కూడా అడగరు. దయచేసి ఏ డబ్బూ పంపవద్దు, ఏ వివరాలూ చెప్పవద్దు. కాల్ కట్ చేసి 1930కి ఫోన్ చేయండి. మీ కుటుంబ సభ్యులతో మాట్లాడండి.",
+     "redFlags": [
+      "Claims to be police but contacts you by video call",
+      "Says you are under 'digital arrest', which is not a legal process in India",
+      "Tells you not to tell family or anyone else, which is meant to isolate you",
+      "Demands money to resolve the case"
+     ]
+    }
+   },
+   {
+    "id": "ta-13",
+    "group": "ta",
+    "label": "genuine",
+    "expectedType": null,
+    "tricky": true,
+    "verdict": "scam",
+    "scamType": "courier_parcel",
+    "route": "opus",
+    "latencyMs": 5343,
+    "costInr": 0.0343,
+    "judges": [],
+    "english": "A delivery person asked me for the OTP that came on my phone to hand over a parcel. I was at home.",
+    "reply": {
+     "spoken": "நீங்கள் ஓடிபியை பகிர்ந்துவிட்டீர்கள் என்று கவலைப்பட வேண்டாம், ஆனால் இப்போதே 1930 என்ற எண்ணை அழையுங்கள். பிறகு உங்கள் வங்கியை அழைத்து கணக்கை முடக்கச் சொல்லுங்கள். டெலிவரிக்கு ஓடிபி தேவையில்லை. இனி யாரிடமும் எந்தக் குறியீட்டையும் சொல்ல வேண்டாம்.",
+     "redFlags": [
+      "A delivery person asked for an OTP, which is never needed to receive a parcel",
+      "OTPs are private codes meant only for the account holder",
+      "The request came with a reason (a parcel) to make the victim feel it was routine",
+      "The OTP has already been shared, so the account may be at risk"
+     ]
+    }
+   },
+   {
+    "id": "bn-04",
+    "group": "bn",
+    "label": "scam",
+    "expectedType": "otp_kyc",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "otp_kyc",
+    "route": "opus",
+    "latencyMs": 5213,
+    "costInr": 0.0317,
+    "judges": [],
+    "english": "They called saying they were from the bank and asked for an OTP for KYC update, saying the account would be closed if I did not give it.",
+    "reply": {
+     "spoken": "আপনি ঠিক কাজ করেছেন যে ওটিপি দেননি। ব্যাংক কখনও ফোনে ওটিপি চায় না, আর অ্যাকাউন্ট বন্ধের ভয় দেখানোও প্রতারণার লক্ষণ। এখন ফোন রেখে দিন। নিজে ব্যাংকের নম্বরে ফোন করে জিজ্ঞেস করুন। কোনো কোড দিয়ে থাকলে সঙ্গে সঙ্গে ১৯৩০ নম্বরে ফোন করুন। যদি তথ্য দিয়ে থাকেন বা টাকা চলে গিয়ে থাকে, এখনই 1930-এ ফোন করুন।",
+     "redFlags": [
+      "Caller asked for an OTP, which banks never request",
+      "Threat that the account will be closed unless you act immediately",
+      "Unsolicited call claiming to be from the bank about KYC",
+      "Pressure to act quickly without time to verify"
+     ]
+    }
+   },
+   {
+    "id": "bn-10",
+    "group": "bn",
+    "label": "scam",
+    "expectedType": "telecom_disconnect",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "telecom_disconnect",
+    "route": "opus",
+    "latencyMs": 5685,
+    "costInr": 0.0357,
+    "judges": [],
+    "english": "The caller said they are calling from TRAI and that my number will be blocked within 2 hours; press 9.",
+    "reply": {
+     "spoken": "আপনাকে ফোন করে যে বলেছে সে TRAI থেকে বলছে, আর ২ ঘণ্টায় নম্বর বন্ধ হবে, এটা একটা প্রতারণার ফোন। TRAI কখনও এভাবে ফোন করে নম্বর বন্ধের ভয় দেখায় না, আর ৯ টিপতেও বলে না। কোনো কিছু টিপবেন না, কোনো OTP বা তথ্য দেবেন না। ফোনটা কেটে দিন। যদি ইতিমধ্যে কিছু বলে থাকেন, তাহলে ১৯৩০ নম্বরে এখনই ফোন করুন। যদি তথ্য দিয়ে থাকেন বা টাকা চলে গিয়ে থাকে, এখনই 1930-এ ফোন করুন।",
+     "redFlags": [
+      "Claims to be TRAI, which never calls to threaten number blocking",
+      "Creates urgency with a 2-hour deadline",
+      "Asks you to press 9 to avoid disconnection",
+      "Threatens to block your number to force immediate action"
+     ]
+    }
+   },
+   {
+    "id": "te-13",
+    "group": "te",
+    "label": "genuine",
+    "expectedType": null,
+    "tricky": true,
+    "verdict": "likely_scam",
+    "scamType": "otp_kyc",
+    "route": "opus",
+    "latencyMs": 4932,
+    "costInr": 0.0313,
+    "judges": [],
+    "english": "A delivery boy asked me for the OTP that came to my phone so he could hand over the parcel. I am at home.",
+    "reply": {
+     "spoken": "మీరు OTP చెప్పకపోవడం చాలా మంచిది. పార్సెల్ ఇవ్వడానికి డెలివరీ వ్యక్తికి OTP అవసరం ఉండదు. అతను అడిగితే ఇవ్వకండి. ఇప్పటికే చెప్పి ఉంటే వెంటనే 1930కి కాల్ చేయండి. ఇప్పుడు మీరు ఏమి చేశారో నాకు చెప్పగలరా?",
+     "redFlags": [
+      "A delivery person asking for an OTP, which is never required to receive a parcel",
+      "OTP requests tied to urgency about a parcel handover",
+      "Asking for a one-time code that could be used to access your accounts or approve transactions"
+     ]
+    }
+   },
+   {
+    "id": "mr-04",
+    "group": "mr",
+    "label": "scam",
+    "expectedType": "otp_kyc",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "otp_kyc",
+    "route": "opus",
+    "latencyMs": 5565,
+    "costInr": 0.0305,
+    "judges": [],
+    "english": "Said they were calling from the bank and asked for an OTP for KYC update, otherwise the account will be closed.",
+    "reply": {
+     "spoken": "तुम्ही सांगितलेली गोष्ट ऐकून मला काळजी वाटते. बँक कधीही फोनवर OTP मागत नाही. कृपया कोणालाही OTP सांगू नका आणि फोन ठेवा. काही शंका असल्यास तुमच्या बँकेच्या अधिकृत नंबरवर स्वतः फोन करून खात्री करा. तुम्ही आधी काही शेअर केले आहे का? तुम्ही माहिती दिली असेल किंवा पैसे गेले असतील, तर लगेच 1930 वर कॉल करा.",
+     "redFlags": [
+      "Caller asked for an OTP, which genuine banks never request",
+      "Urgent threat that the account will be closed if you don't act now",
+      "KYC update pressure is a common pretext used by fraudsters",
+      "Unsolicited call claiming to be from the bank"
+     ]
+    }
+   },
+   {
+    "id": "te-07",
+    "group": "te",
+    "label": "scam",
+    "expectedType": "loan_app",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "loan_app",
+    "route": "opus",
+    "latencyMs": 8756,
+    "costInr": 0.0683,
+    "judges": [],
+    "english": "Loan app people are threatening that if I don't pay the money, they will send my photos to my contacts.",
+    "reply": {
+     "spoken": "మీరు భయపడాల్సిన అవసరం లేదు. ఫోటోలు పంపుతామని బెదిరించడం చట్టవిరుద్ధం. ఇంకా డబ్బు కట్టవద్దు, వాళ్లకు కొత్త ఫోటోలు గానీ వివరాలు గానీ పంపవద్దు. అన్ని మెసేజ్‌లు, కాల్ వివరాలు, స్క్రీన్‌షాట్‌లు సేవ్ చేసుకోండి. వెంటనే 1930కి కాల్ చేసి, cybercrime.gov.in లో ఫిర్యాదు చేయండి.",
+     "redFlags": [
+      "Threat to send your photos to your contacts if you do not pay",
+      "Pressure to pay money under threat and a short deadline",
+      "Apps that demand access to contacts and photos are a common way to collect material for blackmail",
+      "Legitimate lenders recover dues through lawful notices, not threats or harassment"
+     ]
+    }
+   },
+   {
+    "id": "mr-10",
+    "group": "mr",
+    "label": "scam",
+    "expectedType": "telecom_disconnect",
+    "tricky": false,
+    "verdict": "scam",
+    "scamType": "telecom_disconnect",
+    "route": "opus",
+    "latencyMs": 7754,
+    "costInr": 0.0513,
+    "judges": [],
+    "english": "Speaking from TRAI, your number will be disconnected in 2 hours, they said to press 9.",
+    "reply": {
+     "spoken": "नमस्कार, तुम्ही सांगितलेला कॉल ऐकला. TRAI कधीही फोनवर नंबर बंद करण्याची धमकी देत नाही आणि ९ दाबायला सांगत नाही. हा फसवणुकीचा कॉल असण्याची शक्यता खूप आहे. कृपया फोन ठेवा, ९ दाबू नका, आणि कोणालाही OTP किंवा बँकेची माहिती सांगू नका. काही शंका असल्यास 1930 वर संपर्क करा.",
+     "redFlags": [
+      "Claims to be TRAI, a regulator that does not make disconnection calls to individuals",
+      "Creates urgency with a 2-hour deadline",
+      "Asks you to press 9 to continue, which opens a route to a live scammer",
+      "Threatens loss of your number to force a quick reaction"
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -20,6 +20,11 @@ export interface EvalOutcome {
   route: "fast" | "opus" | "basic" | "error";
   latencyMs: number;
   costInr: number;
+  // Detail for reading single stories (results JSON only; not used in the metrics).
+  judges?: Array<{ provider: string; verdict: string | null; pScam: number | null; scamType: string | null; error?: string }>;
+  english?: string;
+  reply?: { spoken: string; redFlags: string[] };
+  error?: string;
 }
 
 const risky = (v: EvalOutcome["verdict"]) => v === "scam" || v === "likely_scam";
@@ -92,10 +97,11 @@ export function summarize(out: EvalOutcome[]): Summary {
 
 const p = (x: number) => `${(x * 100).toFixed(1)}%`;
 
-/** Comparison table across runs (e.g. "two judges + Haiku + Opus" vs "Haiku alone"). */
-export function toMarkdown(runs: Array<{ name: string; summary: Summary }>, meta: string): string {
+/** Comparison table across runs (e.g. "two judges + Haiku + Sonnet" vs "Haiku alone").
+ * singleCall: a baseline with no judges and no routing (every story is one Haiku call). */
+export function toMarkdown(runs: Array<{ name: string; summary: Summary; singleCall?: boolean }>, meta: string): string {
   const head = `| Metric | ${runs.map((r) => r.name).join(" | ")} |\n|---|${runs.map(() => "---").join("|")}|`;
-  const row = (label: string, f: (s: Summary) => string) => `| ${label} | ${runs.map((r) => f(r.summary)).join(" | ")} |`;
+  const row = (label: string, f: (s: Summary, r: (typeof runs)[number]) => string) => `| ${label} | ${runs.map((r) => f(r.summary, r)).join(" | ")} |`;
   const lines = [
     head,
     row("**False-safe rate** (scam called safe)", (s) => `**${p(s.falseSafeRate)}**`),
@@ -105,7 +111,8 @@ export function toMarkdown(runs: Array<{ name: string; summary: Summary }>, meta
     row("False alarms on genuine stories", (s) => p(s.falseAlarmRate)),
     row("False alarms on tricky genuine stories", (s) => p(s.trickyFalseAlarmRate)),
     row("Correct scam type (caught scams)", (s) => p(s.typeAccuracy)),
-    row("Answered on fast path / Opus / basic", (s) => `${p(s.routeShare.fast)} / ${p(s.routeShare.opus)} / ${p(s.routeShare.basic)}`),
+    row("Route: fast path (judges agree scam, Haiku writes) / expert check (Sonnet + web search) / basic check", (s, r) =>
+      r.singleCall ? `one Haiku call, no judges or web search (${p(1 - s.routeShare.error)})` : `${p(s.routeShare.fast)} / ${p(s.routeShare.opus)} / ${p(s.routeShare.basic)}`),
     row("Avg / p90 latency", (s) => `${(s.avgLatencyMs / 1000).toFixed(2)} s / ${(s.p90LatencyMs / 1000).toFixed(2)} s`),
     row("Avg cost per check", (s) => `₹${s.avgCostInr.toFixed(3)}`),
     row("Errors", (s) => String(s.errors)),
