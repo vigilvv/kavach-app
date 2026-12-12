@@ -35,6 +35,12 @@ export async function speak(text: string, lang: LanguageCode, opts: { speed?: nu
         const audio = new Audio(currentUrl);
         current = audio;
         await audio.play();
+        // Resolve when the reply has finished (or was stopped), so the page can show "speaking" meanwhile.
+        await new Promise<void>((done) => {
+          audio.addEventListener("ended", () => done(), { once: true });
+          audio.addEventListener("pause", () => done(), { once: true });
+          audio.addEventListener("error", () => done(), { once: true });
+        });
         return provider;
       }
     } catch {

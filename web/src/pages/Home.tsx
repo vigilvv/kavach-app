@@ -46,11 +46,14 @@ export function Home() {
   /** Earlier story, sent along when answering Opus's follow-up question. */
   const followUpContext = useRef<string | null>(null);
 
+  /** Counts replies, so a reply that was cut off by a newer one doesn't clear "speaking". */
+  const sayRun = useRef(0);
   const say = useCallback(
     async (r: CheckResult, speed = 1) => {
+      const run = ++sayRun.current;
       setSpeaking(true);
       await speak(r.reply.spoken.text, r.reply.spoken.lang, { speed, preferServer: useServerVoice, token: r.speakToken });
-      setSpeaking(false);
+      if (run === sayRun.current) setSpeaking(false);
     },
     [useServerVoice],
   );
@@ -109,7 +112,7 @@ export function Home() {
     return () => window.removeEventListener("keydown", onKey);
   }, [rec]);
 
-  const state: KavachButtonState = checking ? "processing" : rec.state === "recording" ? "listening" : "idle";
+  const state: KavachButtonState = checking ? "processing" : rec.state === "recording" ? "listening" : speaking ? "speaking" : "idle";
 
   const startRecording = () => {
     if (rec.state !== "idle" || checking) return;
@@ -125,10 +128,15 @@ export function Home() {
     void rec.start();
   };
 
-  const onPress = () => (rec.state === "recording" ? rec.stop() : startRecording());
+  const stopReply = () => {
+    stopSpeaking();
+    setSpeaking(false);
+  };
+
+  const onPress = () => (rec.state === "recording" ? rec.stop() : state === "speaking" ? stopReply() : startRecording());
 
   const statusText =
-    rec.state === "requesting" ? t("status.requesting") : checking ? t(progress === "understanding" ? "progress.understanding" : "progress.checking") : t(state === "listening" ? "status.listening" : "status.idle");
+    rec.state === "requesting" ? t("status.requesting") : checking ? t(progress === "understanding" ? "progress.understanding" : "progress.checking") : t(state === "listening" ? "status.listening" : state === "speaking" ? "status.speaking" : "status.idle");
 
   const NOTICE_KEY = { offline: "pwa.offlineCheck", fallback: "voice.fallbackNotice", unsupported: "voice.unsupported", error: "voice.error", noSpeech: "rec.noSpeech", noStory: "result.noStory", limitAnon: "limit.anon", limitUser: "limit.user" } as const;
 
@@ -172,6 +180,21 @@ export function Home() {
             </div>
           ) : (
             <AskCaption />
+          )}
+          {state === "processing" && (
+            // Two steps (understanding, then checking): a real sense of progress, not a bare spinner.
+            <div className="mx-auto mt-3 flex w-48 gap-1.5" aria-hidden="true" data-testid="progress-steps">
+              {(["understanding", "checking"] as const).map((step, i) => {
+                const done = progress === "checking" && i === 0;
+                const active = progress === step;
+                return (
+                  <span key={step} className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                    <span className={`absolute inset-0 rounded-full bg-kavach-violet transition-opacity duration-200 ${done || active ? "opacity-100" : "opacity-0"} ${active ? "opacity-60" : ""}`} />
+                    {active && <span className="kavach-sweep absolute inset-y-0 w-2/5 rounded-full bg-white/70" />}
+                  </span>
+                );
+              })}
+            </div>
           )}
         </div>
         {/* Keeps its height while processing (no layout jump); the text stays for screen readers. */}
@@ -219,6 +242,7 @@ export function Home() {
         screenshotUrl={shot?.url}
         speaking={speaking}
         onListen={(speed) => result && void say(result, speed)}
+        onStopListening={stopReply}
         onSpeakAgain={startRecording}
         onAnswerFollowUp={() => {
           followUpContext.current = result?.transcript.native ?? null;

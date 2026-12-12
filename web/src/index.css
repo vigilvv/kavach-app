@@ -96,9 +96,20 @@ body {
 
 .kavach-breathe { animation: kavach-breathe 3.2s ease-in-out infinite; }
 .kavach-spin { animation: kavach-spin 1.4s linear infinite; }
+/* Speaking: the shield's bars move like a voice; --bar is each bar's full height. */
+@keyframes kavach-talk {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(var(--bar, 1)); }
+}
+.kavach-talk { animation: kavach-talk 0.9s ease-in-out infinite; }
+/* Thinking: a light sweeps along the active step of the progress bar. */
+@keyframes kavach-sweep { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.kavach-sweep { animation: kavach-sweep 1.3s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .aurora__blob, .kavach-breathe { animation: none; }
   .kavach-spin { animation-duration: 6s; }
+  .kavach-talk { animation: none; transform: scaleY(var(--bar, 1)); }
+  .kavach-sweep { animation: none; }
 }

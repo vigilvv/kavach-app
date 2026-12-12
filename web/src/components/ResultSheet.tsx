@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef } from "react";
+import { type CSSProperties, useEffect, useRef } from "react";
 import { useI18n } from "../i18n";
 import type { Card, CheckResult, Verdict } from "../lib/check";
 import { DecisionPanel } from "./DecisionPanel";
@@ -7,12 +7,30 @@ import { DecisionPanel } from "./DecisionPanel";
 /** "Share on WhatsApp" is hidden for now; set true to bring it back. */
 const SHOW_SHARE = false;
 
-const TONE: Record<Verdict, { ring: string; bg: string; text: string; dot: string }> = {
-  scam: { ring: "border-kavach-red/50", bg: "bg-kavach-red/15", text: "text-red-100", dot: "bg-kavach-red" },
-  likely_scam: { ring: "border-orange-400/50", bg: "bg-orange-400/15", text: "text-orange-100", dot: "bg-orange-400" },
-  unclear: { ring: "border-kavach-amber/50", bg: "bg-kavach-amber/10", text: "text-amber-100", dot: "bg-kavach-amber" },
-  likely_safe: { ring: "border-kavach-green/50", bg: "bg-kavach-green/10", text: "text-emerald-100", dot: "bg-kavach-green" },
+type Tone = { ring: string; bg: string; text: string; icon: string; glyph: "alert" | "question" | "check" | "info" };
+
+/** Scam = red, suspicious = amber, safe = green, basic (offline) check = neutral. Each has its own icon, not only a colour. */
+const TONE: Record<Verdict | "basic", Tone> = {
+  scam: { ring: "border-kavach-red/60", bg: "bg-kavach-red/15", text: "text-red-50", icon: "text-kavach-red", glyph: "alert" },
+  likely_scam: { ring: "border-orange-400/60", bg: "bg-orange-400/15", text: "text-orange-50", icon: "text-orange-400", glyph: "alert" },
+  unclear: { ring: "border-kavach-amber/60", bg: "bg-kavach-amber/10", text: "text-amber-50", icon: "text-kavach-amber", glyph: "question" },
+  likely_safe: { ring: "border-kavach-green/60", bg: "bg-kavach-green/10", text: "text-emerald-50", icon: "text-kavach-green", glyph: "check" },
+  basic: { ring: "border-white/25", bg: "bg-white/5", text: "text-slate-50", icon: "text-slate-300", glyph: "info" },
 };
+
+function VerdictGlyph({ glyph, className }: { glyph: Tone["glyph"]; className: string }) {
+  const paths = {
+    alert: <path d="M12 3 2 21h20L12 3Zm0 6v5m0 3.5v.5" />,
+    question: <><circle cx="12" cy="12" r="9.5" /><path d="M9.2 9.3a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.6v.4M12 17.5v.5" /></>,
+    check: <><circle cx="12" cy="12" r="9.5" /><path d="m7.5 12.5 3 3 6-6.5" /></>,
+    info: <><circle cx="12" cy="12" r="9.5" /><path d="M12 11v6M12 7.5v.5" /></>,
+  };
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths[glyph]}
+    </svg>
+  );
+}
 
 interface Props {
   result: CheckResult | null;
@@ -23,6 +41,7 @@ interface Props {
   screenshotUrl?: string;
   speaking: boolean;
   onListen: (speed: number) => void;
+  onStopListening: () => void;
   onSpeakAgain: () => void;
   onAnswerFollowUp: () => void;
   onClose: () => void;
@@ -30,7 +49,7 @@ interface Props {
 }
 
 /** The answer: verdict, red flags, steps, actions, follow-up and "How Kavach decided". Modal on desktop, bottom sheet on phones. */
-export function ResultSheet({ result, card, translating, notTranslated, screenshotUrl, speaking, onListen, onSpeakAgain, onAnswerFollowUp, onClose, scamTitle }: Props) {
+export function ResultSheet({ result, card, translating, notTranslated, screenshotUrl, speaking, onListen, onStopListening, onSpeakAgain, onAnswerFollowUp, onClose, scamTitle }: Props) {
   const { t } = useI18n();
   const reduce = useReducedMotion();
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -43,7 +62,8 @@ export function ResultSheet({ result, card, translating, notTranslated, screensh
     return () => window.removeEventListener("keydown", onKey);
   }, [result, onClose]);
 
-  const tone = card ? TONE[card.verdict] : TONE.unclear;
+  const basic = result?.caution === "basic_check" || result?.trace.route === "basic";
+  const tone = !card ? TONE.unclear : basic ? TONE.basic : TONE[card.verdict];
   const shareUrl = card
     ? `https://wa.me/?text=${encodeURIComponent(t("result.shareText", { verdict: card.verdictLine, title: card.scamTitle, summary: card.summary }))}`
     : "#";
@@ -70,13 +90,15 @@ export function ResultSheet({ result, card, translating, notTranslated, screensh
               <svg viewBox="0 0 20 20" className="size-5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
             </button>
 
-            <p className="sr-only">{t("result.label")}</p>
-            <div className={`rounded-2xl border ${tone.ring} ${tone.bg} p-4 pe-12`}>
-              <p id="result-verdict" className={`flex items-center gap-2 text-xl font-semibold sm:text-2xl ${tone.text}`} lang={card.lang}>
-                <span className={`size-3 shrink-0 rounded-full ${tone.dot}`} aria-hidden="true" />
-                {card.verdictLine}
-              </p>
-              <p className="mt-1 text-sm text-slate-300" lang={card.lang}>{card.scamTitle}</p>
+            <div className={`rounded-2xl border-2 ${tone.ring} ${tone.bg} p-4 pe-12 sm:p-5 sm:pe-14`} data-tone={basic ? "basic" : card.verdict}>
+              <h2 id="result-verdict" lang={card.lang} className={`flex items-start gap-3 text-2xl font-bold leading-tight sm:text-3xl ${tone.text}`}>
+                <VerdictGlyph glyph={tone.glyph} className={`mt-0.5 size-8 shrink-0 sm:size-9 ${tone.icon}`} />
+                <span>
+                  <span className="sr-only">{t("result.label")}: </span>
+                  {card.verdictLine}
+                </span>
+              </h2>
+              <p className="mt-2 ps-11 text-base text-slate-200 sm:ps-12" lang={card.lang}>{card.scamTitle}</p>
             </div>
 
             {(translating || notTranslated) && (
@@ -91,10 +113,21 @@ export function ResultSheet({ result, card, translating, notTranslated, screensh
             )}
 
             <div className="mt-5 flex flex-wrap gap-2">
-              <button type="button" onClick={() => onListen(1)} disabled={speaking} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-sm font-medium hover:bg-white/15 disabled:opacity-60">
-                <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-                {t("voice.listen")}
-              </button>
+              {speaking ? (
+                <button type="button" onClick={onStopListening} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sky-400/15 px-4 text-sm font-medium text-sky-100 ring-1 ring-sky-400/40 transition-colors duration-200 hover:bg-sky-400/25" data-testid="stop-reply">
+                  <span className="flex h-4 items-center gap-0.5 text-sky-300" aria-hidden="true">
+                    {[0.5, 1, 0.7].map((bar, i) => (
+                      <span key={i} className="kavach-talk h-full w-1 rounded-full bg-current" style={{ "--bar": bar, animationDelay: `${i * 120}ms` } as CSSProperties} />
+                    ))}
+                  </span>
+                  {t("voice.stop")}
+                </button>
+              ) : (
+                <button type="button" onClick={() => onListen(1)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-sm font-medium transition-colors duration-200 hover:bg-white/15">
+                  <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                  {t("voice.listen")}
+                </button>
+              )}
             </div>
 
             <p className="mt-5 leading-relaxed text-slate-100" lang={card.lang}>{card.summary}</p>
@@ -127,8 +160,15 @@ export function ResultSheet({ result, card, translating, notTranslated, screensh
             </ol>
 
             <div className={`mt-6 grid gap-2 ${SHOW_SHARE ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-              <a href="tel:1930" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-kavach-red-strong px-4 font-semibold text-white hover:brightness-95">{t("result.call1930")}</a>
-              <a href="https://cybercrime.gov.in" target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/15 px-4 hover:bg-white/10">{t("result.report")}</a>
+              <a href="tel:1930" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-kavach-red-strong px-4 font-semibold text-white hover:brightness-95">
+                <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>
+                {t("result.call1930")}
+              </a>
+              <a href="https://cybercrime.gov.in" target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 px-4 font-medium hover:bg-white/10">
+                <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+                {t("result.report")}
+                <span className="sr-only"> (cybercrime.gov.in)</span>
+              </a>
               {SHOW_SHARE && <a href={shareUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/15 px-4 hover:bg-white/10">{t("result.share")}</a>}
             </div>
 
