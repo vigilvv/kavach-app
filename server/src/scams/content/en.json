@@ -117,8 +117,9 @@
     }
   },
   "whatsapp": {
-    "welcome": "Hi, I'm Kavach. Forward or type the message, call or offer you're unsure about, and I'll tell you if it looks like a scam. You can also send a voice note in your language.",
-    "textOnly": "I can't read pictures or files yet. Send a voice note, or type or forward the message as text.",
+    "welcome": "Hi, I'm Kavach. Forward or type the message, call or offer you're unsure about, and I'll tell you if it looks like a scam. You can also send a voice note in your language, or a screenshot.",
+    "textOnly": "I can check typed messages, voice notes and screenshots. Please send one of those.",
+    "imageFailed": "I couldn't open that picture. Please send it again as a photo, or send a voice note.",
     "notHeard": "Couldn't hear clearly. Move somewhere quieter and try again.",
     "voiceDown": "I couldn't listen to your voice note right now. Please try again in a minute, or type the message.",
     "youSaid": "You said",

@@ -4,8 +4,10 @@ import { type CheckResult, type PipelineDeps, runCheck } from "../analysis/pipel
 import type { Env } from "../config/env.js";
 import type { LanguageCode } from "../config/languages.js";
 import { istDayWindow, type RateLimitStore } from "../limits/rateLimit.js";
+import type { ScreenshotInput } from "../analysis/claude.js";
 import { MAX_AUDIO_BYTES, MIN_HEARD_CHARS } from "../routes/voice.js";
 import { contentFor } from "../scams/content.js";
+import { checkImage, MAX_IMAGE_BYTES } from "../uploads/image.js";
 import { toVoiceNote } from "../voice/audio.js";
 import type { VoiceRouter } from "../voice/router.js";
 import { VoiceError } from "../voice/types.js";
@@ -25,6 +27,7 @@ export interface IncomingMessage {
   type: string;
   text?: { body?: string };
   audio?: { id?: string; mime_type?: string; voice?: boolean };
+  image?: { id?: string; mime_type?: string; caption?: string };
 }
 
 interface WebhookBody {
@@ -151,6 +154,7 @@ export function createWhatsAppBot(env: Env, deps: WhatsAppDeps): WhatsAppBot {
     let text: string;
     let lang: LanguageCode;
     let voiceIn: { provider: string; latencyMs: number } | null = null;
+    let screenshot: ScreenshotInput | undefined;
     let counted = false;
 
     if (msg.type === "audio" && msg.audio?.id) {
@@ -179,6 +183,26 @@ export function createWhatsAppBot(env: Env, deps: WhatsAppDeps): WhatsAppBot {
         return;
       }
       voiceIn = { provider: heard.provider, latencyMs: heard.latencyMs };
+    } else if (msg.type === "image" && msg.image?.id) {
+      // Screenshot: checked at once, caption (if any) as the words (D-90: WhatsApp-only exception to D-37).
+      text = (msg.image.caption ?? "").trim().slice(0, MAX_TEXT_IN);
+      lang = text ? guessLanguage(text) : (mem?.lang ?? "en");
+      if (await overLimit()) {
+        await reply(contentFor(lang).whatsapp.limit);
+        return;
+      }
+      counted = true;
+      await typing();
+      try {
+        const image = await client.downloadMedia(msg.image.id, MAX_IMAGE_BYTES); // memory only, never stored
+        const c = checkImage(image.data);
+        if (!c.ok) throw new Error(`image ${c.error}`);
+        screenshot = { data: image.data, mediaType: c.type };
+      } catch (err) {
+        console.warn("[whatsapp] screenshot not opened:", err instanceof Error ? err.message : "error");
+        await reply(contentFor(lang).whatsapp.imageFailed);
+        return;
+      }
     } else if (msg.type === "text") {
       text = (msg.text?.body ?? "").trim().slice(0, MAX_TEXT_IN);
       lang = guessLanguage(text);
@@ -188,7 +212,7 @@ export function createWhatsAppBot(env: Env, deps: WhatsAppDeps): WhatsAppBot {
     }
 
     const letters = lettersIn(text);
-    if (letters < MIN_HEARD_CHARS || (!mem?.context && letters < MIN_STORY_LETTERS)) {
+    if (!screenshot && (letters < MIN_HEARD_CHARS || (!mem?.context && letters < MIN_STORY_LETTERS))) {
       memory.set(key, { lang, at: t });
       await reply(contentFor(lang).whatsapp.welcome);
       return;
@@ -202,7 +226,13 @@ export function createWhatsAppBot(env: Env, deps: WhatsAppDeps): WhatsAppBot {
     await typing();
     const story = mem?.context ? `${mem.context}\n${text}` : text;
     const result = await runCheck(
-      { transcript: { text: story, language: lang, provider: voiceIn?.provider ?? "whatsapp", latencyMs: voiceIn?.latencyMs }, uiLang: lang },
+      {
+        transcript: { text: story, language: lang, provider: voiceIn?.provider ?? "whatsapp", latencyMs: voiceIn?.latencyMs },
+        screenshot,
+        uiLang: lang,
+        // No caption and no earlier message: answer in the screenshot's language.
+        languageOfScreenshot: screenshot && !story && !mem ? guessLanguage : undefined,
+      },
       deps.pipeline,
     );
     deps.onResult?.(result);
@@ -225,7 +255,7 @@ export function createWhatsAppBot(env: Env, deps: WhatsAppDeps): WhatsAppBot {
         .then(() => true)
         .catch((err: unknown) => (console.warn("[whatsapp] voice reply not sent:", err instanceof Error ? err.message : "error"), false));
     }
-    console.info(`[whatsapp] answered: ${result.verdict} via ${result.trace.route}, ${result.trace.totalLatencyMs} ms${voiceIn ? `, voice in${voiceOut ? " + voice out" : ""}` : ""}`);
+    console.info(`[whatsapp] answered: ${result.verdict} via ${result.trace.route}, ${result.trace.totalLatencyMs} ms${screenshot ? ", screenshot" : ""}${voiceIn ? `, voice in${voiceOut ? " + voice out" : ""}` : ""}`);
   }
 
   async function speakReply(result: CheckResult): Promise<Buffer | null> {

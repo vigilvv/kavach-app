@@ -27,6 +27,8 @@ class FakeWhatsApp implements WhatsAppClient {
   media = new Map<string, Buffer>([
     ["note-story", Buffer.alloc(5_000, 1)], // the mock speech-to-text hears a Hindi "digital arrest" story
     ["note-silent", Buffer.alloc(100)], // too short: heard as silence
+    ["shot-png", Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(200)])],
+    ["shot-fake", Buffer.from("not really an image")],
   ]);
   async sendText(to: string, body: string) {
     this.sent.push({ to, body });
@@ -44,14 +46,22 @@ class FakeWhatsApp implements WhatsAppClient {
   }
 }
 
-function setup(extra: Record<string, string> = {}) {
+/** Reads a Hindi SMS off any screenshot (to test the reply language). */
+class HindiScreenshotThinker extends MockThinker {
+  override async understand(...args: Parameters<MockThinker["understand"]>) {
+    const u = await super.understand(...args);
+    return args[2] ? { ...u, screenshotText: "प्रिय ग्राहक, आपका SBI खाता आज रात बंद हो जाएगा। KYC अपडेट करें और OTP बताएं।" } : u;
+  }
+}
+
+function setup(extra: Record<string, string> = {}, thinker: MockThinker = new MockThinker()) {
   const wa = new FakeWhatsApp();
   const checks: CheckResult[] = [];
   let bot!: WhatsAppBot;
   const app = createApp(loadEnv({ ...keys, ...extra }), {
     ...memoryStores(),
     voice: new VoiceRouter({ providers: [new MockVoiceProvider()] }),
-    pipeline: { thinker: new MockThinker(), judges: [new MockDecisionProvider("a"), new MockDecisionProvider("b")], threshold: 0.85 },
+    pipeline: { thinker, judges: [new MockDecisionProvider("a"), new MockDecisionProvider("b")], threshold: 0.85 },
     whatsapp: wa,
     toVoiceNote: async (a) => Buffer.concat([Buffer.from("OggS"), a]),
     onWhatsAppBot: (b) => (bot = b),
@@ -197,9 +207,52 @@ describe("WhatsApp messages", () => {
     expect(wa.sent.at(-1)!.body).toBe(CONTENT.hi.whatsapp.limit);
   });
 
-  it("images get the 'voice note or text' line", async () => {
+  const image = (id: string, caption?: string) => ({ type: "image", image: { id, mime_type: "image/png", ...(caption ? { caption } : {}) } });
+
+  it("a screenshot on its own is checked at once (no words needed)", async () => {
     const { wa, checks, send } = setup();
-    await send({ type: "image", image: { id: "img1", mime_type: "image/jpeg" } });
+    await send(image("shot-png"));
+    expect(checks).toHaveLength(1);
+    expect(checks[0]!.status).toBe("ok");
+    expect(checks[0]!.transcript.screenshotText).toContain("KYC");
+    expect(checks[0]!.transcript.native.startsWith("[Screenshot] ")).toBe(true);
+    expect(wa.sent).toHaveLength(1);
+    expect(wa.sent[0]!.body).toContain(CONTENT.en.whatsapp.footer);
+    expect(wa.voices).toHaveLength(0); // no voice in → no voice note out
+  });
+
+  it("a screenshot's caption is used as the person's words", async () => {
+    const { checks, send } = setup();
+    await send(image("shot-png", "यह मैसेज आया है, क्या यह सही है?"));
+    expect(checks[0]!.transcript.native).toBe("यह मैसेज आया है, क्या यह सही है?\n[Screenshot] " + checks[0]!.transcript.screenshotText);
+    expect(checks[0]!.reply.card.lang).toBe("hi");
+  });
+
+  it("with no caption and no earlier message, the reply follows the screenshot's language", async () => {
+    const { checks, send } = setup({}, new HindiScreenshotThinker());
+    await send(image("shot-png"));
+    expect(checks[0]!.reply.card.lang).toBe("hi");
+    expect(checks[0]!.reply.spoken.lang).toBe("hi");
+  });
+
+  it("after a message in Kannada, a screenshot is answered in Kannada", async () => {
+    const { checks, send, text } = setup({}, new HindiScreenshotThinker());
+    await text("ನಮಸ್ಕಾರ");
+    await send(image("shot-png"));
+    expect(checks[0]!.reply.card.lang).toBe("kn");
+  });
+
+  it("a file that isn't a real image, or can't be fetched, gets 'couldn't open'", async () => {
+    const { wa, checks, send } = setup();
+    await send(image("shot-fake"));
+    await send(image("expired"));
+    expect(checks).toHaveLength(0);
+    expect(wa.sent.map((m) => m.body)).toEqual([CONTENT.en.whatsapp.imageFailed, CONTENT.en.whatsapp.imageFailed]);
+  });
+
+  it("stickers, videos and documents get the 'text, voice note or screenshot' line", async () => {
+    const { wa, checks, send } = setup();
+    await send({ type: "sticker", sticker: { id: "s1", mime_type: "image/webp" } });
     expect(checks).toHaveLength(0);
     expect(wa.sent[0]!.body).toBe(CONTENT.en.whatsapp.textOnly);
   });

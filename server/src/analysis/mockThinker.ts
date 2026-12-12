@@ -27,7 +27,7 @@ export class MockThinker implements Thinker {
       english: screenshot ? `${english}\nScreenshot: ${MOCK_SCREENSHOT_TEXT}` : english,
       screenshotText: screenshot ? MOCK_SCREENSHOT_TEXT : "",
       moneyAlreadySent: /\b(already (paid|sent|transferred)|i paid|i sent|i transferred|shared the otp)\b|भेज दिए|दे दिया/i.test(transcript),
-      hasStory: transcript.replace(/[\s\p{P}]/gu, "").length > 3, // Unicode-aware: Hindi etc. count
+      hasStory: !!screenshot || transcript.replace(/[\s\p{P}]/gu, "").length > 3, // Unicode-aware: Hindi etc. count
       usage: usage("mock-haiku"),
     };
   }
