@@ -178,6 +178,7 @@ Every key is optional. Here's what each one unlocks:
 | `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` | Judge 1 (Clef) | Judge missing → everything goes to the expert check | Workers AI; free tier ≈ 430 checks/day |
 | `OPENAI_API_KEY` | Judge 2 (Decisions API) | Same as above | Fractions of a paisa per check |
 | `ELEVENLABS_API_KEY` | Speech-to-text and natural spoken replies | Browser speech recognition and voices | Key needs speech-to-text + text-to-speech access |
+| `WHATSAPP_PHONE_NUMBER_ID` + `WHATSAPP_ACCESS_TOKEN` + `WHATSAPP_APP_SECRET` + `WHATSAPP_VERIFY_TOKEN` | The WhatsApp bot (see below) | Webhook answers "key not set"; the website is unchanged | Meta WhatsApp Cloud API; the test number is free |
 
 ---
 
@@ -240,12 +241,42 @@ For the full list with comments, see [`.env.example`](.env.example).
 | `SEED_LIVE_SAMPLE` | Load the 6 real checks from the 30 Nov live run into `/insights` | `true` |
 | `SEED_NEWS` | Load the 5 real news stories shipped in `server/src/news/seed.json` (all 13 languages) on startup | `true` |
 
+**WhatsApp bot**
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `WHATSAPP_BUSINESS_ACCOUNT_ID` | Kept with the other WhatsApp values for Meta API calls by hand; the app doesn't use it | none |
+| `WHATSAPP_ALLOWED_NUMBERS` | Only these numbers get checks (comma-separated, country code first) | none (anyone, rate limited) |
+| `RATE_LIMIT_WHATSAPP_PER_DAY` | Checks per WhatsApp number per India day (0 = off) | `20` |
+
 **Hosting (live server only)**
 
 | Variable | Purpose | Default |
 |---|---|---|
 | `TRUST_CF_CONNECTING_IP` | Behind a Cloudflare Tunnel, count rate limits by the visitor's real IP. Keep `false` if the app can be reached directly | `false` |
 | `POSTGRES_PASSWORD` | Database password, used only by `docker-compose.prod.yml` | none (the local compose uses `kavach`) |
+
+---
+
+## WhatsApp bot
+
+Send Kavach the suspicious message on WhatsApp (type it or forward it) and the verdict comes back in the same chat:
+verdict, scam type, warning signs and what to do, in the language of the message (from its script: Hindi, Tamil,
+Bengali and so on; Latin script, including Hinglish, gets English). It runs the same check as the website,
+with the same rule: only an agreed scam takes the fast path. Greetings get a short welcome without any AI call. If
+Kavach asks a follow-up question, the next message is checked together with the earlier (redacted) story.
+For now it reads text only; voice notes and screenshots get a "text only for now" reply.
+
+Setup (Meta WhatsApp Cloud API):
+1. In a Meta app with WhatsApp added, note the test number's **phone number ID**, add your phone as a recipient,
+   create a system-user **access token** with `whatsapp_business_messaging`, and copy the **app secret**.
+2. Put them in `.env` with a random `WHATSAPP_VERIFY_TOKEN` (for example `openssl rand -hex 16`).
+3. In Meta's WhatsApp **Configuration**, set the callback URL to `https://<your-host>/api/whatsapp/webhook`, enter the
+   same verify token, and subscribe to the **messages** field. Meta needs a public HTTPS address; for a laptop, a
+   temporary tunnel such as `cloudflared tunnel --url http://localhost:3000` works.
+
+Every webhook call must carry Meta's signature (`X-Hub-Signature-256`, checked with the app secret); others are
+rejected. Phone numbers are never logged or stored: rate limits use a keyed hash.
 
 ---
 

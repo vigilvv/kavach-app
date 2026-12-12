@@ -29,7 +29,12 @@ export interface ScamContent {
   verdicts: Record<Verdict, string>;
   steps: { call1930: string; report: string; chakshu: string };
   types: Record<ScamTypeId, ScamTypeText>;
+  /** Fixed lines of the WhatsApp bot. */
+  whatsapp: WhatsAppText;
 }
+
+export const WHATSAPP_KEYS = ["welcome", "textOnly", "limit", "basicCheck", "redFlags", "steps", "footer"] as const;
+export type WhatsAppText = Record<(typeof WHATSAPP_KEYS)[number], string>;
 
 /**
  * Scam text in all 13 languages. English is the source; the others were

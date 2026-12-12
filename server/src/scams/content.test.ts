@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LANGUAGES } from "../config/languages.js";
-import { CONTENT } from "./content.js";
+import { CONTENT, WHATSAPP_KEYS } from "./content.js";
 import { SCAM_TYPE_IDS, SCAM_TYPES, TOPIC_IDS, VERDICTS } from "./taxonomy.js";
 
 const sorted = (o: object) => Object.keys(o).sort();
@@ -36,6 +36,8 @@ describe("scam content in every language", () => {
         expect(sorted(c.verdicts)).toEqual([...VERDICTS].sort());
         expect(sorted(c.types)).toEqual([...SCAM_TYPE_IDS].sort());
         expect(sorted(c.steps)).toEqual(["call1930", "chakshu", "report"]);
+        expect(sorted(c.whatsapp)).toEqual([...WHATSAPP_KEYS].sort());
+        for (const v of Object.values(c.whatsapp)) expect(v.trim()).not.toBe("");
       });
 
       it("gives each type a title, summary, 3 red flags and 2 steps, none empty", () => {
