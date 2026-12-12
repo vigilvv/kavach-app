@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createApp } from "../app.js";
-import { seedDemoUser, PgUserStore } from "../auth/users.js";
+import { seedFullAccessUser, PgUserStore } from "../auth/users.js";
 import { loadEnv } from "../config/env.js";
 import { db, pool } from "../db/client.js";
 import { runMigrations } from "../db/migrate.js";
@@ -37,7 +37,7 @@ const count = async (q: ReturnType<typeof sql>) => Number(((await db.execute(q))
 
 beforeAll(async () => {
   await runMigrations();
-  await seedDemoUser(new PgUserStore(), "judge", "Kavach@2026");
+  await seedFullAccessUser(new PgUserStore(), "owner", "right-pass-1");
 });
 afterAll(async () => {
   await pool.end();
@@ -71,8 +71,8 @@ describe("auth against Postgres", () => {
     expect((await agent.get("/api/checks")).status).toBe(401);
   });
 
-  it("the seeded judge account logs in", async () => {
-    expect((await request(app()).post("/api/auth/login").send({ username: "judge", password: "Kavach@2026" })).status).toBe(200);
+  it("the seeded full-access account logs in", async () => {
+    expect((await request(app()).post("/api/auth/login").send({ username: "owner", password: "right-pass-1" })).status).toBe(200);
   });
 });
 

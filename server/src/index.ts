@@ -3,7 +3,7 @@ import { env } from "./config/env.js";
 import { pool } from "./db/client.js";
 import { runMigrations, waitForDb } from "./db/migrate.js";
 import { buildStatus } from "./routes/status.js";
-import { PgUserStore, seedDemoUser } from "./auth/users.js";
+import { PgUserStore, seedFullAccessUser } from "./auth/users.js";
 import { PgRateLimitStore } from "./limits/rateLimit.js";
 import { createNews } from "./news/index.js";
 import { seedNews } from "./news/seed.js";
@@ -30,7 +30,13 @@ async function main() {
   }
 
   const users = new PgUserStore();
-  await seedDemoUser(users, env.DEMO_USERNAME, env.DEMO_PASSWORD).catch((err: unknown) => console.warn("[auth] demo account not seeded:", err instanceof Error ? err.message : err));
+  if (env.FULL_ACCESS_USERNAME && env.FULL_ACCESS_PASSWORD) {
+    await seedFullAccessUser(users, env.FULL_ACCESS_USERNAME, env.FULL_ACCESS_PASSWORD).catch((err: unknown) =>
+      console.warn("[auth] full-access account not seeded:", err instanceof Error ? err.message : err),
+    );
+  } else if (env.FULL_ACCESS_REQUIRES_LOGIN) {
+    console.warn("[auth] FULL_ACCESS_REQUIRES_LOGIN is on but FULL_ACCESS_USERNAME / FULL_ACCESS_PASSWORD are not set: nobody gets the real providers");
+  }
   const limits = new PgRateLimitStore();
   const prune = () => void limits.prune(new Date(Date.now() - 2 * 86_400_000)).catch(() => {});
   prune();
@@ -44,7 +50,8 @@ async function main() {
     console.log(
       `[kavach] mock=${s.mock} demoMode=${s.demoMode} voice: elevenlabs=${s.voice.elevenlabs} (stt ${s.voice.sttModel}, tts ${s.voice.ttsModel}); ` +
         `judges=${s.llm.judges.map((j) => `${j.provider}:${j.model} (${j.state})`).join(" + ")}; anthropic=${s.llm.writer.state}; ` +
-        `news=${s.news.live ? (s.news.perDay > 0 ? `live (${s.news.perDay}/day, ${s.news.model})` : `stored stories only (NEWS_PER_DAY=0)`) : "stored or sample stories"}`,
+        `news=${s.news.live ? (s.news.perDay > 0 ? `live (${s.news.perDay}/day, ${s.news.model})` : `stored stories only (NEWS_PER_DAY=0)`) : "stored or sample stories"}` +
+        `; real providers: ${env.FULL_ACCESS_REQUIRES_LOGIN ? "full-access login only" : "everyone"}`,
     );
     stopNews = news.start();
   });

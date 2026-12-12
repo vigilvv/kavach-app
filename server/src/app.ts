@@ -2,12 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import cookieParser from "cookie-parser";
-import express, { type ErrorRequestHandler } from "express";
+import express, { type ErrorRequestHandler, type RequestHandler, Router } from "express";
 import helmet from "helmet";
 import type { Env } from "./config/env.js";
 import { languagesRouter } from "./routes/languages.js";
 import { createPipelineDeps } from "./analysis/index.js";
 import type { PipelineDeps } from "./analysis/pipeline.js";
+import { basicEnv, hasFullAccess } from "./auth/access.js";
 import { resolveSecret, Sessions, SpeechTokens } from "./auth/session.js";
 import { PgUserStore, type UserStore } from "./auth/users.js";
 import { type CheckLog, PgCheckLog } from "./lib/checks.js";
@@ -93,26 +94,40 @@ export function createApp(env: Env, deps: AppDeps = {}) {
   app.use(sessions.attach());
   app.use("/api", sameOrigin(env.ALLOWED_ORIGINS?.split(",") ?? []));
 
+  // Every route that can spend provider credits: speech, checks, card re-translation.
+  const aiRoutes = (v: VoiceRouter, p: PipelineDeps, mock: boolean) => {
+    const r = Router();
+    r.use(voiceRouter(v, { speechTokens, speakLimit, transcribeLimit: checkLimit }));
+    r.use(
+      checkRouter(v, p, {
+        limit: checkLimit,
+        cardLimit,
+        speechTokens,
+        onResult: (res, userId) => {
+          checkLog.log(res, userId);
+          if (res.status === "ok") llmEventsFromTrace(res.trace, mock).forEach(onProviderEvent);
+          deps.onCheck?.(res, userId);
+        },
+      }),
+    );
+    return r;
+  };
+  const fullAi = aiRoutes(voice, pipeline, env.MOCK_PROVIDERS);
+  // Live demo guard (D-82): without the full-access login, the same routes run with no provider keys.
+  let ai: RequestHandler = fullAi;
+  if (env.FULL_ACCESS_REQUIRES_LOGIN) {
+    const basic = basicEnv(env);
+    const basicAi = aiRoutes(createVoiceRouter(basic, deps.voice ? undefined : logProviderEvent), createPipelineDeps(basic), false);
+    ai = (req, res, next) => (hasFullAccess(env, req.user) ? fullAi : basicAi)(req, res, next);
+  }
+
   app.use("/api", statusRouter(env));
   app.use("/api", languagesRouter());
   app.use("/api", authRouter(users, sessions, checkLog, authLimit));
-  app.use("/api", voiceRouter(voice, { speechTokens, speakLimit, transcribeLimit: checkLimit }));
+  app.use("/api", ai);
   app.use("/api", trendsRouter());
   app.use("/api", insightsRouter(deps.insights ?? queryInsights, deps.insights ? 0 : 15_000));
   if (deps.news) app.use("/api", newsRouter(deps.news));
-  app.use(
-    "/api",
-    checkRouter(voice, pipeline, {
-      limit: checkLimit,
-      cardLimit,
-      speechTokens,
-      onResult: (r, userId) => {
-        checkLog.log(r, userId);
-        if (r.status === "ok") llmEventsFromTrace(r.trace, env.MOCK_PROVIDERS).forEach(onProviderEvent);
-        deps.onCheck?.(r, userId);
-      },
-    }),
-  );
   app.use("/api", (_req, res) => {
     res.status(404).json({ error: "not found" });
   });

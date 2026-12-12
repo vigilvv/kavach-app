@@ -9,7 +9,7 @@ import { memoryStores } from "../testing/memory.js";
 import { MockVoiceProvider } from "../voice/providers/mock.js";
 import { VoiceRouter } from "../voice/router.js";
 import { hashPassword, Sessions, verifyPassword } from "./session.js";
-import { MemoryUserStore, seedDemoUser } from "./users.js";
+import { MemoryUserStore, seedFullAccessUser } from "./users.js";
 
 function setup(envOver: Record<string, string> = {}) {
   const env = loadEnv({ MOCK_PROVIDERS: "true", ...envOver });
@@ -29,9 +29,9 @@ const cookieOf = (res: request.Response) => ([] as string[]).concat(res.headers[
 
 describe("passwords and sessions", () => {
   it("bcrypt hashes verify, and wrong passwords don't", async () => {
-    const h = await hashPassword("Kavach@2026");
+    const h = await hashPassword("some-pass-1");
     expect(h).toMatch(/^\$2[aby]\$10\$/);
-    expect(await verifyPassword("Kavach@2026", h)).toBe(true);
+    expect(await verifyPassword("some-pass-1", h)).toBe(true);
     expect(await verifyPassword("kavach@2026", h)).toBe(false);
   });
 
@@ -43,13 +43,13 @@ describe("passwords and sessions", () => {
     expect(a.verify(`${t.slice(0, -2)}xx`)).toBeNull();
   });
 
-  it("seeds the judge account and keeps its password in sync with env", async () => {
+  it("seeds the full-access account and keeps its password in sync with env", async () => {
     const users = new MemoryUserStore();
-    await seedDemoUser(users, "Judge", "Kavach@2026");
-    const row = (await users.find("judge"))!;
-    expect(row).toMatchObject({ username: "judge", isDemo: true });
-    await seedDemoUser(users, "judge", "NewPass@2027");
-    expect(await verifyPassword("NewPass@2027", (await users.find("judge"))!.passwordHash)).toBe(true);
+    await seedFullAccessUser(users, "Owner", "first-pass-1");
+    const row = (await users.find("owner"))!;
+    expect(row).toMatchObject({ username: "owner", isDemo: true });
+    await seedFullAccessUser(users, "owner", "NewPass@2027");
+    expect(await verifyPassword("NewPass@2027", (await users.find("owner"))!.passwordHash)).toBe(true);
     expect(users.rows).toHaveLength(1);
   });
 });
@@ -86,16 +86,16 @@ describe("auth routes", () => {
 
   it("login: wrong password and unknown user get the same 401; right password logs in; logout clears the cookie", async () => {
     const { app, stores, agent } = setup();
-    await seedDemoUser(stores.users, "judge", "Kavach@2026");
-    const wrong = await request(app).post("/api/auth/login").send({ username: "judge", password: "wrong-pass" });
+    await seedFullAccessUser(stores.users, "owner", "right-pass-1");
+    const wrong = await request(app).post("/api/auth/login").send({ username: "owner", password: "wrong-pass" });
     const unknown = await request(app).post("/api/auth/login").send({ username: "nobody", password: "wrong-pass" });
     expect([wrong.status, unknown.status]).toEqual([401, 401]);
     expect(wrong.body).toEqual(unknown.body);
     expect(cookieOf(wrong)).toBe("");
 
-    const ok = await agent.post("/api/auth/login").send({ username: "JUDGE", password: "Kavach@2026" });
+    const ok = await agent.post("/api/auth/login").send({ username: "OWNER", password: "right-pass-1" });
     expect(ok.status).toBe(200);
-    expect(ok.body.user).toMatchObject({ username: "judge", isDemo: true });
+    expect(ok.body.user).toMatchObject({ username: "owner", isDemo: true });
     const out = await agent.post("/api/auth/logout");
     expect(cookieOf(out)).toMatch(/Expires=Thu, 01 Jan 1970/);
     expect((await agent.get("/api/auth/me")).body.user).toBeNull();
@@ -103,7 +103,7 @@ describe("auth routes", () => {
 
   it("ignores a forged session cookie", async () => {
     const { app } = setup();
-    const forged = new Sessions("attacker-secret-123456").sign({ id: 1, username: "judge", isDemo: true });
+    const forged = new Sessions("attacker-secret-123456").sign({ id: 1, username: "owner", isDemo: true });
     expect((await request(app).get("/api/auth/me").set("Cookie", `kavach_session=${forged}`)).body.user).toBeNull();
   });
 });
@@ -163,8 +163,8 @@ describe("rate limits", () => {
 
   it("limits login attempts per IP per hour", async () => {
     const { app } = setup({ RATE_LIMIT_AUTH_PER_HOUR: "3" });
-    for (let i = 0; i < 3; i++) expect((await request(app).post("/api/auth/login").send({ username: "judge", password: "nope-nope" })).status).toBe(401);
-    expect((await request(app).post("/api/auth/login").send({ username: "judge", password: "nope-nope" })).status).toBe(429);
+    for (let i = 0; i < 3; i++) expect((await request(app).post("/api/auth/login").send({ username: "nobody", password: "nope-nope" })).status).toBe(401);
+    expect((await request(app).post("/api/auth/login").send({ username: "nobody", password: "nope-nope" })).status).toBe(429);
   });
 
   it("speech: the check result carries a token that /api/speak accepts; speak has its own daily limit", async () => {
@@ -200,7 +200,7 @@ describe("rate limits", () => {
 describe("cross-site request guard", () => {
   it("blocks POSTs from other sites, allows same-origin, header-less and configured origins", async () => {
     const { app } = setup({ ALLOWED_ORIGINS: "https://kavach.example" });
-    const login = () => request(app).post("/api/auth/login").send({ username: "judge", password: "nope-nope" });
+    const login = () => request(app).post("/api/auth/login").send({ username: "nobody", password: "nope-nope" });
     expect((await login().set("Origin", "https://evil.example")).status).toBe(403);
     expect((await login().set("Sec-Fetch-Site", "cross-site")).status).toBe(403);
     expect((await login().set("Origin", "null")).status).toBe(403);

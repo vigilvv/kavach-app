@@ -5,16 +5,19 @@ test.beforeEach(({ page }) => quietPage(page));
 
 test("wrong password is rejected", async ({ page }) => {
   await page.goto("/login");
-  await page.getByLabel("Username").fill("judge");
+  await page.getByLabel("Username").fill("nobody_here");
   await page.getByLabel("Password", { exact: true }).fill("not-the-password");
   await page.getByTestId("auth-form").getByRole("button", { name: "Log in" }).click();
   await expect(page.getByText("Wrong username or password.")).toBeVisible();
 });
 
-test("@smoke judge one-tap login → My checks → log out; cookie is httpOnly", async ({ page, context }) => {
-  await page.goto("/login");
-  await page.getByTestId("judge-fill").click();
-  await page.getByTestId("auth-form").getByRole("button", { name: "Log in" }).click();
+const newName = () => `e2e_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+
+test("@smoke register → My checks → log out; cookie is httpOnly", async ({ page, context }) => {
+  await page.goto("/register");
+  await page.getByLabel("Username").fill(newName());
+  await page.getByLabel("Password", { exact: true }).fill("correct-horse-42");
+  await page.getByTestId("auth-form").getByRole("button", { name: "Create account" }).click();
   const menu = page.getByTestId("user-menu");
   await expect(menu).toBeVisible();
   const cookie = (await context.cookies()).find((c) => c.name === "kavach_session");
@@ -33,7 +36,7 @@ test("@smoke judge one-tap login → My checks → log out; cookie is httpOnly",
 });
 
 test("register a new account, check by voice, see it in My checks, delete it", async ({ page }) => {
-  const name = `e2e_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  const name = newName();
   await page.goto("/register");
   await page.getByLabel("Username").fill(name);
   await page.getByLabel("Password", { exact: true }).fill("correct-horse-42");
@@ -55,11 +58,14 @@ test("register a new account, check by voice, see it in My checks, delete it", a
   await expect(page.getByTestId("history-item")).toHaveCount(0);
 });
 
-test("/history needs login and comes back after it", async ({ page }) => {
+test("/history needs login and comes back after it", async ({ page, request, baseURL }) => {
+  const name = newName();
+  const reg = await request.post("/api/auth/register", { data: { username: name, password: "correct-horse-42" }, headers: { Origin: baseURL! } });
+  expect(reg.status()).toBe(201);
   await page.goto("/history");
   await expect(page).toHaveURL(/\/login\?next=(%2F|\/)history/);
-  await page.getByLabel("Username").fill("judge");
-  await page.getByLabel("Password", { exact: true }).fill("Kavach@2026");
+  await page.getByLabel("Username").fill(name);
+  await page.getByLabel("Password", { exact: true }).fill("correct-horse-42");
   await page.getByTestId("auth-form").getByRole("button", { name: "Log in" }).click();
   await expect(page).toHaveURL(/\/history$/);
 });

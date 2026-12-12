@@ -30,10 +30,11 @@ test.describe("@nokeys boot without any keys", () => {
     expect(["scam", "likely_scam", "unclear"]).toContain(body.verdict);
   });
 
-  test("judge login works", async ({ page }) => {
+  test("the demo banner says Kavach is still in development; no credentials on the login page", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("status").filter({ hasText: "still in development" })).toBeVisible();
     await page.goto("/login");
-    await page.getByTestId("judge-fill").click();
-    await page.getByTestId("auth-form").getByRole("button", { name: "Log in" }).click();
-    await expect(page.getByTestId("user-menu")).toBeVisible();
+    await expect(page.getByTestId("auth-form")).toBeVisible();
+    await expect(page.getByText(/judge/i)).toHaveCount(0);
   });
 });

@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { basicEnv, hasFullAccess } from "../auth/access.js";
 import type { Env } from "../config/env.js";
 import { pingDb } from "../db/client.js";
 
@@ -20,8 +21,13 @@ function judgeState(env: Env, spec: string): ProviderState {
   return state(env, env.OPENAI_API_KEY);
 }
 
-/** Public, key-free summary of what is configured. Never returns key values. */
-export function buildStatus(env: Env) {
+/**
+ * Public, key-free summary of what is configured. Never returns key values.
+ * `locked`: the live demo guard is on and this visitor isn't the full-access login (D-82),
+ * so voice and AI report as if no keys were set (that is what they get).
+ */
+export function buildStatus(realEnv: Env, locked = false) {
+  const env = locked ? basicEnv(realEnv) : realEnv;
   const voice = {
     elevenlabs: state(env, env.ELEVENLABS_API_KEY),
     sttModel: env.ELEVENLABS_STT_MODEL,
@@ -39,7 +45,7 @@ export function buildStatus(env: Env) {
     perDay: env.NEWS_PER_DAY,
     model: env.NEWS_MODEL,
     // Live daily job needs Anthropic; otherwise sample stories are shown.
-    live: env.NEWS_ENABLED && !env.MOCK_PROVIDERS && !!env.ANTHROPIC_API_KEY,
+    live: realEnv.NEWS_ENABLED && !realEnv.MOCK_PROVIDERS && !!realEnv.ANTHROPIC_API_KEY,
   };
 
   const voiceReady = voice.elevenlabs !== "key not set";
@@ -54,16 +60,15 @@ export function buildStatus(env: Env) {
     voice: { ...voice, ready: voiceReady },
     llm: { ...llm, ready: llmReady },
     news,
-    // Public demo login for judges (intentionally shown on the page, D-51).
-    judgeNote: env.SHOW_JUDGE_NOTE ? { username: env.DEMO_USERNAME, password: env.DEMO_PASSWORD } : null,
   };
 }
 
 export function statusRouter(env: Env) {
   const r = Router();
 
-  r.get("/status", (_req, res) => {
-    res.json(buildStatus(env));
+  r.get("/status", (req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    res.json(buildStatus(env, !hasFullAccess(env, req.user)));
   });
 
   r.get("/health", async (_req, res) => {

@@ -11,7 +11,7 @@ Kavach answers out loud in the language you spoke and shows a card with the warn
 
 Built for the **Wispr Flow × Scaler "India Runs on Voice"** hackathon. Built hands-free with Wispr Flow.
 
-- **Judge login:** `judge` / `Kavach@2026`. On the login page, "Fill in the judge demo login" fills it in for you.
+- **Live demo:** https://merakavach.in. Open to everyone in demo mode (browser speech and the basic check). The full AI and voice run behind a private login that we show in the live demo, so strangers can't spend the API credits.
 - **Tests:** 325 automated tests run on every push ([latest CI runs](https://github.com/vigilvv/kavach-app/actions/workflows/ci.yml); e.g. [this green run on `main`](https://github.com/vigilvv/kavach-app/actions/runs/46375670795)). See [Tests and CI](#tests-and-ci).
 
 ---
@@ -193,8 +193,8 @@ For the full list with comments, see [`.env.example`](.env.example).
 | `PORT` | Port the app listens on | `3000` |
 | `DATABASE_URL` | Postgres connection | `postgres://kavach:kavach@db:5432/kavach` (the compose `db` service) |
 | `JWT_SECRET` | Signs login sessions | Random on each boot (everyone is logged out on restart) |
-| `DEMO_USERNAME` / `DEMO_PASSWORD` | Demo account created on boot | `judge` / `Kavach@2026` |
-| `SHOW_JUDGE_NOTE` | Show "Fill in the judge demo login" on the login page | `true` |
+| `FULL_ACCESS_REQUIRES_LOGIN` | Live demo guard: only the full-access account below uses the real AI and voice keys; everyone else gets demo mode | `false` |
+| `FULL_ACCESS_USERNAME` / `FULL_ACCESS_PASSWORD` | Private full-access account created on boot (the env password wins on every boot) | none (no such account) |
 | `MOCK_PROVIDERS` | Fake providers for tests and offline demos (spends no credits) | `false` |
 
 **How Kavach decides**

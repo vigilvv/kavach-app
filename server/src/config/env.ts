@@ -39,10 +39,14 @@ const EnvSchema = z.object({
   PORT: int(3000),
   DATABASE_URL: withDefault("postgres://kavach:kavach@localhost:5432/kavach"),
   JWT_SECRET: optionalString,
-  DEMO_USERNAME: withDefault("judge"),
-  DEMO_PASSWORD: withDefault("Kavach@2026"),
-  /** Show the demo login on the home page ("Hackathon judges: …"). Turn off to keep it private. */
-  SHOW_JUDGE_NOTE: bool(true),
+  /**
+   * Live demo guard (D-82): when true, only the FULL_ACCESS account uses the real AI and voice
+   * providers; everyone else gets browser speech + the basic check, so strangers spend no credits.
+   */
+  FULL_ACCESS_REQUIRES_LOGIN: bool(false),
+  /** Private account seeded on boot (no defaults: unset = no such account). Never shown in the app. */
+  FULL_ACCESS_USERNAME: optionalString,
+  FULL_ACCESS_PASSWORD: optionalString,
 
   // Anthropic: Haiku (translate, read screenshots, write replies, news summaries) + Opus (hard cases).
   ANTHROPIC_API_KEY: optionalString,

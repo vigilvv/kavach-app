@@ -2,7 +2,6 @@ import { type FormEvent, useEffect, useId, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { useI18n } from "../i18n";
 import { type AuthError, useAuth } from "../lib/auth";
-import { useStatus } from "../lib/useStatus";
 
 /** Only same-site paths are allowed after login (no open redirects). */
 const safeNext = (n: string | null) => (n && n.startsWith("/") && !n.startsWith("//") ? n : "/");
@@ -11,7 +10,6 @@ const safeNext = (n: string | null) => (n && n.startsWith("/") && !n.startsWith(
 export function AuthPage({ mode }: { mode: "login" | "register" }) {
   const { t } = useI18n();
   const { user, login, register } = useAuth();
-  const { status } = useStatus();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const next = safeNext(params.get("next"));
@@ -65,20 +63,6 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
             {t(mode === "login" ? "auth.loginButton" : "auth.registerButton")}
           </button>
         </form>
-
-        {mode === "login" && status?.judgeNote && (
-          <button
-            type="button"
-            data-testid="judge-fill"
-            onClick={() => {
-              setUsername(status.judgeNote!.username);
-              setPassword(status.judgeNote!.password);
-            }}
-            className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-white/15 px-4 text-sm hover:bg-white/10"
-          >
-            {t("judge.fill")}
-          </button>
-        )}
 
         <p className="mt-6 text-center text-sm text-slate-300">
           <Link to={otherHref} className="underline underline-offset-4 hover:text-white">{t(mode === "login" ? "auth.toRegister" : "auth.toLogin")}</Link>

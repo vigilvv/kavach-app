@@ -12,7 +12,6 @@ export interface Status {
     ready: boolean;
   };
   news: { source: string; perDay: number; model: string; live: boolean };
-  judgeNote: { username: string; password: string } | null;
 }
 
 export async function getJSON<T>(url: string, init?: RequestInit): Promise<T> {

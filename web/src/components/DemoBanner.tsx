@@ -10,6 +10,7 @@ export function DemoBanner({ status }: { status: Status | null }) {
     <div role="status" className="border-b border-kavach-amber/20 bg-kavach-amber/10 px-4 py-2 text-center text-xs text-amber-200 sm:text-sm">
       <span className="font-medium">{t("demo.title")}</span>
       <span className="hidden sm:inline"> ({missing.join(" + ")}). {t("demo.body")}</span>
+      <span className="block">{t("demo.notice")}</span>
     </div>
   );
 }

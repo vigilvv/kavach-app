@@ -56,11 +56,14 @@ export class MemoryUserStore implements UserStore {
   }
 }
 
-/** Judge/demo account from DEMO_USERNAME / DEMO_PASSWORD; the env password wins on every boot. */
-export async function seedDemoUser(store: UserStore, username: string, password: string): Promise<void> {
+/**
+ * The private full-access account from FULL_ACCESS_USERNAME / FULL_ACCESS_PASSWORD (D-82).
+ * Stored with is_demo = true ("managed from env"); the env password wins on every boot.
+ */
+export async function seedFullAccessUser(store: UserStore, username: string, password: string): Promise<void> {
   const hash = await hashPassword(password);
   const existing = await store.find(username);
   if (!existing) await store.create(username, hash, true);
   else if (existing.isDemo) await store.setPassword(existing.id, hash);
-  else console.warn(`[auth] "${username}" exists as a normal account; demo account not seeded`);
+  else console.warn(`[auth] "${username}" exists as a normal account; full-access account not seeded`);
 }

@@ -1,3 +1,4 @@
+import { refreshStatus } from "./useStatus";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 export interface User {
@@ -42,6 +43,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { status, data } = await post(path, { username, password });
       if (data.user) {
         setUser(data.user);
+        refreshStatus();
         return null;
       }
       if (status === 429) return "rate_limited";
@@ -61,6 +63,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       logout: async () => {
         await post("/api/auth/logout").catch(() => {});
         setUser(null);
+        refreshStatus();
       },
     }),
     [user, loading, submit],
