@@ -8,11 +8,14 @@ Kavach (कवच, "shield") is for the people scammers target most: parents and
 Tap the button and describe what happened ("someone from the CBI says a parcel in my name had drugs…"). You can also add a screenshot.
 Kavach answers out loud in the language you spoke and shows a card with the warning signs and the next steps:
 **call 1930** and report at **cybercrime.gov.in**.
+The same check also runs on **WhatsApp**: send Kavach a voice note, a screenshot or the message itself, and the answer
+comes back in the chat, with a voice note reply when you spoke.
 
 Built for the **Wispr Flow × Scaler "India Runs on Voice"** hackathon. Built hands-free with Wispr Flow.
 
 - **Live demo:** https://merakavach.in. Anyone can browse it; voice checks need a private login that we share with judges, so strangers can't spend the API credits. Without it, the mic asks you to log in. To try everything with no login, run it locally (below).
-- **Tests:** 325 automated tests run on every push ([latest CI runs](https://github.com/vigilvv/kavach-app/actions/workflows/ci.yml); e.g. [this green run on `main`](https://github.com/vigilvv/kavach-app/actions/runs/46375670795)). See [Tests and CI](#tests-and-ci).
+- **WhatsApp bot:** live on our server at merakavach.in, on Meta's WhatsApp test number. The test number only talks to phones registered in our Meta app, so we demo it from our own phone. See [WhatsApp bot](#whatsapp-bot).
+- **Tests:** 385 automated tests run on every push ([latest CI runs](https://github.com/vigilvv/kavach-app/actions/workflows/ci.yml); e.g. [this green run on `main`](https://github.com/vigilvv/kavach-app/actions/runs/46375670795)). See [Tests and CI](#tests-and-ci).
 
 ---
 
@@ -51,6 +54,7 @@ For offline demos and tests, `MOCK_PROVIDERS=true` uses deterministic fake provi
 - **Screenshots:** add a photo of the SMS or WhatsApp message. Kavach reads it in any script.
   - The image is shrunk and stripped of GPS and other metadata in the browser.
   - It is never stored.
+- **WhatsApp bot:** voice notes, screenshots and typed or forwarded messages get the same check in the chat. A voice note gets the card plus a spoken voice note back, in the language you spoke. See [WhatsApp bot](#whatsapp-bot).
 - **Follow-up questions:** when a story is too vague, Kavach asks one question ("Did he ask for money or an OTP?"). You answer by voice, and it decides with both turns.
 - **"How Kavach decided" panel:** on every answer it shows
   - which stages ran, and each judge's verdict and probability;
@@ -260,12 +264,27 @@ For the full list with comments, see [`.env.example`](.env.example).
 
 ## WhatsApp bot
 
-Send Kavach the suspicious message on WhatsApp (type it or forward it) and the verdict comes back in the same chat:
-verdict, scam type, warning signs and what to do, in the language of the message (from its script: Hindi, Tamil,
-Bengali and so on; Latin script, including Hinglish, gets English). It runs the same check as the website,
-with the same rule: only an agreed scam takes the fast path. Greetings get a short welcome without any AI call. If
-Kavach asks a follow-up question, the next message is checked together with the earlier (redacted) story.
-For now it reads text only; voice notes and screenshots get a "text only for now" reply.
+Kavach also works inside WhatsApp, where most of these scams arrive. It runs the same check as the website, with the
+same rule: only an agreed scam takes the fast path. It's live on our server at **merakavach.in**, on Meta's WhatsApp test number.
+The test number only delivers to phones registered in our Meta app, and the live server also allows only our demo
+phone (`WHATSAPP_ALLOWED_NUMBERS`), so strangers can't spend the API credits. We show it from our own phone.
+
+| You send | Kavach sends back |
+|---|---|
+| **A voice note**, in any of the 13 languages | The card, starting with "🎙️ You said: …" so a mishearing is easy to spot, then the spoken reply as a **WhatsApp voice note** in the language you spoke |
+| **A screenshot** of the SMS, chat or payment request, with or without a caption | The card, checked straight away (the caption counts as your words) |
+| **The message itself**, typed or forwarded | The card, in the language of the message's script (Latin script, including Hinglish, gets English) |
+
+- **The card:** verdict, scam type, warning signs and numbered steps, ending with "if in doubt, call 1930".
+- **Greetings** get a short welcome without any AI call.
+- **Follow-up questions:** if Kavach asks one, your next message is checked together with the earlier (redacted) story (kept in memory for 30 minutes).
+- **Problems are explained, not hidden:** a voice note that is too quiet gets "couldn't hear clearly"; if the voice service is down, Kavach asks you to try again or type; a picture it can't open gets "send it again as a photo". If only the voice reply fails, the card still arrives.
+- **Reply language for a screenshot with no caption:** the language of your previous message, otherwise the screenshot's own script.
+- **Voice notes and screenshots are held in memory only**, like on the website: never stored or logged. Spoken replies are converted to OGG/Opus with ffmpeg (already in the Docker image), as WhatsApp voice notes require.
+- **Live timings (12 Dec 2026):** typed text about 10 s, screenshot about 9 s, voice note with a voice reply 9–15 s.
+
+On the website, a screenshot always needs a spoken story with it. On WhatsApp, people forward screenshots without
+writing anything, so the bot checks a screenshot on its own and asks a follow-up question when it needs more context.
 
 Setup (Meta WhatsApp Cloud API):
 1. In a Meta app with WhatsApp added, note the test number's **phone number ID**, add your phone as a recipient,
@@ -344,7 +363,7 @@ npm run test:integration --workspace server                 # real Postgres 17 v
 
 | Suite | Count | What it covers |
 |---|---|---|
-| Server unit (Vitest) | **224** | Escalation rule, redaction, judges and Claude adapters (request params, refusals, `pause_turn`), pipeline routes and degraded modes, voice router failover, auth, rate limits, speak tokens, news (feed parsing, publisher names, SSRF guard), insights, pricing, taxonomy content in all 13 languages |
+| Server unit (Vitest) | **284** | Escalation rule, redaction, judges and Claude adapters (request params, refusals, `pause_turn`), pipeline routes and degraded modes, voice router failover, auth, rate limits, speak tokens, news (feed parsing, publisher names, SSRF guard), insights, pricing, taxonomy content in all 13 languages, WhatsApp bot (signature check, text, voice notes, screenshots, reply language, limits, Meta API bodies) |
 | ↳ incl. provider contracts | 6 | Pinned request/response fixtures replayed through the real adapters (Anthropic SDK, Cloudflare, OpenAI Decisions, ElevenLabs, Google News feed) |
 | ↳ incl. eval gate | 30 stories | Full pipeline in mock mode; fails if the false-safe rate is above 5% |
 | Web unit (Vitest) | **40** | Translations: all 13 locales have exactly the English keys, keep every `{placeholder}`, no empty strings, nothing left in English; placeholder formatting |
