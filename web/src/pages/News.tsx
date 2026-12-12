@@ -17,9 +17,6 @@ export function News() {
     <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t("news.allTitle")}</h1>
       <p className="mt-2 text-slate-300">{t("news.allSubtitle")}</p>
-      <p className="mt-4 rounded-xl border border-kavach-amber/20 bg-kavach-amber/10 px-3 py-2 text-sm text-amber-200" data-testid="news-demo-note">
-        {t("news.demoNote")}
-      </p>
       <div className="mt-6 grid grid-cols-1 gap-3" data-testid="news-all">
         {data?.items.map((item) => <NewsRow key={item.id} item={item} onOpen={setOpen} />)}
       </div>
