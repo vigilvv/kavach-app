@@ -15,6 +15,7 @@ Built for the **Wispr Flow × Scaler "India Runs on Voice"** hackathon. Built ha
 
 - **Live demo:** https://merakavach.in. Anyone can browse it; voice checks need a private login that we share with judges, so strangers can't spend the API credits. Without it, the mic asks you to log in. To try everything with no login, run it locally (below).
 - **WhatsApp bot:** live on our server at merakavach.in, on Meta's WhatsApp test number. The test number only talks to phones registered in our Meta app, so we demo it from our own phone. See [WhatsApp bot](#whatsapp-bot).
+- **Live evaluation (12 Dec 2026):** on 120 labelled stories in six languages plus Hinglish, Kavach caught **all 80 scams**, called **none of them safe**, and raised **no false alarms** on the 40 genuine ones, at **₹0.51 per check**. A single Haiku call raised false alarms on 12.5% of genuine stories. See [Evaluation](#evaluation).
 - **Tests:** 385 automated tests run on every push ([latest CI runs](https://github.com/vigilvv/kavach-app/actions/workflows/ci.yml); e.g. [this green run on `main`](https://github.com/vigilvv/kavach-app/actions/runs/46375670795)). See [Tests and CI](#tests-and-ci).
 
 ---
@@ -121,7 +122,7 @@ flowchart LR
 
 ## Live numbers (30 Nov 2026, real keys, from a laptop in India)
 
-Measured during the live run (Step 8). The full 120-story evaluation is scheduled for the finale (see [Evaluation](#evaluation)).
+Single checks through the real app, end to end with voice. For accuracy over 120 stories, see [Evaluation](#evaluation).
 
 | Check | Route | Result | Time to answer | Cost |
 |---|---|---|---|---|
@@ -167,8 +168,50 @@ It reports:
 Results are saved to `server/eval/results/`. With `MOCK_PROVIDERS=true` it runs offline, and CI runs a 30-story mock
 check that fails if the false-safe rate goes above 5%.
 
-**Live results:** the full live run (about ₹140 in API costs) is planned for the finale on 13 Dec. Its table, comparing
-two judges + Haiku + Sonnet against Haiku alone, will be added here.
+### Live results (12 Dec 2026, all 120 stories, real providers)
+
+Run with `npm run eval -- --mode both` at threshold 0.85. Kavach (two judges + Haiku + Sonnet) is compared with a
+single Haiku 5.5 call that sees the same story. Full output:
+[`2026-12-12T15-27-19.md`](server/eval/results/2026-12-12T15-27-19.md), and per story (judges' answers, translation,
+reply) in the [JSON](server/eval/results/2026-12-12T15-27-19.json).
+
+| Metric | Kavach: two judges + Haiku + Sonnet | Haiku alone |
+|---|---|---|
+| **False-safe rate** (scam called safe) | **0%** | **0%** |
+| Scams caught (recall) | **100%** (80 of 80) | 100% |
+| False alarms on genuine stories | **0%** (0 of 40) | 12.5% (5 of 40) |
+| False alarms on tricky genuine stories (real bank alerts, delivery OTPs…) | **0%** (0 of 22) | 22.7% (5 of 22) |
+| Precision | **100%** | 94.1% |
+| Correct scam type | **100%** | 96.3% (3 parcel scams called digital arrest) |
+| Average / p90 time | 6.4 s / 7.6 s | 5.5 s / 7.7 s |
+| Average cost per check | ₹0.51 | ₹0.03 |
+| Errors | 0 | 0 |
+
+**What the run shows**
+- **No scam was ever called safe**, in any language. Recall is 100% and the false-safe rate is 0% in English,
+  Hinglish, Hindi, Tamil, Bengali, Telugu and Marathi alike.
+- **The two judges plus the expert check remove false alarms.** Haiku alone flagged 5 genuine stories as scams
+  (17–20% of genuine stories in English, Tamil, Bengali, Telugu and Marathi). Kavach flagged none. For a genuine
+  message, Kavach says "no clear signs of a scam, still verify" (25 stories) or "unclear" (15). It never says "safe".
+- **Each judge on its own was cautious, not wrong.** Clef and OpenAI Decisions each marked all 80 scams as scam or
+  likely scam, and neither called a scam safe. They agreed on the verdict for 98 of 115 stories. On their own they
+  would have raised false alarms on genuine stories (Clef 12 of 35, OpenAI 4 of 35); the expert check cleared every one.
+- **Where the checks went:** 24 scams (20% of all stories) took the **fast path**: both judges confident and in agreement,
+  at about **₹0.06 and 5.3 s**. The other 91 went to the **expert check** (Sonnet + web search), at about **₹0.66 and 6.9 s**.
+  The fast path is narrow mainly because Clef is careful: it was confident (P ≥ 0.85) on 30 of the 80 scams, OpenAI on 54.
+  Five everyday messages ("Mom called from her usual number and asked if I had eaten") had no scam story to check, so
+  Kavach answered without calling the judges.
+- **The cost of being careful** is about ₹0.48 more per check than one Haiku call. That buys the removal of every
+  false alarm and the correct scam type, and the steps in a reply depend on the type.
+
+**Limits of this run**
+- The stories are written text, so speech-to-text and text-to-speech aren't part of these numbers (see
+  [Live numbers](#live-numbers-30-nov-2026-real-keys-from-a-laptop-in-india) for voice timings).
+  The cost includes model tokens and web searches, not ElevenLabs.
+- We wrote and labelled the 120 stories ourselves, based on common scam patterns in India. A larger, independently
+  labelled set would be the next step.
+- One run: the models aren't fully deterministic, so another run can differ slightly.
+  A 20-story trial run earlier that day had the same 0% false-safe rate ([results](server/eval/results/2026-12-12T14-51-21.md)).
 
 ---
 
