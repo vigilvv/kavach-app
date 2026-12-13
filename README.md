@@ -112,11 +112,18 @@ flowchart LR
    - Buttons: Call 1930 and Report online. The "How Kavach decided" panel is open below.
    - The spoken reply is under 30 seconds, in the language you spoke.
    - A reply check adds missing safety steps and falls back to a pre-written reply if a model's output is unusable.
-5. **Degraded modes:**
-   - **ElevenLabs down:** browser speech is used.
-   - **Expert check down:** the judges plus Haiku answer, with a caution note.
-   - **Haiku down:** a pre-written reply is used.
-   - **No model reachable:** an offline keyword "basic check" answers, and it never says safe.
+5. **When a service fails.** Every call has a time limit, so nothing hangs. A failure can only make the answer more
+   careful, never "safe". The judges (Cloudflare, OpenAI) and Claude (Anthropic) come from three different providers.
+   - **ElevenLabs speech-to-text down** (30 s limit): the app asks you to speak again, and the browser's own speech
+     recognition listens instead (Chrome, Edge, Safari). If ElevenLabs can't speak the reply, the browser reads it out.
+   - **One or both judges down** (8 s limit each): no fast path. The expert check decides, and it sees the answer of
+     any judge that did reply.
+   - **Haiku down:** if translation fails, the judges read the original text (any screenshot text is lost). If writing
+     the reply fails, the agreed scam verdict stays and the pre-written advice for that scam type is shown.
+   - **Sonnet (expert check) down:** if both judges agreed on a verdict other than safe, that verdict is shown with
+     pre-written advice and a note that the expert check wasn't available. Otherwise the basic check answers.
+   - **No model reachable:** an offline keyword "basic check" answers. It can say "likely scam" or "unclear", never safe.
+   - **Your own internet down:** the app says you're offline. Saved news still opens, but a check needs the internet.
 
 ---
 
