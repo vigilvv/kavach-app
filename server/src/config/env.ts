@@ -65,7 +65,7 @@ const EnvSchema = z.object({
   // Voice: ElevenLabs only for the hackathon (Sarvam can be added later as a fallback).
   ELEVENLABS_API_KEY: optionalString,
   ELEVENLABS_STT_MODEL: withDefault("scribe_v3"),
-  // eleven_v3 covers all 13 languages on the standard TTS endpoint; eleven_v4_turbo works there too (live, 30 Nov).
+  // eleven_v3 covers all 13 languages on the standard TTS endpoint; eleven_v4_turbo works there too.
   ELEVENLABS_TTS_MODEL: withDefault("eleven_v3"),
   // Zero Retention Mode (enable_logging=false): enterprise/trial plans only, else STT returns 403 (D-66).
   ELEVENLABS_ZERO_RETENTION: bool(false),
@@ -110,8 +110,6 @@ const EnvSchema = z.object({
    */
   TRUST_CF_CONNECTING_IP: bool(false),
   SEED_DEMO_TRENDS: bool(true),
-  /** Load the real checks from the 30 Nov live test run into /insights once (D-73). */
-  SEED_LIVE_SAMPLE: bool(true),
   /** Load the news stories shipped in news/seed.json (real stories with translations) on startup. */
   SEED_NEWS: bool(true),
 });

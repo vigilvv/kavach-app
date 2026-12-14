@@ -7,7 +7,6 @@ import { PgUserStore, seedFullAccessUser } from "./auth/users.js";
 import { PgRateLimitStore } from "./limits/rateLimit.js";
 import { createNews } from "./news/index.js";
 import { seedNews } from "./news/seed.js";
-import { seedLiveSample } from "./insights/liveSample.js";
 import { seedDemoTrends } from "./trends/seed.js";
 
 async function main() {
@@ -17,11 +16,6 @@ async function main() {
     const t0 = Date.now();
     const n = await seedDemoTrends().catch((err: unknown) => (console.warn("[seed] demo trends failed:", err instanceof Error ? err.message : err), 0));
     if (n) console.log(`[seed] inserted ${n} demo checks for trends in ${Date.now() - t0} ms`);
-  }
-
-  if (env.SEED_LIVE_SAMPLE) {
-    const n = await seedLiveSample().catch((err: unknown) => (console.warn("[seed] live sample failed:", err instanceof Error ? err.message : err), 0));
-    if (n) console.log(`[seed] loaded ${n} real checks from our live tests into /insights`);
   }
 
   if (env.SEED_NEWS) {

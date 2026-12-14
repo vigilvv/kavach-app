@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 
-/** Graph API version used for every call (the hello_world test on 12 Dec 2026 used v23.0). */
+/** Graph API version used for every call. */
 export const GRAPH_VERSION = "v23.0";
 
 /** What the bot needs from WhatsApp: send a reply, show "typing…" while the check runs, fetch and send voice notes. */
