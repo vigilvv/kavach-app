@@ -22,7 +22,7 @@ const DAYS: Record<InsightRange, number> = { day: 0, week: 6, month: 29 };
 
 /** Raw rows from the database (or a test). */
 export interface InsightRows {
-  totals: { checks: number; live_sample: number; avg_latency: number | null; p50_latency: number | null; p90_latency: number | null; avg_cost: number | null; total_cost: number | null };
+  totals: { checks: number; avg_latency: number | null; p50_latency: number | null; p90_latency: number | null; avg_cost: number | null; total_cost: number | null };
   routes: Array<{ route: string; n: number; avg_latency: number | null; avg_cost: number | null }>;
   verdicts: Array<{ verdict: string; n: number }>;
   languages: Array<{ language: string; n: number }>;
@@ -48,7 +48,7 @@ export interface Insights {
   range: InsightRange;
   timezone: string;
   generatedAt: string;
-  totals: { checks: number; /** How many of these are the shipped 30 Nov live-run sample (D-73). */ liveSampleChecks: number; avgLatencyMs: number | null; p50LatencyMs: number | null; p90LatencyMs: number | null; avgCostInr: number | null; totalCostInr: number };
+  totals: { checks: number; avgLatencyMs: number | null; p50LatencyMs: number | null; p90LatencyMs: number | null; avgCostInr: number | null; totalCostInr: number };
   routes: Array<{ route: Route; count: number; share: number; avgLatencyMs: number | null; avgCostInr: number | null }>;
   verdicts: Array<{ verdict: string; count: number; share: number }>;
   languages: Array<{ code: string; count: number; share: number }>;
@@ -91,7 +91,6 @@ export function buildInsights(range: InsightRange, rows: InsightRows, lang: Lang
     generatedAt: now.toISOString(),
     totals: {
       checks: total,
-      liveSampleChecks: rows.totals.live_sample ?? 0,
       avgLatencyMs: round(rows.totals.avg_latency),
       p50LatencyMs: round(rows.totals.p50_latency),
       p90LatencyMs: round(rows.totals.p90_latency),
@@ -135,7 +134,7 @@ export async function queryInsights(range: InsightRange, opts: { mock?: boolean 
   const fmt = range === "day" ? "YYYY-MM-DD\"T\"HH24:00" : "YYYY-MM-DD";
 
   const [totals, routes, verdicts, languages, voice, scamTypes, series, providers] = await Promise.all([
-    db.execute(sql`SELECT count(*)::int AS checks, (count(*) FILTER (WHERE is_live_sample))::int AS live_sample, avg(latency_ms)::float8 AS avg_latency,
+    db.execute(sql`SELECT count(*)::int AS checks, avg(latency_ms)::float8 AS avg_latency,
         percentile_cont(0.5) WITHIN GROUP (ORDER BY latency_ms)::float8 AS p50_latency,
         percentile_cont(0.9) WITHIN GROUP (ORDER BY latency_ms)::float8 AS p90_latency,
         avg(cost_inr)::float8 AS avg_cost, sum(cost_inr)::float8 AS total_cost
@@ -153,7 +152,7 @@ export async function queryInsights(range: InsightRange, opts: { mock?: boolean 
   ]);
 
   return {
-    totals: (totals.rows[0] as unknown as InsightRows["totals"]) ?? { checks: 0, live_sample: 0, avg_latency: null, p50_latency: null, p90_latency: null, avg_cost: null, total_cost: null },
+    totals: (totals.rows[0] as unknown as InsightRows["totals"]) ?? { checks: 0, avg_latency: null, p50_latency: null, p90_latency: null, avg_cost: null, total_cost: null },
     routes: routes.rows as unknown as InsightRows["routes"],
     verdicts: verdicts.rows as unknown as InsightRows["verdicts"],
     languages: languages.rows as unknown as InsightRows["languages"],
