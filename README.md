@@ -11,10 +11,8 @@ Kavach answers out loud in the language you spoke and shows a card with the warn
 The same check also runs on **WhatsApp**: send Kavach a voice note, a screenshot or the message itself, and the answer
 comes back in the chat, with a voice note reply when you spoke.
 
-Built for the **Wispr Flow × Scaler "India Runs on Voice"** hackathon. Built hands-free with Wispr Flow.
-
-- **Live demo:** https://merakavach.in. Anyone can browse it; voice checks need a private login that we share with judges, so strangers can't spend the API credits. Without it, the mic asks you to log in. To try everything with no login, run it locally (below).
-- **WhatsApp bot:** live on our server at merakavach.in, on Meta's WhatsApp test number. The test number only talks to phones registered in our Meta app, so we demo it from our own phone. See [WhatsApp bot](#whatsapp-bot).
+- **Runs anywhere with Docker:** `docker compose up` starts the full app, and with no keys at all it still works in demo mode. See [Quick start](#quick-start-no-keys-needed).
+- **WhatsApp bot:** the same check over the Meta WhatsApp Cloud API, for voice notes, screenshots and text. See [WhatsApp bot](#whatsapp-bot).
 - **Live evaluation (12 Dec 2026):** on 120 labelled stories in six languages plus Hinglish, Kavach caught **all 80 scams**, called **none of them safe**, and raised **no false alarms** on the 40 genuine ones, at **₹0.51 per check**. A single Haiku call raised false alarms on 12.5% of genuine stories. See [Evaluation](#evaluation).
 - **Tests:** 385 automated tests run on every push ([latest CI runs](https://github.com/vigilvv/kavach-app/actions/workflows/ci.yml); e.g. [this green run on `main`](https://github.com/vigilvv/kavach-app/actions/runs/46375670795)). See [Tests and CI](#tests-and-ci).
 
@@ -67,7 +65,7 @@ For offline demos and tests, `MOCK_PROVIDERS=true` uses deterministic fake provi
   - Major trusted outlets come first.
   - The publisher name is taken from the link you open.
 - **Accounts:** **3 free checks a day without logging in, 20 a day with an account.** Log in to keep a private history of your checks (`/history`). Deleting a check keeps only its anonymous trend count.
-- **Insights page (`/insights`):** checks, average and p90 answer time, ₹ per check, how answers were routed, languages, and provider health. Real checks only. A fresh install starts with the **6 real checks from our live test run on 30 Nov 2026**, labelled as such on the page.
+- **Insights page (`/insights`):** checks, average and p90 answer time, ₹ per check, how answers were routed, languages, and provider health. Real checks only. A fresh install starts with the **6 real checks from a live test run on 30 Nov 2026**, labelled as such on the page.
 - **Installable app (PWA):** works offline for the last news and trends, and shows an install card on phones.
 
 ---
@@ -215,7 +213,7 @@ reply) in the [JSON](server/eval/results/2026-12-12T15-27-19.json).
 - The stories are written text, so speech-to-text and text-to-speech aren't part of these numbers (see
   [Live numbers](#live-numbers-30-nov-2026-real-keys-from-a-laptop-in-india) for voice timings).
   The cost includes model tokens and web searches, not ElevenLabs.
-- We wrote and labelled the 120 stories ourselves, based on common scam patterns in India. A larger, independently
+- The 120 stories were written and labelled by hand, based on common scam patterns in India. A larger, independently
   labelled set would be the next step.
 - One run: the models aren't fully deterministic, so another run can differ slightly.
   A 20-story trial run earlier that day had the same 0% false-safe rate ([results](server/eval/results/2026-12-12T14-51-21.md)).
@@ -248,7 +246,7 @@ For the full list with comments, see [`.env.example`](.env.example).
 | `PORT` | Port the app listens on | `3000` |
 | `DATABASE_URL` | Postgres connection | `postgres://kavach:kavach@db:5432/kavach` (the compose `db` service) |
 | `JWT_SECRET` | Signs login sessions | Random on each boot (everyone is logged out on restart) |
-| `FULL_ACCESS_REQUIRES_LOGIN` | Live demo guard: only the full-access account below uses the real AI and voice keys; everyone else gets demo mode | `false` |
+| `FULL_ACCESS_REQUIRES_LOGIN` | Public deployment guard: only the full-access account below uses the real AI and voice keys; everyone else gets demo mode | `false` |
 | `FULL_ACCESS_USERNAME` / `FULL_ACCESS_PASSWORD` | Private full-access account created on boot (the env password wins on every boot) | none (no such account) |
 | `MOCK_PROVIDERS` | Fake providers for tests and offline demos (spends no credits) | `false` |
 
@@ -303,7 +301,7 @@ For the full list with comments, see [`.env.example`](.env.example).
 | `WHATSAPP_ALLOWED_NUMBERS` | Only these numbers get checks (comma-separated, country code first) | none (anyone, rate limited) |
 | `RATE_LIMIT_WHATSAPP_PER_DAY` | Checks per WhatsApp number per India day (0 = off) | `20` |
 
-**Hosting (live server only)**
+**Hosting (public deployment only)**
 
 | Variable | Purpose | Default |
 |---|---|---|
@@ -315,9 +313,9 @@ For the full list with comments, see [`.env.example`](.env.example).
 ## WhatsApp bot
 
 Kavach also works inside WhatsApp, where most of these scams arrive. It runs the same check as the website, with the
-same rule: only an agreed scam takes the fast path. It's live on our server at **merakavach.in**, on Meta's WhatsApp test number.
-The test number only delivers to phones registered in our Meta app, and the live server also allows only our demo
-phone (`WHATSAPP_ALLOWED_NUMBERS`), so strangers can't spend the API credits. We show it from our own phone.
+same rule: only an agreed scam takes the fast path. It works with Meta's free WhatsApp test number, which only delivers
+to phones registered in the Meta app. `WHATSAPP_ALLOWED_NUMBERS` can limit it further to chosen phones, so strangers
+can't spend the API credits.
 
 | You send | Kavach sends back |
 |---|---|
@@ -387,9 +385,9 @@ These choices follow the DPDP Act 2023 principles of purpose limitation and data
 
 ## Demo data
 
-- **Live-run sample:** `/insights` ships with the 6 real checks (and 27 provider calls) from our 30 Nov 2026 live test run: anonymous (no text, no user), flagged `is_live_sample`, loaded once (`SEED_LIVE_SAMPLE=true`) and labelled on the page.
+- **Live-run sample:** `/insights` ships with the 6 real checks (and 27 provider calls) from a 30 Nov 2026 live test run: anonymous (no text, no user), flagged `is_live_sample`, loaded once (`SEED_LIVE_SAMPLE=true`) and labelled on the page.
 - **Trend counts:** on first boot Kavach seeds about **118,000 demo checks** over the past year (`SEED_DEMO_TRENDS=true`), so "Scams people are asking about" isn't empty. These rows are flagged `is_seed`, the UI says the counts include demo data, and `/insights` leaves them out.
-- **News:** Kavach ships **24 real scam stories** from Indian news, 15 Nov–11 Dec 2026 (picked by Haiku from Google News), with summaries in all 13 languages, in `server/src/news/seed.json`. They load on every startup (`SEED_NEWS=true`; existing stories are kept, nothing is duplicated), so the news section and the `/news` page work with no keys and switching language is instant. The home page shows 3 and links to `/news` for all of them. In `.env.example` the daily pick is off (`NEWS_PER_DAY=0`); with an Anthropic key and `NEWS_PER_DAY` set to 1–10, new stories are picked once a day (about ₹3 per day, because Haiku uses web search). The live demo picks 3 a day. With no stories at all, labelled **sample** stories are shown.
+- **News:** Kavach ships **24 real scam stories** from Indian news, 15 Nov–11 Dec 2026 (picked by Haiku from Google News), with summaries in all 13 languages, in `server/src/news/seed.json`. They load on every startup (`SEED_NEWS=true`; existing stories are kept, nothing is duplicated), so the news section and the `/news` page work with no keys and switching language is instant. The home page shows 3 and links to `/news` for all of them. In `.env.example` the daily pick is off (`NEWS_PER_DAY=0`); with an Anthropic key and `NEWS_PER_DAY` set to 1–10, new stories are picked once a day (about ₹3 per day, because Haiku uses web search). With no stories at all, labelled **sample** stories are shown.
 
 ---
 
@@ -418,7 +416,7 @@ npm run test:integration --workspace server                 # real Postgres 17 v
 | ↳ incl. eval gate | 30 stories | Full pipeline in mock mode; fails if the false-safe rate is above 5% |
 | Web unit (Vitest) | **40** | Translations: all 13 locales have exactly the English keys, keep every `{placeholder}`, no empty strings, nothing left in English; placeholder formatting |
 | Integration (Testcontainers) | **11** | Real PostgreSQL 17: migrations, auth, `/api/check` end to end with history and delete, 429 per IP, insights and trends SQL, live-run sample, news cache |
-| End-to-end (Playwright) | **46 + 4** | Against `docker compose up`: fake-mic voice flow (red → green → verdict + decision panel), tap-to-stop, screenshot and wrong-file errors, judge login + httpOnly cookie + history, trends and `/scams`, news drawer, `/insights`, Hindi/Urdu (RTL), PWA offline, axe accessibility on every page; desktop, Pixel and iPhone layouts. Plus 4 checks with no `.env` at all |
+| End-to-end (Playwright) | **46 + 4** | Against `docker compose up`: fake-mic voice flow (red → green → verdict + decision panel), tap-to-stop, screenshot and wrong-file errors, login + httpOnly cookie + history, trends and `/scams`, news drawer, `/insights`, Hindi/Urdu (RTL), PWA offline, axe accessibility on every page; desktop, Pixel and iPhone layouts. Plus 4 checks with no `.env` at all |
 | Load smoke (autocannon) | 1 run | `/api/trends`, `/api/insights`, `/api/check` (mock AI) with 0 errors |
 | Live provider smoke | opt-in | `npm run test:live`: one real call per provider (spends credits; not in CI) |
 
